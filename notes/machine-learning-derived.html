@@ -1,0 +1,1389 @@
+<title>Machine Learning, Derived</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    tags: 'ams',
+    macros: {
+      R: '{\\mathbb{R}}', E: '{\\mathbb{E}}', P: '{\\mathbb{P}}', N: '{\\mathcal{N}}',
+      D: '{\\mathcal{D}}', H: '{\\mathcal{H}}', L: '{\\mathcal{L}}', X: '{\\mathcal{X}}',
+      Y: '{\\mathcal{Y}}', A: '{\\mathcal{A}}', S: '{\\mathcal{S}}',
+      KL: '{\\mathrm{KL}}', Var: '{\\operatorname{Var}}', Cov: '{\\operatorname{Cov}}',
+      Tr: '{\\operatorname{tr}}', diag: '{\\operatorname{diag}}', sm: '{\\operatorname{softmax}}',
+      argmin: '{\\operatorname*{arg\\,min}}', argmax: '{\\operatorname*{arg\\,max}}',
+      T: '{^{\\mathsf{T}}}', d: '{\\mathrm{d}}'
+    }
+  },
+  svg: { fontCache: 'global', scale: 1.0 },
+  options: { renderActions: { addMenu: [] } }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<style>
+:root{
+  --paper:#F6F7F6; --surface:#FFFFFF; --sunk:#EDEFEC;
+  --ink:#14181A; --ink-2:#3C4448; --ink-3:#6B7478;
+  --rule:#DCE1DF; --rule-soft:#E8EBE8;
+  --accent:#0E5A63; --accent-soft:#E2EEEE; --accent-ink:#0A4249;
+  --ochre:#8A6A18; --ochre-soft:#F2EBD9;
+  --oxblood:#7E2F35;
+  --shadow:none;
+  --measure:70ch;
+  --f-display:"Spectral",Georgia,"Times New Roman",serif;
+  --f-body:"Source Serif 4","Source Serif Pro",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1214; --surface:#151A1D; --sunk:#1A2124;
+    --ink:#E3E9E8; --ink-2:#AEB8B8; --ink-3:#7D8888;
+    --rule:#283134; --rule-soft:#1F2729;
+    --accent:#54BDC6; --accent-soft:#13292D; --accent-ink:#7FD4DB;
+    --ochre:#C9A44E; --ochre-soft:#231F14;
+    --oxblood:#C9737A;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1214; --surface:#151A1D; --sunk:#1A2124;
+  --ink:#E3E9E8; --ink-2:#AEB8B8; --ink-3:#7D8888;
+  --rule:#283134; --rule-soft:#1F2729;
+  --accent:#54BDC6; --accent-soft:#13292D; --accent-ink:#7FD4DB;
+  --ochre:#C9A44E; --ochre-soft:#231F14;
+  --oxblood:#C9737A;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.68;
+  font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent-soft); color:var(--ink)}
+a{color:var(--accent); text-underline-offset:.16em; text-decoration-thickness:.06em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:2px}
+
+/* ---------- progress ---------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+
+/* ---------- shell ---------- */
+.shell{display:grid; grid-template-columns:290px minmax(0,1fr); align-items:start}
+@media (max-width:1080px){ .shell{grid-template-columns:1fr} }
+
+/* ---------- contents rail ---------- */
+.rail{
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  border-right:1px solid var(--rule); padding:28px 22px 60px 30px; background:var(--paper);
+}
+.rail h2{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px;font-weight:600}
+.rail .brand{font-family:var(--f-display);font-size:1.18rem;font-weight:600;line-height:1.2;margin:0 0 16px;color:var(--ink)}
+#filter{
+  width:100%;font-family:var(--f-mono);font-size:.76rem;padding:7px 9px;
+  background:var(--sunk);border:1px solid var(--rule);border-radius:3px;color:var(--ink);margin-bottom:14px
+}
+#filter::placeholder{color:var(--ink-3)}
+.rail nav{display:flex;flex-direction:column;gap:1px}
+.rail nav .p{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ochre);margin:14px 0 4px;font-weight:600}
+.rail nav a{
+  display:flex;gap:9px;font-size:.83rem;line-height:1.35;color:var(--ink-2);text-decoration:none;
+  padding:3px 6px 3px 8px;border-left:2px solid transparent;border-radius:0 2px 2px 0
+}
+.rail nav a:hover{color:var(--ink);background:var(--sunk)}
+.rail nav a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.rail nav a .n{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);flex:none;min-width:1.6em}
+.rail nav a.on .n{color:var(--accent)}
+@media (max-width:1080px){
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:22px 24px}
+  .rail nav{max-height:44vh;overflow-y:auto}
+}
+
+/* ---------- article ---------- */
+main{padding:0 clamp(20px,5vw,72px) 140px; min-width:0}
+.wrap{max-width:var(--measure); margin:0 auto}
+.masthead{padding:clamp(46px,8vw,96px) 0 34px; border-bottom:1px solid var(--rule); margin-bottom:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.4rem,6vw,3.9rem);line-height:1.02;letter-spacing:-.022em;margin:0 0 18px;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.standfirst{font-size:1.12rem;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:0 28px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.meta b{color:var(--ink-2);font-weight:500}
+
+.part{margin:96px 0 34px;padding-top:26px;border-top:2px solid var(--ink)}
+.masthead + .part{margin-top:40px;padding-top:0;border-top:0}
+.part .pn{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ochre);font-weight:600}
+.part h2{font-family:var(--f-display);font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:600;letter-spacing:-.015em;line-height:1.12;margin:8px 0 10px;text-wrap:balance}
+.part p{color:var(--ink-2);margin:0;font-size:1.02rem}
+
+section{scroll-margin-top:16px}
+h3{font-family:var(--f-display);font-size:1.42rem;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:54px 0 6px;text-wrap:balance;display:flex;gap:.55em}
+h3 .n{font-family:var(--f-mono);font-size:.82rem;font-weight:500;color:var(--ink-3);padding-top:.45em;flex:none}
+h4{font-family:var(--f-display);font-size:1.06rem;font-weight:600;margin:32px 0 4px;letter-spacing:-.005em}
+p{margin:.85em 0}
+ul,ol{margin:.8em 0;padding-left:1.35em}
+li{margin:.32em 0}
+li::marker{color:var(--ink-3)}
+strong{font-weight:700}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:.08em .34em;border-radius:2px}
+
+/* ---------- environments ---------- */
+.env{border-left:2px solid var(--rule);padding:2px 0 2px 18px;margin:26px 0}
+.env>.lab{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;color:var(--ink-3);display:block;margin-bottom:2px}
+.env>.lab em{font-style:normal;color:var(--ink-2);letter-spacing:.04em;text-transform:none;font-family:var(--f-body);font-size:1.15em}
+.env>p:first-of-type{margin-top:.2em}
+.env>p:last-child{margin-bottom:.2em}
+.env.def{border-left-color:var(--accent)} .env.def>.lab{color:var(--accent)}
+.env.thm{border-left-color:var(--oxblood)} .env.thm>.lab{color:var(--oxblood)}
+.env.thm{font-style:italic}
+.env.thm .lab{font-style:normal}
+.env.prf{border-left-color:var(--rule);color:var(--ink-2);font-size:.97em}
+.env.prf::after{content:"∎";display:block;text-align:right;color:var(--ink-3);margin-top:-1.1em}
+.env.rmk{border-left-color:var(--ochre)} .env.rmk>.lab{color:var(--ochre)}
+
+.key{background:var(--accent-soft);border-left:2px solid var(--accent);padding:14px 18px;margin:26px 0;border-radius:0 3px 3px 0}
+.key>.lab{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-ink);display:block;margin-bottom:2px}
+.key p{margin:.4em 0}
+
+.pit{border-left:2px solid var(--ochre);background:var(--ochre-soft);padding:12px 18px;margin:24px 0;font-size:.97em;border-radius:0 3px 3px 0}
+.pit>.lab{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ochre);display:block;margin-bottom:2px}
+.pit p{margin:.35em 0}
+
+/* ---------- math ---------- */
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:.9em 0!important}
+@media (min-width:1180px){
+  mjx-container[display="true"]{
+    margin-left:-58px!important;margin-right:-58px!important;
+    padding-left:58px;padding-right:58px;
+  }
+  .env mjx-container[display="true"]{margin-left:-40px!important;padding-left:40px}
+}
+mjx-container{color:var(--ink)}
+.mathrow{overflow-x:auto}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:26px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+   text-align:left;padding:9px 14px 9px 0;font-weight:600;border-bottom:1px solid var(--rule);vertical-align:bottom}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{padding-right:0}
+
+/* ---------- source map rows ---------- */
+.src{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;padding:15px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+.src:last-child{border-bottom:0}
+.src .rank{font-family:var(--f-mono);font-size:.68rem;color:var(--ochre);font-weight:600;letter-spacing:.06em;grid-row:span 2}
+.src .t{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.3}
+.src .t a{text-decoration:none;color:var(--ink);background-image:linear-gradient(var(--accent),var(--accent));background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%}
+.src .t a:hover{color:var(--accent)}
+.src .d{color:var(--ink-2);font-size:.93rem;margin:0}
+.src .tags{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+.src .tags span{color:var(--accent)}
+
+hr.soft{border:0;border-top:1px solid var(--rule);margin:44px 0}
+.fine{font-size:.9rem;color:var(--ink-3)}
+.hid{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="prog"></div>
+<div class="shell">
+<aside class="rail">
+  <p class="brand">Machine Learning,<br><em style="font-style:italic;font-weight:500;color:var(--accent)">Derived</em></p>
+  <h2>Contents</h2>
+  <input id="filter" type="search" placeholder="filter sections…" aria-label="Filter contents">
+  <nav id="toc"></nav>
+</aside>
+<main>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">A single reference · foundations → classical ML → deep learning → vision → RL</p>
+  <h1>Machine Learning,<br><em>Derived</em></h1>
+  <p class="standfirst">One consolidated set of notes in which every result is stated precisely and then actually derived — no "it can be shown that". Built after surveying the best public handwritten notes, lecture series and monographs; the source map that fed it is Part&nbsp;0.</p>
+  <p class="meta">
+    <span><b>Parts</b> 7</span>
+    <span><b>Sections</b> 44</span>
+    <span><b>Prereqs</b> linear algebra · multivariable calculus · probability</span>
+    <span><b>Compiled</b> Sept 2026</span>
+  </p>
+</header>
+
+<div class="part" id="p0">
+  <p class="pn">Part 0</p>
+  <h2>The source map</h2>
+  <p>What the search turned up, ranked by how much mathematics each source actually shows you. Everything here is free to read online unless marked otherwise. This document is a synthesis of these; use them when you want a topic at book length.</p>
+</div>
+
+<section id="s0a">
+<h3><span class="n">0.1</span> <span>Mathematical foundations</span></h3>
+
+<div class="src"><span class="rank">A1</span><p class="t"><a href="https://mml-book.github.io/book/mml-book.pdf">Mathematics for Machine Learning</a> — Deisenroth, Faisal, Ong</p>
+<p class="d">The canonical free bridge. Part I builds linear algebra, analytic geometry, matrix decompositions, vector calculus, probability and optimization from scratch; Part II then <em>derives</em> linear regression, PCA, GMMs and SVMs using only Part I. Cambridge UP, PDF permanently free.</p>
+<p class="tags"><span>free pdf</span> · 400 pp · start here if the maths is the gap</p></div>
+
+<div class="src"><span class="rank">A2</span><p class="t"><a href="https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/">18.657 Mathematics of Machine Learning</a> — Rigollet, MIT OCW</p>
+<p class="d">Graduate lecture notes, scribed. Concentration inequalities, empirical risk minimization, Rademacher complexity, VC theory, high-dimensional regression and the LASSO — proofs in full. Terse and demanding; the real thing.</p>
+<p class="tags"><span>free pdf</span> · proof-dense · statistical learning theory</p></div>
+
+<div class="src"><span class="rank">A3</span><p class="t"><a href="https://web.stanford.edu/~boyd/cvxbook/">Convex Optimization</a> — Boyd &amp; Vandenberghe</p>
+<p class="d">Where Lagrangian duality and the KKT conditions are done properly. Chapter 5 is the reason the SVM dual is not magic. Free PDF plus the Stanford EE364A video course.</p>
+<p class="tags"><span>free pdf</span> · duality · KKT · the SVM prerequisite</p></div>
+
+<div class="src"><span class="rank">A4</span><p class="t"><a href="https://www.cs.cmu.edu/~hn1/documents/machine-learning/notes.pdf">10-701 Introduction to ML — class notes</a> · CMU</p>
+<p class="d">Hand-taken graduate notes from Carnegie Mellon's core ML course: the closest thing on this list to genuinely <em>handwritten</em> notes that are still mathematically complete. Good for seeing what a strong student writes down.</p>
+<p class="tags">student notes · cmu · condensed</p></div>
+
+<div class="src"><span class="rank">A5</span><p class="t"><a href="https://github.com/mirzayasirabdullahbaig07/AI-ML-Handwritten-Notes">AI-ML Handwritten Notes</a> — Mirza Yasir Abdullah Baig</p>
+<p class="d">Genuinely handwritten, scanned to PDF: linear algebra, calculus, probability, statistics, then ML and deep learning. Warm and readable, but stops short of proofs — treat it as a revision layer over a rigorous source, not a substitute. No CV or RL coverage.</p>
+<p class="tags">handwritten · revision · <span>gaps: cv, rl</span></p></div>
+</section>
+
+<section id="s0b">
+<h3><span class="n">0.2</span> <span>Classical machine learning</span></h3>
+
+<div class="src"><span class="rank">B1</span><p class="t"><a href="https://probml.github.io/pml-book/book1.html">Probabilistic Machine Learning: An Introduction</a> — Murphy (2022), and <a href="https://probml.github.io/pml-book/book2.html">Advanced Topics</a> (2023)</p>
+<p class="d">The modern replacement for Bishop's PRML as a reference. Book 1 covers the whole classical curriculum probabilistically; Book 2 (MIT Press, 2023) goes to variational inference, MCMC, deep generative models, graphical models, RL and causality. Draft PDFs free.</p>
+<p class="tags"><span>free drafts</span> · encyclopaedic · probabilistic framing</p></div>
+
+<div class="src"><span class="rank">B2</span><p class="t"><a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning</a> — Hastie, Tibshirani, Friedman</p>
+<p class="d">Still unbeaten on linear methods, splines, kernel smoothing, model assessment, trees and boosting. §10 derives AdaBoost as forward stagewise additive modelling under exponential loss — the single best page on why boosting works.</p>
+<p class="tags"><span>free pdf</span> · statistics-first · trees &amp; boosting</p></div>
+
+<div class="src"><span class="rank">B3</span><p class="t"><a href="https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/">Pattern Recognition and Machine Learning</a> — Bishop (2006)</p>
+<p class="d">Free PDF since 2023. The EM derivation (§9), variational inference (§10) and the exponential-family treatment remain the clearest anywhere. Dated on neural networks — pair with B4.</p>
+<p class="tags"><span>free pdf</span> · em · variational inference</p></div>
+
+<div class="src"><span class="rank">B4</span><p class="t"><a href="https://www.gaussianprocess.org/gpml/">Gaussian Processes for Machine Learning</a> — Rasmussen &amp; Williams</p>
+<p class="d">Chapter 2 derives the GP posterior in two pages of clean Gaussian conditioning; chapter 6 connects kernels, RKHS and the representer theorem. Free PDF.</p>
+<p class="tags"><span>free pdf</span> · kernels · rkhs</p></div>
+</section>
+
+<section id="s0c">
+<h3><span class="n">0.3</span> <span>Deep learning</span></h3>
+
+<div class="src"><span class="rank">C1</span><p class="t"><a href="https://udlbook.github.io/udlbook/">Understanding Deep Learning</a> — Simon J.D. Prince (MIT Press, 2023)</p>
+<p class="d">The best current free book. Each idea is stated in words, then precisely in maths, then drawn. Covers transformers, diffusion, RL and deep-learning theory. Free PDF, slides, notebooks and ~70 problem sets with answers.</p>
+<p class="tags"><span>free pdf</span> · figures + maths · modern coverage</p></div>
+
+<div class="src"><span class="rank">C2</span><p class="t"><a href="https://www.bishopbook.com/">Deep Learning: Foundations and Concepts</a> — Bishop &amp; Bishop (Springer, 2024)</p>
+<p class="d">Bishop's probabilistic rigour applied to the modern stack. Strongest on normalizing flows, diffusion and the probabilistic view of transformers. Free to read online at bishopbook.com; the hardcover is worth owning.</p>
+<p class="tags">free to read · probabilistic · 2024</p></div>
+
+<div class="src"><span class="rank">C3</span><p class="t"><a href="https://www.deeplearningbook.org/">Deep Learning</a> — Goodfellow, Bengio, Courville (2016)</p>
+<p class="d">Aging on architectures, permanent on Part I (maths) and Part II's chapters 7–8 on regularization and optimization. Read chapters 4, 7, 8 and skip the rest.</p>
+<p class="tags"><span>free html</span> · optimization · regularization</p></div>
+
+<div class="src"><span class="rank">C4</span><p class="t"><a href="https://cs336.stanford.edu/">CS336 — Language Modeling from Scratch</a> · Stanford</p>
+<p class="d">Build the tokenizer, the transformer, the optimizer, a Triton FlashAttention-2 kernel, the parallelism and the eval harness. Lectures and assignments public; the only course that makes the systems maths (FLOPs, memory, scaling laws) concrete.</p>
+<p class="tags"><span>free lectures</span> · llms · systems + scaling laws</p></div>
+
+<div class="src"><span class="rank">C5</span><p class="t"><a href="https://arxiv.org/abs/2402.07487">Score-based diffusion models via SDEs: a technical tutorial</a> — Chen et al.; and <a href="https://arxiv.org/abs/2511.11746">Diffusion Models: A Mathematical Introduction</a></p>
+<p class="d">Two proof-oriented treatments of diffusion: forward SDE, Tweedie's identity, the reverse-time SDE, the probability-flow ODE via Fokker–Planck, and why denoising score matching is the right objective. The second (2025) is the more explicit about intermediate algebra.</p>
+<p class="tags"><span>arxiv</span> · sde · score matching · proofs</p></div>
+
+<div class="src"><span class="rank">C6</span><p class="t"><a href="https://agustinus.kristia.de/blog/">Agustinus Kristiadi's blog</a> · and <a href="https://gregorygundersen.com/blog/">Gregory Gundersen's blog</a></p>
+<p class="d">The two best mathematical ML blogs. Kristiadi on the Fisher information matrix, natural gradient descent and Laplace approximations; Gundersen on the linear-algebra and statistics identities everyone uses and nobody derives. Both write the intermediate steps out.</p>
+<p class="tags">blogs · derivations · natural gradient · fisher</p></div>
+</section>
+
+<section id="s0d">
+<h3><span class="n">0.4</span> <span>Vision</span></h3>
+
+<div class="src"><span class="rank">D1</span><p class="t"><a href="https://github.com/raimbekovm/cs231n-2025-notes">CS231n 2025 lecture notes</a> — community-written, Stanford Spring 2025</p>
+<p class="d">The official cs231n.github.io notes froze in 2017, before ViTs, contrastive pretraining, latent diffusion and VLMs. This set is written from the Spring 2025 lectures across all 18 topics — CNNs through 3D vision, vision-and-language and robot learning — with derivations written out. Web, PDF and Quarto source, MIT-licensed.</p>
+<p class="tags"><span>free pdf + web</span> · current · the cs231n successor</p></div>
+
+<div class="src"><span class="rank">D2</span><p class="t"><a href="https://cs231n.stanford.edu/schedule.html">CS231n Spring 2025 slides</a> · Stanford</p>
+<p class="d">Official slide decks, including the backpropagation-by-hand section notes that work matrix/tensor derivatives one index at a time. Free; videos are Canvas-gated.</p>
+<p class="tags">slides · official · backprop exercises</p></div>
+
+<div class="src"><span class="rank">D3</span><p class="t"><a href="https://szeliski.org/Book/">Computer Vision: Algorithms and Applications, 2nd ed.</a> — Szeliski (2022)</p>
+<p class="d">For everything before deep learning and everything geometric: image formation, the camera matrix, epipolar geometry, structure from motion, optical flow. Free PDF. Deep learning is thin here — that's what D1 is for.</p>
+<p class="tags"><span>free pdf</span> · geometry · classical cv</p></div>
+
+<div class="src"><span class="rank">D4</span><p class="t"><a href="https://www.robots.ox.ac.uk/~vgg/hzbook/">Multiple View Geometry in Computer Vision</a> — Hartley &amp; Zisserman</p>
+<p class="d">The projective-geometry bible. Only open it for the geometry — but for the fundamental matrix, triangulation and bundle adjustment there is no substitute.</p>
+<p class="tags">reference · projective geometry</p></div>
+</section>
+
+<section id="s0e">
+<h3><span class="n">0.5</span> <span>Reinforcement learning</span></h3>
+
+<div class="src"><span class="rank">E1</span><p class="t"><a href="https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning">Mathematical Foundations of Reinforcement Learning</a> — Shiyu Zhao (Springer, 2025)</p>
+<p class="d">The strongest single match for "RL with all the maths". Contraction-mapping proofs for the Bellman operators, convergence of value iteration, policy iteration, Q-learning as stochastic approximation, then policy gradients and actor-critic — all proved, not asserted. Free all-in-one PDF and full lecture slides on GitHub (17k★); English and Chinese video lectures.</p>
+<p class="tags"><span>free pdf + video</span> · proofs throughout · <span>top pick</span></p></div>
+
+<div class="src"><span class="rank">E2</span><p class="t"><a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction, 2nd ed.</a> — Sutton &amp; Barto</p>
+<p class="d">The field's shared vocabulary. Best on TD learning, eligibility traces and the intuition for the deadly triad. Lighter on proofs than E1 — read them together. Free PDF.</p>
+<p class="tags"><span>free pdf</span> · canonical · td &amp; traces</p></div>
+
+<div class="src"><span class="rank">E3</span><p class="t"><a href="https://rltheorybook.github.io/">Reinforcement Learning: Theory and Algorithms</a> — Agarwal, Brantley, Jiang, Kakade, Sun</p>
+<p class="d">Sample-complexity and regret theory: the simulation lemma, the performance-difference lemma, NPG convergence, exploration bounds, imitation learning. Working draft, updated through 2026. Hard, and the right hard.</p>
+<p class="tags"><span>free pdf</span> · sample complexity · theory</p></div>
+
+<div class="src"><span class="rank">E4</span><p class="t"><a href="https://rail.eecs.berkeley.edu/deeprlcourse/">CS285 Deep Reinforcement Learning</a> · Levine, Berkeley</p>
+<p class="d">The deep-RL course: policy gradients, actor-critic, model-based RL, offline RL, inverse RL, exploration. Slides, lectures and homework public; <a href="https://github.com/harryzhangOG/Deep-RL-Notes">Deep-RL-Notes</a> is a good typeset companion.</p>
+<p class="tags"><span>free lectures</span> · deep rl · offline rl</p></div>
+
+<div class="src"><span class="rank">E5</span><p class="t"><a href="https://spinningup.openai.com/">Spinning Up in Deep RL</a> · OpenAI</p>
+<p class="d">Short, correct derivations of the policy gradient with baselines, plus minimal reference implementations of VPG, TRPO, PPO, DDPG, TD3 and SAC. The fastest route from equation to working code.</p>
+<p class="tags">free · derivation → code</p></div>
+
+<div class="pit"><span class="lab">On "handwritten"</span><p>Genuinely handwritten, scanned notes that are also mathematically complete across all four areas do not exist publicly — the handwritten collections (A5 and the Kaggle/NotesLover compilations) are revision aids that stop before the proofs, and they omit vision and RL entirely. The rigorous material lives in typeset lecture notes and books. This document is the merge: the coverage and compression of a good notebook, with the derivations the notebooks leave out.</p></div>
+</section>
+
+<div class="part" id="p1">
+  <p class="pn">Part I</p>
+  <h2>Mathematical foundations</h2>
+  <p>Five chapters that everything after this leans on. If a later derivation feels like a leap, the missing step is almost always in here.</p>
+</div>
+
+<section id="s1">
+<h3><span class="n">1</span> <span>Linear algebra that earns its keep</span></h3>
+
+<h4>Spectral theorem and the quadratic form</h4>
+<p>For symmetric \(A \in \R^{n\times n}\) there exists an orthogonal \(Q\) (\(Q\T Q = I\)) and real diagonal \(\Lambda = \diag(\lambda_1,\dots,\lambda_n)\) with \(A = Q\Lambda Q\T = \sum_i \lambda_i q_i q_i\T\). Writing \(y = Q\T x\),</p>
+\[ x\T A x = y\T \Lambda y = \sum_i \lambda_i y_i^2 . \]
+<p>So the quadratic form is a weighted sum of squares in the eigenbasis. Immediately: \(A \succeq 0 \iff \lambda_i \ge 0\ \forall i\), and the Rayleigh quotient \(R(x)=\frac{x\T A x}{x\T x}\) satisfies \(\lambda_{\min} \le R(x) \le \lambda_{\max}\) with equality at the corresponding eigenvectors. This one fact drives PCA, the Harris corner detector, curvature analysis of loss surfaces, and the conditioning of gradient descent.</p>
+
+<div class="env def"><span class="lab">Definition <em>Singular value decomposition</em></span>
+<p>Any \(A \in \R^{m\times n}\) factors as \(A = U\Sigma V\T\) with \(U \in \R^{m\times m}\), \(V\in\R^{n\times n}\) orthogonal and \(\Sigma\) diagonal with \(\sigma_1 \ge \dots \ge \sigma_r > 0\), \(r=\operatorname{rank}A\).</p></div>
+
+<div class="env prf"><span class="lab">Construction</span>
+<p>\(A\T A\) is symmetric PSD, so \(A\T A = V\Lambda V\T\) with \(\lambda_i \ge 0\). Set \(\sigma_i = \sqrt{\lambda_i}\) and, for \(\sigma_i>0\), \(u_i = Av_i/\sigma_i\). Then \(u_i\T u_j = \frac{v_i\T A\T A v_j}{\sigma_i\sigma_j} = \frac{\lambda_j v_i\T v_j}{\sigma_i \sigma_j} = \delta_{ij}\), so the \(u_i\) are orthonormal; extend to a basis. By construction \(Av_i = \sigma_i u_i\), i.e. \(AV = U\Sigma\).</p></div>
+
+<p><strong>Eckart–Young.</strong> The best rank-\(k\) approximation in Frobenius (and spectral) norm is \(A_k = \sum_{i\le k}\sigma_i u_i v_i\T\), with error \(\|A-A_k\|_F^2 = \sum_{i>k}\sigma_i^2\). This is why PCA, low-rank adapters (LoRA), and spectral compression of weight matrices all work, and it bounds how much you lose.</p>
+
+<h4>Pseudo-inverse and projection</h4>
+<p>\(A^{+} = V\Sigma^{+}U\T\) with \(\Sigma^+ = \diag(1/\sigma_1,\dots,1/\sigma_r,0,\dots)\). Then \(AA^{+}\) is the orthogonal projector onto \(\operatorname{range}(A)\), and \(x^\star = A^{+}b\) is the minimum-norm least-squares solution of \(Ax\approx b\). Least squares <em>is</em> projection: the residual \(b - Ax^\star\) is orthogonal to every column of \(A\), which is precisely the normal equations \(A\T(b-Ax)=0\).</p>
+
+<h4>Matrix identities used constantly</h4>
+<ul>
+<li><strong>Woodbury:</strong> \((A+UCV)^{-1} = A^{-1}-A^{-1}U(C^{-1}+VA^{-1}U)^{-1}VA^{-1}\). Turns an \(n\times n\) inverse into a \(k\times k\) one — the primal/dual switch in ridge regression and GP regression.</li>
+<li><strong>Cyclic trace:</strong> \(\Tr(ABC)=\Tr(BCA)\), and \(x\T A x = \Tr(Axx\T)\). Converts quadratic forms into linear functions of \(xx\T\), which is how covariance objectives get differentiated.</li>
+<li><strong>Schur complement:</strong> \(\begin{bmatrix}A&B\\B\T&C\end{bmatrix}\succ 0 \iff A \succ 0\) and \(C - B\T A^{-1}B \succ 0\). The conditional covariance of a Gaussian is exactly a Schur complement.</li>
+</ul>
+</section>
+
+<section id="s2">
+<h3><span class="n">2</span> <span>Matrix calculus, done by differentials</span></h3>
+
+<p>Index-chasing is how people get lost. The reliable method: compute the <em>differential</em>, then read off the gradient. For scalar \(f\), if you can write \(\d f = \langle G, \d X\rangle = \Tr(G\T \d X)\), then \(\nabla_X f = G\). The rules are the ordinary product and chain rules, and \(\d(X^{-1}) = -X^{-1}(\d X)X^{-1}\), \(\d\log\det X = \Tr(X^{-1}\d X)\).</p>
+
+<div class="env def"><span class="lab">Worked example <em>ridge objective</em></span>
+<p>\(f(w) = \|Xw-y\|^2 + \lambda\|w\|^2\). Then \(\d f = 2(Xw-y)\T X\,\d w + 2\lambda w\T \d w\), so \(\nabla f = 2X\T(Xw-y)+2\lambda w\) and \(\nabla^2 f = 2(X\T X + \lambda I)\). Setting \(\nabla f = 0\): \(w^\star = (X\T X+\lambda I)^{-1}X\T y\).</p></div>
+
+<div class="tw"><table>
+<thead><tr><th>Expression</th><th>Differential</th><th>Gradient / Jacobian</th></tr></thead>
+<tbody>
+<tr><td>\(a\T x\)</td><td>\(a\T\d x\)</td><td>\(a\)</td></tr>
+<tr><td>\(x\T A x\)</td><td>\(x\T(A+A\T)\d x\)</td><td>\((A+A\T)x\)</td></tr>
+<tr><td>\(\Tr(AXB)\)</td><td>\(\Tr(BA\,\d X)\)</td><td>\(A\T B\T\)</td></tr>
+<tr><td>\(\log\det X\)</td><td>\(\Tr(X^{-1}\d X)\)</td><td>\(X^{-\mathsf{T}}\)</td></tr>
+<tr><td>\(\|X\|_F^2\)</td><td>\(2\Tr(X\T\d X)\)</td><td>\(2X\)</td></tr>
+<tr><td>\(y=Wx\)</td><td>—</td><td>\(\partial y/\partial x = W\), \(\nabla_W \ell = (\nabla_y \ell)\,x\T\)</td></tr>
+<tr><td>\(p=\sm(z)\)</td><td>—</td><td>\(\partial p/\partial z = \diag(p)-pp\T\)</td></tr>
+<tr><td>\(\sigma(z)=(1+e^{-z})^{-1}\)</td><td>—</td><td>\(\sigma(z)(1-\sigma(z))\)</td></tr>
+</tbody></table></div>
+
+<h4>The softmax–cross-entropy collapse</h4>
+<p>Let \(p=\sm(z)\), \(\ell = -\sum_k y_k \log p_k\) with one-hot \(y\). Since \(\log p_k = z_k - \log\sum_j e^{z_j}\),</p>
+\[ \frac{\partial \ell}{\partial z_i} = -\sum_k y_k\Big(\delta_{ki} - p_i\Big) = p_i - y_i, \qquad \text{i.e. } \nabla_z \ell = p - y. \]
+<p>The softmax Jacobian \(\diag(p)-pp\T\) and the cross-entropy gradient cancel into one subtraction. Every classifier's backward pass starts here, and this is why you fuse the two ops numerically instead of composing them.</p>
+
+<div class="pit"><span class="lab">Numerical pitfall</span><p>Never compute \(\log\sum_j e^{z_j}\) directly. Use \(\operatorname{LSE}(z) = m + \log\sum_j e^{z_j-m}\), \(m=\max_j z_j\). \(\operatorname{LSE}\) is convex, and its gradient is exactly \(\sm(z)\) — the softmax is the gradient of the log-partition function, which is the exponential-family fact in §3.</p></div>
+
+<h4>Reverse-mode automatic differentiation</h4>
+<p>A network is a composition \(f = f_L\circ\cdots\circ f_1\). The Jacobian chain rule gives \(J_f = J_L J_{L-1}\cdots J_1\). For scalar loss the left-most factor is a row vector, so evaluating <em>right-to-left</em> costs \(L\) matrix–vector products, while left-to-right costs matrix–matrix products. Reverse mode is exactly this associativity choice: propagate the adjoint \(\bar{v} = \partial \ell/\partial v\) backwards using vector–Jacobian products \(\bar{u} = J^{\mathsf T}\bar{v}\), never forming \(J\). Cost: one backward pass ≈ two forward passes, memory \(O(\text{activations})\).</p>
+</section>
+
+<section id="s3">
+<h3><span class="n">3</span> <span>Probability, exponential families, concentration</span></h3>
+
+<h4>The Gaussian, conditioned</h4>
+<p>Partition \(x\sim\N(\mu,\Sigma)\) as \((x_a,x_b)\) with blocks \(\Sigma_{aa},\Sigma_{ab},\Sigma_{bb}\). Completing the square in the exponent gives</p>
+\[ x_a \mid x_b \sim \N\big(\mu_a + \Sigma_{ab}\Sigma_{bb}^{-1}(x_b-\mu_b),\ \ \Sigma_{aa}-\Sigma_{ab}\Sigma_{bb}^{-1}\Sigma_{ba}\big). \]
+<p>The conditional mean is linear in \(x_b\); the conditional covariance is the Schur complement and does not depend on \(x_b\) at all. Gaussian process regression, the Kalman filter, and linear-Gaussian VAE analyses are all this identity wearing different hats.</p>
+
+<div class="env def"><span class="lab">Definition <em>Exponential family</em></span>
+<p>\(p(x\mid\eta) = h(x)\exp\!\big(\eta\T T(x) - A(\eta)\big)\), with natural parameter \(\eta\), sufficient statistic \(T\), log-partition \(A(\eta)=\log\int h(x)e^{\eta\T T(x)}\d x\).</p></div>
+
+<div class="env thm"><span class="lab">Theorem <em>Cumulant property</em></span>
+<p>\(\nabla_\eta A(\eta) = \E[T(x)]\) and \(\nabla^2_\eta A(\eta) = \Cov[T(x)] \succeq 0\). Hence \(A\) is convex and the log-likelihood is concave in \(\eta\).</p></div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>\(\nabla A = \frac{\int h\,T e^{\eta\T T}}{\int h e^{\eta\T T}} = \E[T]\). Differentiating again, \(\nabla^2 A = \E[TT\T]-\E[T]\E[T]\T = \Cov[T]\), which is PSD.</p></div>
+
+<p>Consequences that recur everywhere: maximum likelihood in an exponential family is moment matching (\(\E_\eta[T] = \frac1n\sum_i T(x_i)\)); logistic and softmax regression are GLMs whose negative log-likelihood is convex; and \(\sm = \nabla \operatorname{LSE}\) is the \(\nabla A\) of the categorical family.</p>
+
+<h4>Divergences</h4>
+\[ \KL(p\,\|\,q) = \E_p\!\left[\log\frac{p}{q}\right] \ge 0, \quad \text{with equality iff } p=q \text{ a.e.} \]
+<div class="env prf"><span class="lab">Proof (Jensen)</span>
+<p>\(-\KL(p\|q) = \E_p[\log(q/p)] \le \log \E_p[q/p] = \log\int q = 0\) by concavity of \(\log\); strict concavity gives the equality case.</p></div>
+<p>For two Gaussians the closed form used by every VAE:</p>
+\[ \KL\big(\N(\mu_1,\Sigma_1)\,\|\,\N(\mu_2,\Sigma_2)\big)=\tfrac12\Big[\Tr(\Sigma_2^{-1}\Sigma_1)+(\mu_2-\mu_1)\T\Sigma_2^{-1}(\mu_2-\mu_1)-k+\ln\tfrac{\det\Sigma_2}{\det\Sigma_1}\Big], \]
+<p>and with \(\Sigma_1=\diag(\sigma^2)\), \(\N(0,I)\) as the prior: \(\KL = \tfrac12\sum_j(\sigma_j^2+\mu_j^2-1-\log\sigma_j^2)\).</p>
+
+<p><strong>Forward vs reverse KL.</strong> Minimizing \(\KL(p\|q_\theta)\) (forward, "mass covering") penalizes \(q\) being small where \(p\) has mass — the MLE objective. Minimizing \(\KL(q_\theta\|p)\) (reverse, "mode seeking") penalizes \(q\) putting mass where \(p\) has none — the variational objective. The asymmetry explains blurry VAE samples and sharp-but-narrow variational posteriors.</p>
+
+<h4>Concentration: the ladder</h4>
+<div class="tw"><table>
+<thead><tr><th>Inequality</th><th>Assumption</th><th>Bound</th></tr></thead>
+<tbody>
+<tr><td>Markov</td><td>\(X\ge0\)</td><td>\(\P(X\ge t)\le \E X/t\)</td></tr>
+<tr><td>Chebyshev</td><td>finite variance</td><td>\(\P(|X-\mu|\ge t)\le \sigma^2/t^2\)</td></tr>
+<tr><td>Chernoff</td><td>MGF exists</td><td>\(\P(X\ge t)\le \inf_{\lambda>0}e^{-\lambda t}\E e^{\lambda X}\)</td></tr>
+<tr><td>Hoeffding</td><td>\(X_i\in[a_i,b_i]\) indep.</td><td>\(\P(|\bar X-\E\bar X|\ge t)\le 2\exp\!\big(\tfrac{-2n^2t^2}{\sum(b_i-a_i)^2}\big)\)</td></tr>
+<tr><td>Bernstein</td><td>bounded + variance \(\sigma^2\)</td><td>\(\exp\!\big(\tfrac{-nt^2}{2\sigma^2+2bt/3}\big)\) — sharper when \(\sigma^2\) small</td></tr>
+<tr><td>McDiarmid</td><td>bounded differences \(c_i\)</td><td>\(\P(|f-\E f|\ge t)\le 2\exp(-2t^2/\sum c_i^2)\)</td></tr>
+</tbody></table></div>
+
+<div class="env prf"><span class="lab">Proof sketch <em>Hoeffding</em></span>
+<p>Chernoff plus Hoeffding's lemma: if \(\E Z=0\) and \(Z\in[a,b]\), then \(\E e^{\lambda Z}\le e^{\lambda^2(b-a)^2/8}\) (Taylor-expand \(\psi(\lambda)=\log\E e^{\lambda Z}\); \(\psi(0)=\psi'(0)=0\) and \(\psi''\le (b-a)^2/4\)). Independence multiplies MGFs; optimize \(\lambda\).</p></div>
+
+<p>McDiarmid is the workhorse of generalization bounds: the supremum of empirical process deviations changes by at most \(1/n\) when one sample changes, so it concentrates at rate \(\sqrt{\log(1/\delta)/n}\) around its mean — and bounding that mean is what Rademacher complexity does in §6.</p>
+</section>
+
+<section id="s4">
+<h3><span class="n">4</span> <span>Information theory</span></h3>
+
+<p>Entropy \(H(X)=-\sum_x p(x)\log p(x)\); conditional entropy \(H(Y\mid X)=H(X,Y)-H(X)\); mutual information</p>
+\[ I(X;Y)=\KL\big(p(x,y)\,\|\,p(x)p(y)\big)=H(X)-H(X\mid Y)=H(Y)-H(Y\mid X)\ \ge 0. \]
+
+<p><strong>Cross-entropy = entropy + KL.</strong> \(H(p,q) = -\E_p\log q = H(p) + \KL(p\|q)\). Since \(H(p)\) is fixed by the data, minimizing cross-entropy loss <em>is</em> minimizing \(\KL(p_{\text{data}}\|p_\theta)\), which is maximum likelihood. Three names, one objective.</p>
+
+<div class="env thm"><span class="lab">Theorem <em>Data processing inequality</em></span>
+<p>If \(X\to Y\to Z\) is a Markov chain then \(I(X;Z)\le I(X;Y)\).</p></div>
+<p>Post-processing cannot create information. This is the formal reason a fixed feature extractor caps downstream performance, and the reason the information-bottleneck objective \(\min I(X;T)-\beta I(T;Y)\) is a genuine trade-off rather than a free lunch.</p>
+
+<h4>The evidence lower bound, derived twice</h4>
+<p>For latent-variable \(p_\theta(x,z)\) and any \(q(z)\):</p>
+\[ \log p_\theta(x) = \log\int q(z)\frac{p_\theta(x,z)}{q(z)}\d z \ \overset{\text{Jensen}}{\ge}\ \E_q\!\left[\log\frac{p_\theta(x,z)}{q(z)}\right] =: \mathrm{ELBO}(q,\theta). \]
+<p>Equivalently, without Jensen — and this version tells you the size of the gap:</p>
+\[ \log p_\theta(x) = \mathrm{ELBO}(q,\theta) + \KL\big(q(z)\,\|\,p_\theta(z\mid x)\big). \]
+<div class="env prf"><span class="lab">Proof</span>
+<p>\(\E_q[\log\frac{p(x,z)}{q(z)}] = \E_q[\log\frac{p(z\mid x)p(x)}{q(z)}] = \log p(x) - \KL(q\|p(\cdot\mid x))\). Rearrange.</p></div>
+<div class="key"><span class="lab">Why this matters</span><p>The ELBO is tight exactly when \(q\) equals the true posterior. EM (§12) alternates: E-step sets \(q\leftarrow p(z\mid x,\theta)\) closing the gap, M-step maximizes over \(\theta\). Variational inference and VAEs (§23) restrict \(q\) to a tractable family and accept a residual gap. Both are the same identity.</p></div>
+</section>
+
+<section id="s5">
+<h3><span class="n">5</span> <span>Convex optimization and convergence rates</span></h3>
+
+<p>\(f\) is convex iff \(f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)\); differentiable-convex iff \(f(y)\ge f(x)+\nabla f(x)\T(y-x)\) (the first-order/global-underestimator condition); twice-differentiable-convex iff \(\nabla^2 f\succeq0\). \(f\) is \(\mu\)-strongly convex if \(f-\tfrac\mu2\|x\|^2\) is convex, and \(L\)-smooth if \(\nabla f\) is \(L\)-Lipschitz, equivalently \(\mu I \preceq \nabla^2 f \preceq LI\). The ratio \(\kappa=L/\mu\) is the condition number and it governs everything.</p>
+
+<h4>Gradient descent rates</h4>
+<div class="env thm"><span class="lab">Theorem <em>GD on smooth convex \(f\), step \(\eta=1/L\)</em></span>
+<p>\(f(x_k)-f^\star \le \dfrac{L\|x_0-x^\star\|^2}{2k}\) — an \(O(1/k)\) rate. If additionally \(\mu\)-strongly convex, \(\|x_k-x^\star\|^2\le\big(1-\tfrac{\mu}{L}\big)^k\|x_0-x^\star\|^2\) — linear convergence at rate \(1-1/\kappa\).</p></div>
+<div class="env prf"><span class="lab">Proof of the descent step</span>
+<p>\(L\)-smoothness gives the descent lemma \(f(y)\le f(x)+\nabla f(x)\T(y-x)+\tfrac L2\|y-x\|^2\). Put \(y=x-\tfrac1L\nabla f(x)\): \(f(y)\le f(x)-\tfrac{1}{2L}\|\nabla f(x)\|^2\). Every step decreases \(f\) by at least \(\|\nabla f\|^2/2L\); combining with convexity's \(f(x)-f^\star\le\nabla f(x)\T(x-x^\star)\) and telescoping yields the rates.</p></div>
+
+<p><strong>Nesterov acceleration</strong> improves \(O(1/k)\to O(1/k^2)\) and \(1-1/\kappa \to 1-1/\sqrt\kappa\), which is the optimal rate for first-order methods on this class — a lower bound, not just a better algorithm. <strong>SGD</strong> with unbiased gradients of variance \(\sigma^2\) converges at \(O(1/\sqrt k)\) (convex) or \(O(\sigma^2/\mu k)\) (strongly convex) with decaying steps; the \(\sqrt{\cdot}\) is the price of noise, not of nonconvexity.</p>
+
+<h4>Lagrangian duality and the KKT conditions</h4>
+<p>For \(\min f_0(x)\) s.t. \(f_i(x)\le0\), \(h_j(x)=0\), define \(L(x,\lambda,\nu)=f_0+\sum\lambda_i f_i+\sum\nu_j h_j\) with \(\lambda\ge0\), and the dual \(g(\lambda,\nu)=\inf_x L\). \(g\) is concave (a pointwise infimum of affine functions) regardless of the primal, and \(g(\lambda,\nu)\le p^\star\) always — weak duality. Under Slater's condition (a strictly feasible point exists) strong duality holds: \(d^\star=p^\star\).</p>
+
+<div class="env thm"><span class="lab">Theorem <em>KKT</em></span>
+<p>With strong duality and differentiability, \((x^\star,\lambda^\star,\nu^\star)\) is optimal iff: (i) primal feasibility \(f_i(x^\star)\le0\), \(h_j(x^\star)=0\); (ii) dual feasibility \(\lambda^\star\ge0\); (iii) complementary slackness \(\lambda_i^\star f_i(x^\star)=0\); (iv) stationarity \(\nabla_x L(x^\star,\lambda^\star,\nu^\star)=0\).</p></div>
+
+<div class="key"><span class="lab">Where this pays off</span><p>Complementary slackness is the statement that <em>only active constraints have nonzero multipliers</em>. In the SVM (§9) the constraints are the margin conditions, so \(\lambda_i>0\) only for points on the margin — that is the entire content of the phrase "support vector". Nothing about sparsity is assumed; it falls out of KKT.</p></div>
+
+<h4>Proximal methods and the LASSO</h4>
+<p>For \(\min f(x)+g(x)\) with \(f\) smooth and \(g\) convex but nonsmooth, proximal gradient iterates \(x_{k+1}=\operatorname{prox}_{\eta g}(x_k-\eta\nabla f(x_k))\), where \(\operatorname{prox}_{\eta g}(v)=\argmin_x\{\tfrac1{2}\|x-v\|^2+\eta g(x)\}\). For \(g=\lambda\|x\|_1\) the prox is soft-thresholding, componentwise:</p>
+\[ S_{\eta\lambda}(v)_i = \operatorname{sign}(v_i)\max(|v_i|-\eta\lambda,\ 0). \]
+<p>This is ISTA; the exact-zero output is why \(\ell_1\) selects features and \(\ell_2\) does not. Geometrically: the \(\ell_1\) ball has corners on the axes, so the level set of the loss touches it there generically.</p>
+</section>
+
+<div class="part" id="p2">
+  <p class="pn">Part II</p>
+  <h2>Statistical learning theory</h2>
+  <p>Why fitting the training set says anything at all about unseen data — and where the classical story stops working.</p>
+</div>
+
+<section id="s6">
+<h3><span class="n">6</span> <span>Generalization</span></h3>
+
+<p>Data \(S=\{(x_i,y_i)\}_{i=1}^n \sim \D^n\) i.i.d. Risk \(R(h)=\E_\D[\ell(h(x),y)]\); empirical risk \(\hat R_S(h)=\frac1n\sum_i\ell(h(x_i),y_i)\). ERM returns \(\hat h=\argmin_{h\in\H}\hat R_S(h)\). Decompose the excess risk against the best-in-class \(h^\star\) and the Bayes-optimal \(h^{\mathrm{Bayes}}\):</p>
+\[ R(\hat h)-R(h^{\mathrm{Bayes}}) = \underbrace{\big(R(\hat h)-R(h^\star)\big)}_{\text{estimation error}} + \underbrace{\big(R(h^\star)-R(h^{\mathrm{Bayes}})\big)}_{\text{approximation error}}. \]
+<p>Enlarging \(\H\) shrinks approximation error and inflates estimation error. That trade-off is the whole subject.</p>
+
+<h4>Bias–variance, exactly</h4>
+<p>For squared loss with \(y=f(x)+\varepsilon\), \(\E\varepsilon=0\), \(\Var\varepsilon=\sigma^2\), and \(\hat f_S\) trained on random \(S\):</p>
+\[ \E_{S,\varepsilon}\big[(y-\hat f_S(x))^2\big] = \underbrace{\sigma^2}_{\text{irreducible}} + \underbrace{\big(f(x)-\E_S \hat f_S(x)\big)^2}_{\text{bias}^2} + \underbrace{\E_S\big[(\hat f_S(x)-\E_S\hat f_S(x))^2\big]}_{\text{variance}}. \]
+<div class="env prf"><span class="lab">Proof</span>
+<p>Write \(y-\hat f = \varepsilon + (f-\bar f) + (\bar f-\hat f)\) with \(\bar f = \E_S\hat f_S\). Square and take expectations: \(\varepsilon\) is independent of \(S\) and mean-zero, so all cross terms with \(\varepsilon\) vanish; the cross term \(2\E_S[(f-\bar f)(\bar f-\hat f_S)] = 2(f-\bar f)\,\E_S[\bar f-\hat f_S] = 0\) since \(\bar f\) is the mean.</p></div>
+
+<h4>Uniform convergence</h4>
+<p>For a <em>fixed</em> \(h\), Hoeffding gives \(|\hat R_S(h)-R(h)|\lesssim\sqrt{\log(1/\delta)/2n}\). But \(\hat h\) depends on \(S\), so we need the bound to hold for all \(h\in\H\) simultaneously. Finite \(\H\) with a union bound:</p>
+\[ \P\Big(\sup_{h\in\H}|\hat R_S(h)-R(h)| > t\Big) \le 2|\H|e^{-2nt^2} \implies \text{w.p. } 1-\delta,\ \ \sup_h|\cdot| \le \sqrt{\frac{\log|\H|+\log(2/\delta)}{2n}}. \]
+<p>Infinite \(\H\) needs a complexity measure that is not cardinality.</p>
+
+<div class="env def"><span class="lab">Definition <em>Rademacher complexity</em></span>
+<p>With \(\sigma_i\) i.i.d. uniform on \(\{\pm1\}\), the empirical Rademacher complexity of \(\mathcal{F}\) on \(S\) is \(\hat{\mathfrak R}_S(\mathcal F)=\E_\sigma\big[\sup_{f\in\mathcal F}\frac1n\sum_i\sigma_i f(x_i)\big]\), and \(\mathfrak R_n(\mathcal F)=\E_S[\hat{\mathfrak R}_S]\).</p></div>
+<p>It measures how well the class correlates with pure noise — i.e. its capacity to overfit, defined operationally.</p>
+
+<div class="env thm"><span class="lab">Theorem <em>Rademacher generalization bound</em></span>
+<p>For loss bounded in \([0,1]\), with probability \(\ge1-\delta\), simultaneously for all \(h\in\H\):</p>
+\[ R(h) \le \hat R_S(h) + 2\mathfrak R_n(\ell\circ\H) + \sqrt{\frac{\log(1/\delta)}{2n}} . \]</div>
+<div class="env prf"><span class="lab">Proof sketch</span>
+<p>Let \(\Phi(S)=\sup_h(R(h)-\hat R_S(h))\). Changing one sample moves \(\Phi\) by at most \(1/n\), so McDiarmid gives \(\Phi\le\E\Phi+\sqrt{\log(1/\delta)/2n}\). Then bound \(\E\Phi\) by symmetrization: introduce a ghost sample \(S'\), write \(R(h)=\E_{S'}\hat R_{S'}(h)\), push the sup inside the expectation, and note that swapping \((x_i,x_i')\) is distributionally neutral — which introduces the signs \(\sigma_i\) and yields \(\E\Phi\le2\mathfrak R_n\).</p></div>
+
+<h4>VC dimension</h4>
+<p>\(\H\) shatters \(C\subseteq\X\) if it realizes all \(2^{|C|}\) labelings; \(\mathrm{VC}(\H)\) is the largest shatterable size. Sauer–Shelah: the growth function satisfies \(\Pi_\H(n)\le\sum_{i=0}^{d}\binom ni \le (en/d)^d\) for \(d=\mathrm{VC}(\H)\) — polynomial, not exponential, past \(n=d\). Massart's lemma then converts the growth function into a Rademacher bound, giving</p>
+\[ R(h)\ \le\ \hat R_S(h) + O\!\left(\sqrt{\frac{d\log(n/d)+\log(1/\delta)}{n}}\right). \]
+<p>Reference points: linear classifiers in \(\R^d\) have \(\mathrm{VC}=d+1\); axis-aligned rectangles in \(\R^d\) have \(2d\); a network with \(W\) weights and piecewise-linear activations has \(\mathrm{VC}=\tilde O(WL)\).</p>
+
+<div class="pit"><span class="lab">Where the classical theory breaks</span>
+<p>Modern networks have \(W \gg n\), so the VC bound exceeds 1 and says nothing; they also fit random labels perfectly (Zhang et al., 2017), so no bound depending only on \(\H\) can explain their generalization. Three partial repairs: <strong>margin/norm-based</strong> bounds that depend on \(\|W\|\) rather than parameter count; <strong>PAC-Bayes</strong> bounds, \(\E_{h\sim Q}R(h)\le\E_{h\sim Q}\hat R_S(h)+\sqrt{\tfrac{\KL(Q\|P)+\log(n/\delta)}{2(n-1)}}\), which are the tightest non-vacuous bounds achieved for real networks; and <strong>implicit regularization</strong> — SGD on separable data converges in direction to the max-margin solution, so the algorithm, not the hypothesis class, does the constraining.</p></div>
+
+<p><strong>Double descent.</strong> Test error rises to a peak at the interpolation threshold \(n\approx\) #parameters, then <em>falls again</em> as capacity grows further. The classical U-curve is the left half of a longer curve. Mechanism: past the threshold, infinitely many interpolating solutions exist and the optimizer selects a minimum-norm one, whose norm decreases as the model widens.</p>
+</section>
+
+<div class="part" id="p3">
+  <p class="pn">Part III</p>
+  <h2>Classical machine learning</h2>
+  <p>Everything before backpropagation. Still the right answer on tabular data, and the source of most of deep learning's vocabulary.</p>
+</div>
+
+<section id="s7">
+<h3><span class="n">7</span> <span>Linear regression and ridge</span></h3>
+
+<p>Model \(y = Xw+\varepsilon\), \(\varepsilon\sim\N(0,\sigma^2 I)\). The log-likelihood is \(-\frac{1}{2\sigma^2}\|y-Xw\|^2 + \text{const}\), so <strong>MLE = least squares</strong>, and \(\hat w = (X\T X)^{-1}X\T y = X^+y\).</p>
+
+<div class="env thm"><span class="lab">Theorem <em>Gauss–Markov</em></span>
+<p>Among all linear unbiased estimators \(\tilde w = Cy\), the OLS estimator has minimum variance: \(\Var(\tilde w)-\Var(\hat w)\succeq0\).</p></div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>Write \(C = (X\T X)^{-1}X\T + D\). Unbiasedness \(\E[Cy]=CXw=w\) for all \(w\) forces \(DX=0\). Then \(\Var(Cy)=\sigma^2CC\T = \sigma^2[(X\T X)^{-1}+DD\T]\) since the cross terms contain \(DX=0\). \(DD\T\succeq0\).</p></div>
+
+<p><strong>Ridge as MAP.</strong> Put \(w\sim\N(0,\tau^2 I)\). The posterior mode maximizes \(-\frac{1}{2\sigma^2}\|y-Xw\|^2-\frac{1}{2\tau^2}\|w\|^2\), i.e. minimizes \(\|y-Xw\|^2+\lambda\|w\|^2\) with \(\lambda=\sigma^2/\tau^2\). So \(\hat w_\lambda=(X\T X+\lambda I)^{-1}X\T y\). In the SVD basis \(X=U\Sigma V\T\):</p>
+\[ \hat w_\lambda = \sum_i \frac{\sigma_i}{\sigma_i^2+\lambda}\,(u_i\T y)\,v_i, \qquad \hat y = \sum_i \frac{\sigma_i^2}{\sigma_i^2+\lambda}(u_i\T y)u_i . \]
+<p>Ridge shrinks each principal direction by \(\sigma_i^2/(\sigma_i^2+\lambda)\): directions with large data variance are barely touched, low-variance directions are crushed. Effective degrees of freedom \(\mathrm{df}(\lambda)=\sum_i\sigma_i^2/(\sigma_i^2+\lambda)\) interpolates from \(p\) to \(0\). Bias grows, variance falls — the bias–variance identity of §6 made explicit and controllable.</p>
+
+<p><strong>LASSO</strong> replaces \(\lambda\|w\|_2^2\) with \(\lambda\|w\|_1\): no closed form, but the prox from §5 gives coordinate-wise soft-thresholding and exact zeros. The Bayesian reading is a Laplace prior.</p>
+</section>
+
+<section id="s8">
+<h3><span class="n">8</span> <span>Logistic regression and GLMs</span></h3>
+
+<p>\(p(y=1\mid x)=\sigma(w\T x)\). Negative log-likelihood over \(y_i\in\{0,1\}\):</p>
+\[ \L(w) = -\sum_i\big[y_i\log\sigma(w\T x_i)+(1-y_i)\log(1-\sigma(w\T x_i))\big]. \]
+<p>Using \(\sigma'=\sigma(1-\sigma)\), and writing \(\mu_i=\sigma(w\T x_i)\):</p>
+\[ \nabla\L = X\T(\mu-y), \qquad \nabla^2\L = X\T S X,\quad S=\diag\big(\mu_i(1-\mu_i)\big)\succeq0. \]
+<p>The Hessian is PSD, so \(\L\) is convex — no local minima. Newton's method \(w\leftarrow w-(X\T SX)^{-1}X\T(\mu-y)\) rearranges into <strong>IRLS</strong>: \(w\leftarrow(X\T SX)^{-1}X\T S z\) with working response \(z = Xw + S^{-1}(y-\mu)\), i.e. a weighted least-squares solve per iteration.</p>
+
+<div class="pit"><span class="lab">Separable data</span><p>If the classes are linearly separable, the MLE does not exist — \(\|w\|\to\infty\) drives the likelihood to 1. Any \(\ell_2\) penalty restores a finite optimum. Without one, gradient descent still converges <em>in direction</em> to the max-margin separator, at rate \(O(1/\log t)\): the implicit-regularization result behind the double-descent story in §6.</p></div>
+
+<p><strong>GLM template.</strong> Response in an exponential family, linear predictor \(\eta=w\T x\), link \(g\) with \(g(\mu)=\eta\). Because \(\mu=\nabla A(\eta)\) (§3), the score always takes the form \(\nabla\L = \sum_i(\mu_i-y_i)x_i\) under the canonical link. Gaussian + identity → linear regression; Bernoulli + logit → logistic; Poisson + log → Poisson regression; categorical + softmax → multinomial logistic. One derivation, four models.</p>
+</section>
+
+<section id="s9">
+<h3><span class="n">9</span> <span>SVMs: the dual, derived</span></h3>
+
+<p>Hard-margin primal, labels \(y_i\in\{\pm1\}\): the geometric margin of a point is \(y_i(w\T x_i+b)/\|w\|\). Fixing the functional margin at 1,</p>
+\[ \min_{w,b}\ \tfrac12\|w\|^2 \quad\text{s.t.}\quad y_i(w\T x_i+b)\ge 1\ \ \forall i. \]
+<p>Lagrangian with \(\alpha_i\ge0\): \(L=\tfrac12\|w\|^2-\sum_i\alpha_i[y_i(w\T x_i+b)-1]\). Stationarity:</p>
+\[ \nabla_w L = w-\sum_i\alpha_i y_i x_i = 0 \ \Rightarrow\ w=\sum_i\alpha_i y_i x_i, \qquad \partial_b L = -\sum_i\alpha_i y_i = 0. \]
+<p>Substituting back eliminates \(w\) and \(b\) and gives the dual</p>
+\[ \max_{\alpha\ge0}\ \sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_iy_j\,x_i\T x_j \quad\text{s.t.}\quad \sum_i\alpha_iy_i=0. \]
+
+<div class="key"><span class="lab">Two payoffs, both from KKT</span>
+<p><strong>Sparsity.</strong> Complementary slackness \(\alpha_i[y_i(w\T x_i+b)-1]=0\) forces \(\alpha_i=0\) unless the margin constraint is tight. Only points <em>on</em> the margin contribute to \(w\) — the support vectors.<br>
+<strong>Kernelization.</strong> The data enters only as inner products \(x_i\T x_j\). Replace with \(k(x_i,x_j)=\langle\phi(x_i),\phi(x_j)\rangle\) and you fit in a feature space you never construct.</p></div>
+
+<p>Soft margin adds slacks \(\xi_i\ge0\): \(\min\tfrac12\|w\|^2+C\sum\xi_i\) s.t. \(y_i(w\T x_i+b)\ge1-\xi_i\). At the optimum \(\xi_i=\max(0,1-y_if(x_i))\), so this is exactly regularized <strong>hinge loss</strong>: \(\min \sum_i[1-y_if(x_i)]_+ + \tfrac{1}{2C}\|w\|^2\). The dual constraint becomes a box, \(0\le\alpha_i\le C\).</p>
+
+<div class="env thm"><span class="lab">Theorem <em>Representer theorem</em></span>
+<p>For any minimizer of \(\sum_i \ell(y_i,f(x_i)) + \Omega(\|f\|_\H)\) over an RKHS \(\H\) with \(\Omega\) strictly increasing, the solution admits \(f^\star(\cdot)=\sum_i\alpha_i k(x_i,\cdot)\).</p></div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>Decompose \(f = f_\parallel + f_\perp\) with \(f_\parallel\in\operatorname{span}\{k(x_i,\cdot)\}\). By the reproducing property \(f(x_j)=\langle f,k(x_j,\cdot)\rangle = f_\parallel(x_j)\), so \(f_\perp\) does not change the loss term. But \(\|f\|^2=\|f_\parallel\|^2+\|f_\perp\|^2\), so any \(f_\perp\ne0\) strictly increases \(\Omega\). Hence \(f_\perp=0\).</p></div>
+<p>An infinite-dimensional optimization collapses to \(n\) coefficients. <strong>Mercer:</strong> \(k\) is a valid kernel iff the Gram matrix \(K\) is PSD for every finite sample. RBF \(k(x,x')=\exp(-\|x-x'\|^2/2\sigma^2)\) corresponds to an infinite-dimensional \(\phi\) — visible from its Taylor expansion, which contains every polynomial degree.</p>
+</section>
+
+<section id="s10">
+<h3><span class="n">10</span> <span>Gaussian processes</span></h3>
+
+<p>Place a prior \(f\sim\mathcal{GP}(0,k)\), so any finite set of function values is jointly Gaussian. With noisy observations \(y = f(X)+\varepsilon\), \(\varepsilon\sim\N(0,\sigma^2I)\), the joint over training outputs and a test value \(f_\star\) is</p>
+\[ \begin{bmatrix} y \\ f_\star\end{bmatrix} \sim \N\left(0, \begin{bmatrix} K+\sigma^2 I & k_\star \\ k_\star\T & k_{\star\star}\end{bmatrix}\right), \]
+<p>and the Gaussian conditioning formula from §3 immediately gives the posterior:</p>
+\[ \E[f_\star\mid y]=k_\star\T(K+\sigma^2I)^{-1}y, \qquad \Var[f_\star\mid y]=k_{\star\star}-k_\star\T(K+\sigma^2I)^{-1}k_\star. \]
+<p>The mean is a kernel-weighted combination of training targets — the representer theorem again, with \(\alpha=(K+\sigma^2I)^{-1}y\). The variance <em>shrinks near data and does not depend on \(y\)</em>, which is what makes GPs the reference model for calibrated uncertainty and for Bayesian optimization. Cost \(O(n^3)\) from the Cholesky solve; hyperparameters are set by maximizing the marginal likelihood \(\log p(y\mid X)=-\tfrac12 y\T(K+\sigma^2I)^{-1}y-\tfrac12\log\det(K+\sigma^2I)-\tfrac n2\log2\pi\) — a data-fit term against a complexity penalty, Occam's razor written down.</p>
+</section>
+
+<section id="s11">
+<h3><span class="n">11</span> <span>Trees, bagging, boosting</span></h3>
+
+<h4>Trees</h4>
+<p>CART greedily picks the split minimizing an impurity. For classification with class proportions \(p_k\) in a node: Gini \(=\sum_k p_k(1-p_k)\), entropy \(=-\sum_k p_k\log p_k\); for regression, node variance. Both Gini and entropy are strictly concave in \(p\), which is exactly the property that guarantees a split never increases the weighted impurity (Jensen). Trees are grown deep and cost-complexity pruned: \(\min_T \sum_{\text{leaves}}\text{impurity} + \alpha|T|\).</p>
+
+<h4>Bagging: the variance algebra</h4>
+<p>Average \(B\) predictors each with variance \(\sigma^2\) and pairwise correlation \(\rho\):</p>
+\[ \Var\Big(\tfrac1B\sum_b \hat f_b\Big) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2 . \]
+<p>The second term vanishes as \(B\to\infty\); the first does not. This single line explains random forests: bootstrapping alone leaves the trees highly correlated, so RF additionally samples \(m\approx\sqrt p\) features at each split purely to <em>reduce \(\rho\)</em>. It also explains why bagging helps unstable, low-bias learners (deep trees) and does nothing for stable ones (linear models).</p>
+
+<h4>AdaBoost is coordinate descent on exponential loss</h4>
+<p>Consider forward stagewise fitting of \(F_m = F_{m-1}+\beta_m G_m\) under \(\ell(y,F)=e^{-yF}\):</p>
+\[ (\beta_m,G_m)=\argmin_{\beta,G}\sum_i e^{-y_i(F_{m-1}(x_i)+\beta G(x_i))} = \argmin \sum_i w_i^{(m)}e^{-\beta y_iG(x_i)},\quad w_i^{(m)}=e^{-y_iF_{m-1}(x_i)}. \]
+<p>Split the sum by correct/incorrect: \(=e^{-\beta}\sum_{\text{correct}}w_i + e^{\beta}\sum_{\text{wrong}}w_i\). For fixed \(\beta>0\) this is minimized by the \(G\) with least weighted error \(\mathrm{err}_m=\frac{\sum_i w_i\mathbb 1[y_i\ne G(x_i)]}{\sum_i w_i}\). Differentiating in \(\beta\) and solving:</p>
+\[ \beta_m=\tfrac12\log\frac{1-\mathrm{err}_m}{\mathrm{err}_m}, \qquad w_i \leftarrow w_i\,e^{-\beta_m y_i G_m(x_i)}. \]
+<p>Those are AdaBoost's update rules exactly, with nothing left over. Note also that \(\argmin_F\E[e^{-yF}\mid x] = \tfrac12\log\frac{p(y=1\mid x)}{p(y=-1\mid x)}\): boosting estimates half the log-odds, which is why \(\sigma(2F)\) calibrates its output.</p>
+
+<h4>Gradient boosting and the second-order (XGBoost) form</h4>
+<p>Generic: fit each new tree to the negative functional gradient \(-\partial\ell(y_i,F(x_i))/\partial F(x_i)\) (squared loss → residuals). XGBoost instead takes a second-order expansion at the current \(F\), with \(g_i=\partial_F\ell\), \(h_i=\partial^2_F\ell\), and a tree penalty \(\Omega(f)=\gamma T+\tfrac12\lambda\sum_j w_j^2\):</p>
+\[ \tilde\L = \sum_j\Big[\big(\textstyle\sum_{i\in I_j}g_i\big)w_j + \tfrac12\big(\textstyle\sum_{i\in I_j}h_i+\lambda\big)w_j^2\Big] + \gamma T. \]
+<p>This is a decoupled quadratic per leaf, so \(w_j^\star = -\frac{G_j}{H_j+\lambda}\) and the optimal objective is \(-\tfrac12\sum_j\frac{G_j^2}{H_j+\lambda}+\gamma T\). The split gain is that quantity before minus after:</p>
+\[ \mathrm{Gain}=\tfrac12\Big[\tfrac{G_L^2}{H_L+\lambda}+\tfrac{G_R^2}{H_R+\lambda}-\tfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\Big]-\gamma. \]
+<p>The \(-\gamma\) makes pruning part of the objective rather than a heuristic, and \(\lambda\) shrinks leaves with little Hessian mass.</p>
+</section>
+
+<section id="s12">
+<h3><span class="n">12</span> <span>Unsupervised: PCA, k-means, EM, HMMs</span></h3>
+
+<h4>PCA, two derivations that agree</h4>
+<p><em>Maximum variance.</em> Centre \(X\); maximize \(\Var(Xw)=w\T\hat\Sigma w\) subject to \(\|w\|=1\). Lagrangian \(w\T\hat\Sigma w-\lambda(w\T w-1)\), stationarity \(\hat\Sigma w=\lambda w\). So \(w\) is an eigenvector and the variance captured is \(\lambda\) — take the largest.</p>
+<p><em>Minimum reconstruction error.</em> Minimize \(\sum_i\|x_i-UU\T x_i\|^2\) over orthonormal \(U\in\R^{p\times k}\). Expand: \(=\sum_i\|x_i\|^2-\Tr(U\T \hat\Sigma U)\cdot n\), so minimizing error is maximizing \(\Tr(U\T\hat\Sigma U)\) — the same eigenproblem. Both are Eckart–Young on the centred data matrix.</p>
+<p><em>Probabilistic PCA</em> closes the loop: \(x = Wz+\mu+\varepsilon\), \(z\sim\N(0,I)\), \(\varepsilon\sim\N(0,\sigma^2I)\) has marginal \(\N(\mu, WW\T+\sigma^2I)\), and its MLE recovers the principal subspace with \(W_{\text{ML}}=U_k(\Lambda_k-\sigma^2I)^{1/2}R\). As \(\sigma^2\to0\) it becomes classical PCA; the linear VAE of §23 is this model with an amortized encoder.</p>
+
+<h4>k-means is coordinate descent</h4>
+<p>Objective \(J(\{c_k\},\{r_{ik}\})=\sum_i\sum_k r_{ik}\|x_i-c_k\|^2\), \(r_{ik}\in\{0,1\}\), \(\sum_k r_{ik}=1\). Minimizing over \(r\) with \(c\) fixed assigns each point to its nearest centroid; minimizing over \(c\) with \(r\) fixed gives \(\partial J/\partial c_k = -2\sum_i r_{ik}(x_i-c_k)=0\Rightarrow c_k = \frac{\sum_i r_{ik}x_i}{\sum_i r_{ik}}\), the mean. Both steps weakly decrease \(J\) and \(J\ge0\), so Lloyd's algorithm converges — to a local minimum, hence k-means++ seeding, which gives an \(O(\log k)\) approximation guarantee in expectation.</p>
+
+<h4>EM, derived from the ELBO</h4>
+<p>Maximize \(\log p_\theta(x)=\sum_i\log\sum_z p_\theta(x_i,z)\). Using §4's identity for each \(i\), \(\log p_\theta(x_i) = \mathcal{F}(q_i,\theta) + \KL(q_i\|p_\theta(z\mid x_i))\) where \(\mathcal F(q,\theta)=\E_q[\log p_\theta(x,z)]+H(q)\).</p>
+<ul>
+<li><strong>E-step:</strong> maximize over \(q_i\) with \(\theta\) fixed. The KL term is the only \(q\)-dependence, so the optimum is \(q_i(z)=p_\theta(z\mid x_i)\) and the bound becomes <em>tight</em>.</li>
+<li><strong>M-step:</strong> maximize \(\E_{q}[\log p_\theta(x,z)]\) over \(\theta\) — often closed-form because the log is now inside the sum.</li>
+</ul>
+<p>Since the E-step makes \(\mathcal F=\log p_{\theta^{t}}(x)\) and the M-step can only increase \(\mathcal F\), we get \(\log p_{\theta^{t+1}}(x)\ge\mathcal F(q^t,\theta^{t+1})\ge\mathcal F(q^t,\theta^t)=\log p_{\theta^t}(x)\): <strong>monotone ascent</strong>, guaranteed.</p>
+
+<p><strong>GMM instance.</strong> \(p(x)=\sum_k\pi_k\N(x\mid\mu_k,\Sigma_k)\). E-step responsibilities \(\gamma_{ik}=\frac{\pi_k\N(x_i\mid\mu_k,\Sigma_k)}{\sum_j\pi_j\N(x_i\mid\mu_j,\Sigma_j)}\). M-step, with \(N_k=\sum_i\gamma_{ik}\):</p>
+\[ \mu_k=\tfrac1{N_k}\sum_i\gamma_{ik}x_i,\quad \Sigma_k=\tfrac1{N_k}\sum_i\gamma_{ik}(x_i-\mu_k)(x_i-\mu_k)\T,\quad \pi_k=\tfrac{N_k}{n}. \]
+<p>Taking \(\Sigma_k=\epsilon I\) with \(\epsilon\to0\) makes the responsibilities collapse to hard 0/1 assignments and recovers k-means exactly. The likelihood is unbounded (a component can collapse onto one point), so regularize \(\Sigma_k\).</p>
+
+<h4>HMMs</h4>
+<p>Latent chain \(z_t\) with transition \(A_{ij}=p(z_t=j\mid z_{t-1}=i)\) and emission \(B_j(x)\). Define \(\alpha_t(j)=p(x_{1:t},z_t=j)\) and \(\beta_t(j)=p(x_{t+1:T}\mid z_t=j)\):</p>
+\[ \alpha_t(j)=B_j(x_t)\sum_i\alpha_{t-1}(i)A_{ij}, \qquad \beta_t(i)=\sum_j A_{ij}B_j(x_{t+1})\beta_{t+1}(j). \]
+<p>Then \(p(x_{1:T})=\sum_j\alpha_T(j)\) in \(O(TK^2)\) rather than \(O(K^T)\), and \(\gamma_t(j)\propto\alpha_t(j)\beta_t(j)\). Replacing the sum with a max gives <strong>Viterbi</strong> (the MAP path, with backpointers); plugging \(\gamma,\xi\) into EM gives <strong>Baum–Welch</strong>. The same forward recursion, run with real-valued state and Gaussian noise, is the Kalman filter; run with a differentiable gate, it is an RNN.</p>
+</section>
+
+<section id="s13">
+<h3><span class="n">13</span> <span>Generative vs discriminative</span></h3>
+
+<p>Discriminative models \(p(y\mid x)\); generative models \(p(x,y)=p(y)p(x\mid y)\) and use Bayes. <strong>Naive Bayes</strong> assumes \(p(x\mid y)=\prod_j p(x_j\mid y)\); taking logs gives a <em>linear</em> decision function, so it lives in the same hypothesis class as logistic regression but estimates its parameters differently. <strong>LDA</strong> assumes \(p(x\mid y=k)=\N(\mu_k,\Sigma)\) with shared \(\Sigma\); the log-odds are then</p>
+\[ \log\frac{p(y=1\mid x)}{p(y=0\mid x)}=x\T\Sigma^{-1}(\mu_1-\mu_0)-\tfrac12(\mu_1+\mu_0)\T\Sigma^{-1}(\mu_1-\mu_0)+\log\tfrac{\pi_1}{\pi_0}, \]
+<p>again linear. Let \(\Sigma_k\) differ and the quadratic terms survive — QDA.</p>
+<div class="key"><span class="lab">Ng &amp; Jordan, 2001</span><p>The generative model converges to its (higher) asymptotic error at rate \(O(\log p/n)\); the discriminative model converges to its (lower) asymptotic error at rate \(O(p/n)\). So naive Bayes wins in the small-\(n\) regime and logistic regression wins eventually, and the crossover moves right as \(p\) grows. The same trade-off reappears as pretraining (generative, data-efficient) versus task fine-tuning (discriminative, asymptotically better).</p></div>
+</section>
+
+<div class="part" id="p4">
+  <p class="pn">Part IV</p>
+  <h2>Deep learning</h2>
+  <p>The machinery: how gradients flow, why they vanish, what each optimizer is actually approximating, and the four families of generative model.</p>
+</div>
+
+<section id="s14">
+<h3><span class="n">14</span> <span>Feedforward networks and approximation</span></h3>
+
+<p>An \(L\)-layer MLP: \(a^{(0)}=x\), \(z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)}\), \(a^{(l)}=\phi(z^{(l)})\). Without the nonlinearity the composition collapses to a single linear map, so \(\phi\) is the entire source of expressive power.</p>
+
+<div class="env thm"><span class="lab">Theorem <em>Universal approximation</em></span>
+<p>(Cybenko 1989, Hornik 1991.) For any non-polynomial continuous \(\phi\), finite sums \(\sum_{i=1}^N v_i\phi(w_i\T x+b_i)\) are dense in \(C(K)\) for compact \(K\subset\R^d\) under the sup norm.</p></div>
+
+<div class="pit"><span class="lab">What it does and doesn't say</span><p>It is an existence result about a <em>single hidden layer of unbounded width</em>. It gives no bound on \(N\) (which can be exponential in \(d\)), no algorithm for finding the weights, and no generalization guarantee. Depth is what makes it practical: there are functions computable by a depth-\(k\) network with \(O(n)\) units that require \(\Omega(2^{\sqrt n})\) units at depth \(k-1\) (Telgarsky). A ReLU network of depth \(L\) and width \(w\) carves input space into up to \(O((w/d)^{dL})\) linear regions — depth multiplies regions, width only adds.</p></div>
+
+<div class="tw"><table>
+<thead><tr><th>Activation</th><th>\(\phi(z)\)</th><th>\(\phi'(z)\)</th><th>Behaviour</th></tr></thead>
+<tbody>
+<tr><td>Sigmoid</td><td>\((1+e^{-z})^{-1}\)</td><td>\(\phi(1-\phi)\le\tfrac14\)</td><td>saturates both sides; gradient ≤ ¼ per layer</td></tr>
+<tr><td>Tanh</td><td>\(\tanh z\)</td><td>\(1-\phi^2\le1\)</td><td>zero-centred; still saturates</td></tr>
+<tr><td>ReLU</td><td>\(\max(0,z)\)</td><td>\(\mathbb 1[z>0]\)</td><td>no saturation for \(z>0\); dead units for \(z&lt;0\)</td></tr>
+<tr><td>GELU</td><td>\(z\,\Phi(z)\)</td><td>\(\Phi(z)+z\varphi(z)\)</td><td>smooth, non-monotone near 0; transformer default</td></tr>
+<tr><td>SwiGLU</td><td>\((W_1x\odot\sigma(\beta W_2 x))W_3\)</td><td>—</td><td>gated; standard in modern LLM FFNs</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s15">
+<h3><span class="n">15</span> <span>Backpropagation, derived</span></h3>
+
+<p>Let \(\ell\) be the scalar loss and define the layer error \(\delta^{(l)}=\partial\ell/\partial z^{(l)}\). At the output, for softmax + cross-entropy, §2 gives \(\delta^{(L)}=a^{(L)}-y\). For a hidden layer, \(z^{(l+1)}=W^{(l+1)}\phi(z^{(l)})+b^{(l+1)}\), so by the chain rule with \(\partial z^{(l+1)}_j/\partial z^{(l)}_i = W^{(l+1)}_{ji}\phi'(z^{(l)}_i)\):</p>
+\[ \delta^{(l)}_i=\sum_j\delta^{(l+1)}_j W^{(l+1)}_{ji}\phi'(z^{(l)}_i) \quad\Longleftrightarrow\quad \boxed{\ \delta^{(l)}=\big(W^{(l+1)\mathsf T}\delta^{(l+1)}\big)\odot\phi'(z^{(l)})\ } \]
+<p>and the parameter gradients follow in one line each:</p>
+\[ \frac{\partial\ell}{\partial W^{(l)}}=\delta^{(l)}a^{(l-1)\mathsf T}, \qquad \frac{\partial\ell}{\partial b^{(l)}}=\delta^{(l)} . \]
+<p>Four equations, and every deep-learning framework is an implementation of them plus a graph walker. Batched, \(a^{(l-1)}\) becomes \(A^{(l-1)}\in\R^{d\times B}\) and \(\partial\ell/\partial W^{(l)}=\Delta^{(l)}A^{(l-1)\mathsf T}\), summing over the batch automatically.</p>
+
+<div class="key"><span class="lab">Why gradients vanish — spectrally</span>
+<p>Unrolling, \(\delta^{(1)} = \Big(\prod_{l=2}^{L} D^{(l)}W^{(l)\mathsf T}\Big)\delta^{(L)}\) with \(D^{(l)}=\diag(\phi'(z^{(l)}))\). The gradient norm is therefore controlled by a product of \(L\) matrix norms. If each \(\|D W\T\|\approx\gamma\), then \(\|\delta^{(1)}\|\approx\gamma^{L}\|\delta^{(L)}\|\): exponential decay for \(\gamma&lt;1\), explosion for \(\gamma>1\). With sigmoids \(\|D\|\le\tfrac14\), so \(\gamma&lt;1\) essentially always — the historical reason deep networks did not train. Every fix targets \(\gamma\): ReLU makes \(D\in\{0,1\}\); careful initialization makes \(\E\|W\|\) put \(\gamma\approx1\); normalization rescales activations each layer; residual connections change the product to \(\prod(I+F'_l)\), whose expansion contains an identity path with gradient exactly 1.</p></div>
+
+<p><strong>Gradient checking.</strong> Compare against the centred difference \(\frac{\ell(\theta+\epsilon e_i)-\ell(\theta-\epsilon e_i)}{2\epsilon}\), which has \(O(\epsilon^2)\) truncation error versus \(O(\epsilon)\) for the forward difference; \(\epsilon\approx10^{-5}\) in float64. Use the relative error \(\frac{|g_{\text{num}}-g_{\text{an}}|}{\max(|g_{\text{num}}|,|g_{\text{an}}|)}<10^{-7}\) as the criterion, and disable dropout and other stochastic layers first.</p>
+</section>
+
+<section id="s16">
+<h3><span class="n">16</span> <span>Initialization: the variance calculation</span></h3>
+
+<p>Treat weights as i.i.d. mean-zero with variance \(\sigma_w^2\), independent of the inputs. For \(z_i=\sum_{j=1}^{n_{\text{in}}}W_{ij}a_j\),</p>
+\[ \Var(z_i)=\sum_j\Var(W_{ij})\E[a_j^2] = n_{\text{in}}\,\sigma_w^2\,\E[a^2]. \]
+<p>To keep \(\Var(z)\) constant across layers in the <em>forward</em> pass we need \(n_{\text{in}}\sigma_w^2\,\E[a^2]/\Var(z)=1\); the backward pass gives the mirror condition with \(n_{\text{out}}\).</p>
+<ul>
+<li><strong>Tanh / linear regime</strong> (\(\E[a^2]\approx\Var(z)\)): forward wants \(\sigma_w^2=1/n_{\text{in}}\), backward wants \(1/n_{\text{out}}\). <strong>Xavier/Glorot</strong> compromises: \(\sigma_w^2=\frac{2}{n_{\text{in}}+n_{\text{out}}}\).</li>
+<li><strong>ReLU</strong>: for symmetric \(z\), \(\E[\max(0,z)^2]=\tfrac12\E[z^2]\) — half the mass is zeroed. The factor 2 must be paid back: <strong>He</strong> initialization \(\sigma_w^2=2/n_{\text{in}}\).</li>
+<li><strong>Residual networks</strong>: with \(L\) blocks each adding variance, scale the residual branch by \(1/\sqrt L\) (or zero-init its last layer, as in Fixup/ReZero) so the block starts as the identity.</li>
+<li><strong>Transformers</strong>: scale output projections by \(1/\sqrt{2L}\) (GPT-2 convention) for the same reason — the residual stream must not accumulate variance linearly in depth.</li>
+</ul>
+<p>Biases start at zero. Never initialize weights at zero: every unit in a layer would receive an identical gradient and remain identical forever — symmetry is broken only by the random draw.</p>
+</section>
+
+<section id="s17">
+<h3><span class="n">17</span> <span>Normalization, forward and backward</span></h3>
+
+<p>Batch norm, per feature over a batch of size \(m\):</p>
+\[ \mu=\tfrac1m\sum_i x_i,\quad \sigma^2=\tfrac1m\sum_i(x_i-\mu)^2,\quad \hat x_i=\frac{x_i-\mu}{\sqrt{\sigma^2+\epsilon}},\quad y_i=\gamma\hat x_i+\beta. \]
+<p>The backward pass must account for \(\mu\) and \(\sigma^2\) depending on <em>every</em> \(x_i\). Writing \(\hat\sigma=\sqrt{\sigma^2+\epsilon}\) and propagating through all three paths:</p>
+\[ \frac{\partial\ell}{\partial\hat x_i}=\gamma\frac{\partial\ell}{\partial y_i},\qquad \frac{\partial\ell}{\partial\sigma^2}=-\tfrac{1}{2}\hat\sigma^{-3}\sum_i\frac{\partial\ell}{\partial\hat x_i}(x_i-\mu),\qquad \frac{\partial\ell}{\partial\mu}=-\hat\sigma^{-1}\sum_i\frac{\partial\ell}{\partial\hat x_i}, \]
+\[ \frac{\partial\ell}{\partial x_i}=\frac{1}{m\hat\sigma}\left(m\frac{\partial\ell}{\partial\hat x_i}-\sum_j\frac{\partial\ell}{\partial\hat x_j}-\hat x_i\sum_j\frac{\partial\ell}{\partial\hat x_j}\hat x_j\right). \]
+<p>Read the collapsed form: the incoming gradient has its mean subtracted and its component along \(\hat x\) removed. BatchNorm <em>projects the gradient orthogonal to the current activation direction</em> and rescales by \(1/\hat\sigma\) — which is why it makes the loss surface smoother (it bounds the gradient's effective Lipschitz constant) rather than because it reduces "internal covariate shift", the original but since-disputed explanation.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Variant</th><th>Normalizes over</th><th>Batch-dependent?</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td>BatchNorm</td><td>batch, per channel</td><td>yes — needs running stats at test time</td><td>CNNs</td></tr>
+<tr><td>LayerNorm</td><td>features, per token</td><td>no</td><td>transformers, RNNs</td></tr>
+<tr><td>RMSNorm</td><td>features, no mean subtraction: \(x/\sqrt{\overline{x^2}+\epsilon}\cdot\gamma\)</td><td>no</td><td>Llama-class LLMs — cheaper, same quality</td></tr>
+<tr><td>GroupNorm</td><td>channel groups, per sample</td><td>no</td><td>detection, segmentation, small batches</td></tr>
+</tbody></table></div>
+
+<p><strong>Pre-LN vs post-LN.</strong> Post-LN (\(x\leftarrow\mathrm{LN}(x+F(x))\), the original transformer) puts the normalization on the residual path, so gradients through deep stacks need warmup to stay stable. Pre-LN (\(x\leftarrow x+F(\mathrm{LN}(x))\)) leaves a clean identity path from the loss to every layer and trains without warmup; it is now standard. A scale-invariance consequence: after any normalization layer, \(\mathrm{Norm}(cx)=\mathrm{Norm}(x)\), so the gradient w.r.t. the preceding weights is orthogonal to those weights and \(\|W\|\) grows monotonically — which couples weight decay and learning rate in a way §19 revisits.</p>
+</section>
+
+<section id="s18">
+<h3><span class="n">18</span> <span>Optimizers</span></h3>
+
+<p><strong>SGD with momentum</strong> is the discretized heavy ball: \(v\leftarrow\beta v+g\), \(\theta\leftarrow\theta-\eta v\). Unrolling, \(v_t = \sum_{k}\beta^{k}g_{t-k}\), an exponential moving average with effective step \(\eta/(1-\beta)\) in a consistent direction — so raising \(\beta\) from 0.9 to 0.99 multiplies the effective learning rate by 10. On a quadratic with condition number \(\kappa\), momentum improves the rate from \(1-1/\kappa\) to \(1-1/\sqrt\kappa\) with \(\beta=\big(\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}\big)^2\). Nesterov evaluates the gradient at the look-ahead point \(\theta-\eta\beta v\), which adds a correction proportional to the change in gradient — a cheap curvature estimate.</p>
+
+<p><strong>Adaptive methods</strong> all divide by a running second moment: AdaGrad by \(\sqrt{\sum_{k\le t}g_k^2}\) (monotonically shrinking, so it stalls on non-convex problems), RMSProp by an EMA \(\sqrt{v_t}\) with \(v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2\) (which does not stall).</p>
+
+<h4>Adam, including why bias correction exists</h4>
+\[ m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\qquad v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2 . \]
+<p>Unrolling from \(m_0=0\): \(m_t=(1-\beta_1)\sum_{k=1}^{t}\beta_1^{t-k}g_k\). If the \(g_k\) had a stationary mean \(g\), then \(\E[m_t]=g(1-\beta_1)\sum_{k=1}^t\beta_1^{t-k}=g(1-\beta_1^t)\) — biased toward zero, severely so at small \(t\) (at \(t=1\), \(\beta_1=0.9\): a factor of 10 too small). Hence</p>
+\[ \hat m_t=\frac{m_t}{1-\beta_1^t},\quad \hat v_t=\frac{v_t}{1-\beta_2^t},\quad \theta\leftarrow\theta-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}. \]
+<p>The update magnitude is bounded by roughly \(\eta\) per coordinate regardless of gradient scale — Adam is closer to sign descent than to gradient descent, which is why it copes with the wildly varying gradient scales of transformer blocks and why its learning rate is ~\(10^{-3}\text{–}10^{-4}\) rather than SGD's ~\(10^{-1}\).</p>
+
+<div class="key"><span class="lab">AdamW: weight decay ≠ L2</span>
+<p>Adding \(\tfrac\lambda2\|\theta\|^2\) to the loss contributes \(\lambda\theta\) to \(g\), which then goes <em>through</em> the \(1/\sqrt{\hat v}\) rescaling — so parameters with large historical gradients get decayed less, which is the opposite of the intent. AdamW decouples it: \(\theta\leftarrow\theta-\eta\hat m/(\sqrt{\hat v}+\epsilon)-\eta\lambda\theta\). The decay is now uniform. This is not a minor detail; it is worth multiple points of accuracy and is the default everywhere.</p></div>
+
+<h4>Second-order and natural gradient</h4>
+<p>Newton's step \(\theta\leftarrow\theta-H^{-1}g\) is affine-invariant but \(H\) is \(p\times p\) and indefinite. The <strong>natural gradient</strong> replaces \(H\) with the Fisher information \(F=\E_{p_\theta}[\nabla\log p_\theta\,\nabla\log p_\theta\T] = -\E[\nabla^2\log p_\theta]\), which is always PSD. Its meaning: \(F\) is the Hessian of \(\KL(p_\theta\|p_{\theta+\delta})\) at \(\delta=0\), since</p>
+\[ \KL(p_\theta\,\|\,p_{\theta+\delta})=\tfrac12\delta\T F\delta+O(\|\delta\|^3). \]
+<p>So \(\tilde g = F^{-1}g\) is the steepest-descent direction under a <em>distributional</em> metric rather than a Euclidean one on parameters — it moves the model's predictions a fixed amount, independent of how the model is parameterized. This is the mathematical core of TRPO/NPG in §40. K-FAC makes it tractable by approximating \(F\) blockwise as a Kronecker product \(A\otimes G\) of input and gradient covariances, so \((A\otimes G)^{-1}=A^{-1}\otimes G^{-1}\) — two small inverses instead of one huge one. Muon and related methods take a different route: orthogonalize the momentum matrix (via Newton–Schulz), which conditions the update spectrally rather than diagonally.</p>
+
+<h4>Schedules</h4>
+<p>Linear warmup then cosine decay \(\eta_t=\eta_{\min}+\tfrac12(\eta_{\max}-\eta_{\min})(1+\cos(\pi t/T))\) is the default. Warmup exists because Adam's \(\hat v\) is estimated from very few samples early on and its variance is large; warmup is a variance-limiting device (this is exactly what RAdam formalizes). <strong>Linear scaling rule:</strong> multiplying batch size by \(k\) requires multiplying the learning rate by \(k\) to keep the SGD noise scale \(\eta/B\) fixed — valid until the gradient noise stops dominating, past which returns to larger batches vanish.</p>
+</section>
+
+<section id="s19">
+<h3><span class="n">19</span> <span>Regularization</span></h3>
+
+<p><strong>Dropout.</strong> Zero each unit independently with probability \(p\), scaling survivors by \(1/(1-p)\) at train time so \(\E[\tilde a]=a\) and test time needs no change. Two readings: it trains an exponential ensemble of \(2^n\) subnetworks with shared weights, approximately averaged by the deterministic forward pass at test time; and, for linear regression, marginalizing the dropout noise gives exactly a data-dependent \(\ell_2\) penalty \(\frac{p}{1-p}\sum_j\|X_{\cdot j}\|^2 w_j^2\). Keeping dropout on at test time and averaging samples is <em>Monte Carlo dropout</em>, a variational approximation to a Bayesian network — a free uncertainty estimate.</p>
+
+<p><strong>Early stopping ≈ ridge.</strong> Run gradient descent on \(\tfrac12\|y-Xw\|^2\) from \(w_0=0\) with step \(\eta\). In the SVD basis each coordinate evolves independently: \(w_i^{(t)} = \frac{u_i\T y}{\sigma_i}\big(1-(1-\eta\sigma_i^2)^t\big)\). Compare with ridge's \(\frac{u_i\T y}{\sigma_i}\cdot\frac{\sigma_i^2}{\sigma_i^2+\lambda}\): both are shrinkage factors that are near 1 for large \(\sigma_i\) and near 0 for small \(\sigma_i\), with \(t\) playing the role of \(1/\lambda\). Stopping early <em>is</em> shrinkage; the correspondence is exact to first order for \(\lambda\approx1/(\eta t)\).</p>
+
+<p><strong>Label smoothing.</strong> Replace the one-hot target with \(y' = (1-\alpha)y+\alpha/K\). The gradient becomes \(p - y'\), so the optimal logit gap is finite rather than infinite — it prevents the network from driving \(\|z\|\to\infty\) to squeeze out the last of the loss. It improves calibration and, empirically, tightens class clusters; it can hurt when the model is later distilled, because it erases the inter-class similarity structure the student would have learned.</p>
+
+<p><strong>Data augmentation</strong> is regularization by group invariance: if the task is invariant under a group \(G\), averaging the loss over \(G\)-orbits reduces variance without adding bias. Mixup goes further, training on \(\tilde x=\lambda x_i+(1-\lambda)x_j\), \(\tilde y=\lambda y_i+(1-\lambda)y_j\), which enforces linear behaviour <em>between</em> examples and provably reduces the model's Lipschitz constant along those directions.</p>
+</section>
+
+<section id="s20">
+<h3><span class="n">20</span> <span>Convolutional networks</span></h3>
+
+<p>Discrete cross-correlation (what frameworks call convolution):</p>
+\[ y[i,j,c_{\text{out}}]=\sum_{c_{\text{in}}}\sum_{u,v} K[u,v,c_{\text{in}},c_{\text{out}}]\;x[i\cdot s+u-p,\ j\cdot s+v-p,\ c_{\text{in}}] + b[c_{\text{out}}], \]
+\[ H_{\text{out}}=\left\lfloor\frac{H+2p-k}{s}\right\rfloor+1. \]
+<p>A conv layer is a linear map with a doubly block-Toeplitz matrix — shared weights on the diagonals. That constraint buys <strong>translation equivariance</strong>: \(\mathrm{conv}(T_\tau x)=T_\tau(\mathrm{conv}(x))\), a hard architectural guarantee rather than something learned. Parameters \(k^2C_{\text{in}}C_{\text{out}}\) instead of \((HWC)^2\); FLOPs \(\approx 2\,H_{\text{out}}W_{\text{out}}C_{\text{out}}k^2C_{\text{in}}\).</p>
+
+<div class="key"><span class="lab">The gradient of a convolution is a convolution</span>
+<p>Since \(y = K * x\) is linear, backprop needs \(\partial\ell/\partial x = J\T\,\partial\ell/\partial y\). Transposing a Toeplitz operator flips the kernel and swaps the roles of padding and stride, so:<br>
+\(\ \partial\ell/\partial x = \mathrm{full\_conv}(\partial\ell/\partial y,\ \mathrm{rot180}(K))\) — a "transposed convolution";<br>
+\(\ \partial\ell/\partial K = \mathrm{conv}(x,\ \partial\ell/\partial y)\) — correlate the input with the output gradient.<br>
+Both backward passes reuse the same primitive as the forward pass, which is why conv layers are cheap to train and why one optimized kernel serves all three.</p></div>
+
+<p><strong>Receptive field.</strong> Stacking layers with kernels \(k_l\) and strides \(s_l\): \(r_L = 1+\sum_{l=1}^{L}(k_l-1)\prod_{i&lt;l}s_i\). Growth is linear in depth with stride 1 and exponential with stride 2 — so downsampling is not just about compute, it is how a CNN sees globally. Dilated convolutions with rate \(d\) multiply \((k-1)\) by \(d\), giving exponential receptive-field growth at constant cost, which is why they dominate in segmentation and audio.</p>
+
+<h4>ResNets: the gradient argument</h4>
+<p>A residual block computes \(x_{l+1}=x_l+F(x_l)\). Then</p>
+\[ \frac{\partial\ell}{\partial x_l}=\frac{\partial\ell}{\partial x_L}\prod_{i=l}^{L-1}\left(I+\frac{\partial F(x_i)}{\partial x_i}\right)=\frac{\partial\ell}{\partial x_L}\left(I+\sum_i\frac{\partial F_i}{\partial x_i}+\cdots\right). \]
+<p>Expanding the product leaves an <em>identity term</em>, so the gradient reaching layer \(l\) is bounded below by \(\partial\ell/\partial x_L\) plus corrections, no matter how deep the stack. Contrast §15, where the plain-network gradient is a bare product of Jacobians that decays geometrically. That is the whole reason 152 layers train. Cheaper variants of the same idea: depthwise-separable convolutions (MobileNet) factor \(k^2C_{\text{in}}C_{\text{out}}\) into \(k^2C_{\text{in}}+C_{\text{in}}C_{\text{out}}\), an ~8–9× reduction at \(k=3\); squeeze-and-excitation adds a learned per-channel gate \(s=\sigma(W_2\,\mathrm{ReLU}(W_1\,\mathrm{GAP}(x)))\), a cheap form of channel attention.</p>
+</section>
+
+<section id="s21">
+<h3><span class="n">21</span> <span>Recurrent networks and BPTT</span></h3>
+
+<p>\(h_t=\phi(W_{hh}h_{t-1}+W_{xh}x_t+b)\). Backpropagation through time unrolls the graph and sums gradient contributions from every timestep:</p>
+\[ \frac{\partial\ell}{\partial W_{hh}}=\sum_{t=1}^{T}\frac{\partial\ell_t}{\partial h_t}\left(\prod_{k=t+1}^{T}\frac{\partial h_k}{\partial h_{k-1}}\right)\frac{\partial h_t}{\partial W_{hh}}, \qquad \frac{\partial h_k}{\partial h_{k-1}}=\diag(\phi'(\cdot))\,W_{hh}. \]
+<p>The bracketed product has the same structure as §15's depth product, but now the <em>same</em> \(W_{hh}\) appears \(T\) times. So the behaviour is governed by \(\rho(W_{hh})\), the spectral radius: gradients vanish if \(\rho&lt;1\) and explode if \(\rho>1\), with no middle ground over long horizons. Exploding gradients are cured trivially by clipping, \(g\leftarrow g\cdot\min(1,\tau/\|g\|)\); vanishing gradients need an architectural fix.</p>
+
+<p><strong>LSTM.</strong> That fix is an additive cell state with multiplicative gates:</p>
+\[ f_t=\sigma(W_f[h_{t-1},x_t]),\quad i_t=\sigma(W_i[\cdot]),\quad o_t=\sigma(W_o[\cdot]),\quad \tilde c_t=\tanh(W_c[\cdot]), \]
+\[ c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad h_t=o_t\odot\tanh(c_t). \]
+<p>The key line is \(\partial c_t/\partial c_{t-1}=\diag(f_t)\): the cell path is <em>additive</em>, so the gradient along it is a product of forget gates rather than of weight matrices. With \(f_t\approx1\) the gradient passes through undamped — the same trick as a residual connection, invented for time instead of depth. (Initialize the forget-gate bias to +1 for exactly this reason.) GRUs merge the gates into update and reset, matching LSTM quality with ~25% fewer parameters. Truncated BPTT caps the unroll at \(k\) steps to bound memory, at the price of never seeing dependencies longer than \(k\).</p>
+</section>
+
+<section id="s22">
+<h3><span class="n">22</span> <span>Attention and transformers</span></h3>
+
+<h4>Scaled dot-product attention, and where \(1/\sqrt{d_k}\) comes from</h4>
+\[ \mathrm{Attn}(Q,K,V)=\sm\!\left(\frac{QK\T}{\sqrt{d_k}}+M\right)V,\qquad Q=XW_Q,\ K=XW_K,\ V=XW_V. \]
+<div class="env prf"><span class="lab">Derivation of the scale</span>
+<p>Model \(q,k\in\R^{d_k}\) with i.i.d. zero-mean unit-variance components. Then \(q\T k=\sum_{i=1}^{d_k}q_ik_i\) has \(\E[q\T k]=0\) and, by independence, \(\Var(q\T k)=\sum_i\Var(q_i k_i)=d_k\). So the logits have standard deviation \(\sqrt{d_k}\), which grows with head dimension. Large-magnitude logits push softmax toward a one-hot distribution, where its Jacobian \(\diag(p)-pp\T\) has entries \(p_i(1-p_i)\to0\) — the gradient vanishes. Dividing by \(\sqrt{d_k}\) restores unit variance and keeps the softmax in its responsive regime.</p></div>
+
+<p><strong>Multi-head</strong> runs \(h\) attentions with \(d_k=d_{\text{model}}/h\) in parallel and concatenates: \(\mathrm{MHA}(X)=[\text{head}_1;\dots;\text{head}_h]W_O\). Same total FLOPs, but \(h\) separate low-rank subspaces instead of one — different heads reliably specialize (positional, syntactic, induction). Complexity is \(O(n^2 d)\) time and \(O(n^2)\) memory for the score matrix, which is the entire long-context problem.</p>
+
+<h4>Positional information</h4>
+<p>Attention is permutation-equivariant, so positions must be injected. Sinusoidal: \(PE_{(pos,2i)}=\sin(pos/10000^{2i/d})\), \(PE_{(pos,2i+1)}=\cos(\cdot)\) — chosen so that \(PE_{pos+k}\) is a fixed linear function of \(PE_{pos}\) (a rotation by \(k\omega_i\) in each 2-D subspace), giving the model a mechanism for relative offsets.</p>
+<p><strong>RoPE</strong> makes that exact. Rotate each 2-D slice of \(q,k\) by an angle proportional to position: with \(R_m\) block-diagonal of \(2\times2\) rotations \(R(m\theta_i)\), set \(\tilde q_m=R_m q_m\), \(\tilde k_n = R_n k_n\). Then, since rotations satisfy \(R_m\T R_n = R_{n-m}\),</p>
+\[ \tilde q_m\T\tilde k_n = q_m\T R_m\T R_n k_n = q_m\T R_{n-m}k_n, \]
+<p>which depends on \(m,n\) <em>only through \(n-m\)</em>. Relative positioning with no extra parameters and no added terms in the score — the reason RoPE is universal in modern LLMs. Extending context is then a matter of rescaling \(\theta_i\) (position interpolation, NTK-aware scaling, YaRN). ALiBi achieves something similar by adding a linear bias \(-m\cdot|i-j|\) to the logits.</p>
+
+<h4>FlashAttention: online softmax</h4>
+<p>The bottleneck is not FLOPs but reading and writing the \(n\times n\) score matrix to HBM. FlashAttention tiles \(Q,K,V\) into SRAM-sized blocks and never materializes the full matrix, using a streaming softmax. Given a running max \(m\) and sum \(\ell\), on a new block with max \(m'\):</p>
+\[ m^{\text{new}}=\max(m,m'),\qquad \ell^{\text{new}}=e^{m-m^{\text{new}}}\ell+e^{m'-m^{\text{new}}}\ell',\qquad O^{\text{new}}=\frac{e^{m-m^{\text{new}}}\ell\,O+e^{m'-m^{\text{new}}}\ell'O'}{\ell^{\text{new}}}. \]
+<p>Exact, not approximate: memory drops from \(O(n^2)\) to \(O(n)\) and wall-clock improves 2–4× because the kernel becomes compute-bound. The backward pass recomputes the scores from the stored \(m,\ell\) rather than storing them — trading FLOPs for bandwidth, which is the right trade on modern accelerators.</p>
+
+<h4>Inference arithmetic</h4>
+<p>The <strong>KV cache</strong> stores \(2\cdot L\cdot n\cdot d_{\text{model}}\cdot\text{bytes}\) so each new token attends to all previous ones in \(O(n d)\) rather than regenerating \(O(n^2d)\). For a 70B model at 8k context in fp16 this is tens of GB — which is why grouped-query attention (share \(K,V\) across groups of query heads) and multi-query attention exist, cutting the cache by the group factor at near-zero quality cost. <strong>Mixture of experts</strong> replaces the FFN with \(N\) experts and a router \(g(x)=\mathrm{top}_k(\sm(W_gx))\), so parameters scale with \(N\) while FLOPs per token stay fixed at \(k\) experts; an auxiliary load-balancing loss \(\alpha N\sum_i f_i P_i\) (fraction of tokens routed to expert \(i\) times mean router probability) is required or the router collapses onto a few experts.</p>
+
+<h4>Why transformers won</h4>
+<div class="tw"><table>
+<thead><tr><th>Layer type</th><th>Complexity per layer</th><th>Sequential ops</th><th>Max path length</th></tr></thead>
+<tbody>
+<tr><td>Self-attention</td><td>\(O(n^2 d)\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td></tr>
+<tr><td>Recurrent</td><td>\(O(nd^2)\)</td><td>\(O(n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Convolutional</td><td>\(O(knd^2)\)</td><td>\(O(1)\)</td><td>\(O(\log_k n)\)</td></tr>
+</tbody></table></div>
+<p>Constant path length between any two positions (so no vanishing-gradient decay over distance) and constant sequential depth (so the whole sequence trains in parallel). The \(n^2\) cost is the price, and everything from sparse attention to state-space models (Mamba: \(O(n)\) with a selective scan) is an attempt to avoid paying it.</p>
+</section>
+
+<section id="s23">
+<h3><span class="n">23</span> <span>Generative models: four families</span></h3>
+
+<h4>Autoregressive</h4>
+<p>\(p(x)=\prod_t p(x_t\mid x_{&lt;t})\) by the chain rule — exact likelihood, no approximation, but sequential sampling. Trained by cross-entropy, which by §4 is exactly minimizing \(\KL(p_{\text{data}}\|p_\theta)\). Perplexity \(=\exp(\text{mean NLL})\) is the geometric-mean branching factor.</p>
+
+<h4>Variational autoencoders</h4>
+<p>From §4, with an amortized encoder \(q_\phi(z\mid x)\):</p>
+\[ \log p_\theta(x)\ \ge\ \mathcal L(\theta,\phi;x)=\underbrace{\E_{q_\phi}[\log p_\theta(x\mid z)]}_{\text{reconstruction}} - \underbrace{\KL\big(q_\phi(z\mid x)\,\|\,p(z)\big)}_{\text{regularizer, closed form (§3)}} . \]
+<p>The obstacle is \(\nabla_\phi\E_{q_\phi}[\cdot]\): the distribution being sampled depends on \(\phi\). The <strong>reparameterization trick</strong> moves the randomness outside the parameters — write \(z=\mu_\phi(x)+\sigma_\phi(x)\odot\epsilon\), \(\epsilon\sim\N(0,I)\), so</p>
+\[ \nabla_\phi\E_{q_\phi}[f(z)]=\E_{\epsilon}\big[\nabla_\phi f(\mu_\phi+\sigma_\phi\odot\epsilon)\big], \]
+<p>an ordinary pathwise gradient. Its variance is dramatically lower than the score-function (REINFORCE) estimator \(\E[f(z)\nabla_\phi\log q_\phi(z)]\), which is the only option for discrete \(z\) — and the reason discrete latents need Gumbel-softmax or straight-through estimators. <strong>Posterior collapse</strong>: if the decoder is powerful enough to model \(x\) alone, the optimizer drives \(\KL\to0\) and ignores \(z\); β-VAE (reweighting the KL), KL annealing and free-bits are the standard mitigations.</p>
+
+<h4>GANs</h4>
+<p>\(\min_G\max_D\ \E_{p_{\text{data}}}[\log D(x)]+\E_{p_g}[\log(1-D(x))]\).</p>
+<div class="env thm"><span class="lab">Theorem <em>Optimal discriminator and the induced divergence</em></span>
+<p>For fixed \(G\), \(D^\star(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}\), and substituting it makes the generator's objective \(2\cdot\mathrm{JSD}(p_{\text{data}}\|p_g)-\log4\), minimized uniquely at \(p_g=p_{\text{data}}\).</p></div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>Pointwise, maximize \(a\log D+b\log(1-D)\) over \(D\in(0,1)\) with \(a=p_{\text{data}}(x)\), \(b=p_g(x)\): the derivative \(a/D-b/(1-D)=0\) gives \(D^\star=a/(a+b)\). Substituting and writing \(m=(p_{\text{data}}+p_g)/2\), the value becomes \(\KL(p_{\text{data}}\|m)+\KL(p_g\|m)-\log4 = 2\,\mathrm{JSD}-\log 4\). JSD \(\ge0\) with equality iff the distributions coincide.</p></div>
+<p>The failure mode is visible in the proof: if the supports are disjoint (near-certain in high dimensions), JSD is constant at \(\log 2\) and the gradient vanishes. <strong>WGAN</strong> replaces JSD with the Wasserstein-1 distance, which by Kantorovich–Rubinstein duality is \(W_1(p,q)=\sup_{\|f\|_L\le1}\E_p f-\E_q f\) — a supremum over 1-Lipschitz critics, enforced by weight clipping or a gradient penalty \(\lambda(\|\nabla_{\hat x}D(\hat x)\|_2-1)^2\). \(W_1\) is finite and has useful gradients even for disjoint supports, which is the entire point.</p>
+
+<h4>Normalizing flows</h4>
+<p>An invertible \(f_\theta\) with the change-of-variables formula:</p>
+\[ \log p_X(x)=\log p_Z(f(x))+\log\left|\det\frac{\partial f}{\partial x}\right| . \]
+<p>Exact likelihood and exact sampling, at the cost of invertibility and a tractable Jacobian determinant. Coupling layers (RealNVP) achieve both: split \(x=(x_a,x_b)\), leave \(y_a=x_a\), set \(y_b=x_b\odot\exp(s(x_a))+t(x_a)\). The Jacobian is triangular, so \(\log|\det J|=\sum_i s(x_a)_i\) — an \(O(d)\) sum, and \(s,t\) can be arbitrary networks because they are never inverted.</p>
+
+<h4>Diffusion and score-based models</h4>
+<p><em>Forward process.</em> \(q(x_t\mid x_{t-1})=\N(\sqrt{1-\beta_t}\,x_{t-1},\beta_t I)\). With \(\alpha_t=1-\beta_t\), \(\bar\alpha_t=\prod_{s\le t}\alpha_s\), composing Gaussians gives the closed form that makes training possible in one step:</p>
+\[ q(x_t\mid x_0)=\N\big(\sqrt{\bar\alpha_t}\,x_0,\ (1-\bar\alpha_t)I\big) \quad\Longrightarrow\quad x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\,\epsilon . \]
+<p><em>Reverse posterior.</em> Bayes plus Gaussian conditioning gives \(q(x_{t-1}\mid x_t,x_0)=\N(\tilde\mu_t(x_t,x_0),\tilde\beta_tI)\) with</p>
+\[ \tilde\mu_t=\frac{\sqrt{\bar\alpha_{t-1}}\beta_t}{1-\bar\alpha_t}x_0+\frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}x_t,\qquad \tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t . \]
+<p><em>Objective.</em> The variational bound decomposes into \(\sum_t\KL(q(x_{t-1}\mid x_t,x_0)\,\|\,p_\theta(x_{t-1}\mid x_t))\), a KL between Gaussians, i.e. a weighted squared error in the means. Reparameterizing \(x_0\) in terms of \(\epsilon\) and dropping the weights gives the objective everyone actually trains:</p>
+\[ \L_{\text{simple}}=\E_{t,x_0,\epsilon}\Big[\big\|\epsilon-\epsilon_\theta(\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,\ t)\big\|^2\Big]. \]
+<div class="key"><span class="lab">The three objectives are one objective</span>
+<p><strong>Tweedie's identity</strong> says that for \(x_t\sim\N(\sqrt{\bar\alpha_t}x_0,\sigma_t^2I)\), \(\E[\sqrt{\bar\alpha_t}x_0\mid x_t]=x_t+\sigma_t^2\nabla_{x_t}\log q(x_t)\). Rearranging against \(x_t=\sqrt{\bar\alpha_t}x_0+\sigma_t\epsilon\) gives \(\nabla_{x}\log q(x_t)=-\epsilon/\sigma_t\). So predicting the noise, predicting the clean \(x_0\), and estimating the score \(\nabla_x\log q\) are the same function up to affine rescaling — denoising score matching and the DDPM loss are literally the same objective. This identity is the bridge between the discrete and continuous formulations.</p></div>
+<p><em>Continuous time.</em> The forward process is an SDE \(\d x=f(x,t)\d t+g(t)\d w\), and Anderson's reverse-time SDE is</p>
+\[ \d x=\big[f(x,t)-g(t)^2\nabla_x\log p_t(x)\big]\d\bar t+g(t)\,\d\bar w . \]
+<p>Applying the Fokker–Planck equation to that SDE and demanding the same marginals \(p_t\) with zero diffusion yields the deterministic <strong>probability-flow ODE</strong>, \(\d x=[f-\tfrac12g^2\nabla_x\log p_t]\d t\) — same marginals, no noise, so sampling becomes an ODE solve (hence DDIM, DPM-Solver, 10–50 steps instead of 1000) and exact likelihoods become computable via the instantaneous change of variables.</p>
+<p><em>Guidance.</em> Classifier-free guidance trains one network on both conditional and unconditional (dropped-label) inputs and extrapolates at sampling time:</p>
+\[ \tilde\epsilon_\theta(x_t,c)=\epsilon_\theta(x_t,\varnothing)+w\big(\epsilon_\theta(x_t,c)-\epsilon_\theta(x_t,\varnothing)\big). \]
+<p>Since \(\epsilon\propto-\nabla\log p\), this is sampling from \(p(x)p(c\mid x)^{w}\) — sharpening the implicit classifier by a power. It trades diversity for fidelity, monotonically in \(w\).</p>
+<p><em>Flow matching</em> reaches the same place more directly: define a probability path (typically the straight line \(x_t=(1-t)x_0+t x_1\)) and regress a velocity field on the conditional target, \(\L=\E\|v_\theta(x_t,t)-(x_1-x_0)\|^2\). Straight paths mean fewer integration steps; this is what rectified flow and most 2024–2026 image and video models use.</p>
+</section>
+
+<section id="s24">
+<h3><span class="n">24</span> <span>Scaling laws</span></h3>
+
+<p>Empirically, cross-entropy loss follows a power law in parameters \(N\), data \(D\) and compute \(C\), with an irreducible floor:</p>
+\[ L(N,D)=E+\frac{A}{N^{\alpha}}+\frac{B}{D^{\beta}} . \]
+<p>For transformer language models the Chinchilla fits give \(\alpha\approx0.34\), \(\beta\approx0.28\). Minimize \(L\) subject to the compute budget \(C\approx6ND\) (6 FLOPs per parameter per token: 2 forward, 4 backward). Lagrangian \( \frac{A}{N^\alpha}+\frac{B}{D^\beta}+\lambda(6ND-C)\); stationarity gives \(\alpha A N^{-\alpha-1}=6\lambda D\) and \(\beta B D^{-\beta-1}=6\lambda N\). Dividing eliminates \(\lambda\):</p>
+\[ \frac{\alpha A}{N^{\alpha}}=\frac{\beta B}{D^{\beta}} \quad\Longrightarrow\quad N^\star\propto C^{\frac{\beta}{\alpha+\beta}},\qquad D^\star\propto C^{\frac{\alpha}{\alpha+\beta}} . \]
+<p>With \(\alpha\approx\beta\), both exponents are \(\approx\tfrac12\): <strong>parameters and tokens should scale equally</strong>, roughly 20 tokens per parameter. Gopher-era models were 5–10× oversized for their data, and Chinchilla (70B, 1.4T tokens) beat Gopher (280B, 300B tokens) at equal compute. The 2023–2026 correction: if you care about <em>inference</em> cost, deliberately overtrain a smaller model past the compute-optimal point — total cost of ownership is served by a different optimum than training loss.</p>
+</section>
+
+<div class="part" id="p5">
+  <p class="pn">Part V</p>
+  <h2>Vision</h2>
+  <p>Geometry first, because it is exact and it does not go out of date; then the learned stack that sits on top of it.</p>
+</div>
+
+<section id="s25">
+<h3><span class="n">25</span> <span>Image formation and multiple-view geometry</span></h3>
+
+<p>In homogeneous coordinates a 3-D point \(\tilde X=(X,Y,Z,1)\T\) projects to \(\tilde x=(u,v,1)\T\) via</p>
+\[ \lambda\tilde x = K\,[\,R\mid t\,]\,\tilde X, \qquad K=\begin{bmatrix}f_x&s&c_x\\0&f_y&c_y\\0&0&1\end{bmatrix}. \]
+<p>\(K\) holds the intrinsics (focal lengths in pixels, skew, principal point), \([R\mid t]\) the extrinsics; \(P=K[R\mid t]\) is the \(3\times4\) camera matrix. Homogeneous coordinates exist so that perspective division — inherently nonlinear — becomes a linear map followed by a normalization, which makes the whole subject linear algebra.</p>
+
+<p><strong>Epipolar constraint.</strong> For a point seen in two views, the two rays and the baseline are coplanar. With \(x' = Rx+t\), taking \(t\times\) then dotting with \(x'\) gives \(x'^{\mathsf T}(t\times Rx)=0\), i.e.</p>
+\[ x'^{\mathsf T}E\,x=0,\quad E=[t]_\times R \quad\text{(essential)}; \qquad \tilde x'^{\mathsf T}F\,\tilde x=0,\quad F=K'^{-\mathsf T}EK^{-1}\quad\text{(fundamental)}. \]
+<p>\(F\) has rank 2 and 7 degrees of freedom; \(F\tilde x\) <em>is</em> the epipolar line in the second image. This reduces correspondence search from 2-D to 1-D, which is what makes stereo and structure-from-motion tractable. Estimation: the 8-point algorithm solves \(Af=0\) by SVD (take the right singular vector of least singular value), then enforces \(\det F=0\) by zeroing \(\sigma_3\) — Eckart–Young again. Wrap it in RANSAC because correspondences contain outliers, and finish with bundle adjustment, a sparse Levenberg–Marquardt minimization of reprojection error \(\sum_{ij}\|x_{ij}-\pi(P_i,X_j)\|^2\) over all cameras and points jointly.</p>
+
+<h4>Harris corners: the structure tensor</h4>
+<p>The intensity change under a shift \((u,v)\), first-order expanded, is \(E(u,v)\approx[u\ v]\,M\,[u\ v]\T\) with</p>
+\[ M=\sum_{\text{window}} w(x,y)\begin{bmatrix}I_x^2 & I_xI_y\\ I_xI_y & I_y^2\end{bmatrix}. \]
+<p>By the Rayleigh-quotient fact of §1, the eigenvalues of \(M\) give the change in the best and worst directions: both small = flat, one large = edge, both large = corner. Harris avoids the eigendecomposition with \(R=\det M-k(\Tr M)^2=\lambda_1\lambda_2-k(\lambda_1+\lambda_2)^2\). Same tensor, different reading: <strong>Lucas–Kanade optical flow</strong> assumes brightness constancy \(I(x,y,t)=I(x+u,y+v,t+1)\), linearizes to \(I_xu+I_yv+I_t=0\) (one equation, two unknowns — the aperture problem), and resolves it by assuming constant flow in a window, giving the least-squares system \(M[u\ v]\T=-[\sum I_xI_t,\ \sum I_yI_t]\T\). It is solvable exactly when \(M\) is well conditioned — i.e. at corners. "Track corners" is a theorem, not a heuristic.</p>
+</section>
+
+<section id="s26">
+<h3><span class="n">26</span> <span>Detection</span></h3>
+
+<p><strong>IoU</strong> \(=\frac{|A\cap B|}{|A\cup B|}\) is the metric but a poor loss: it is zero and flat whenever boxes do not overlap. GIoU adds \(-\frac{|C\setminus(A\cup B)|}{|C|}\) for the smallest enclosing box \(C\), restoring a gradient at zero overlap; DIoU and CIoU add centre-distance and aspect-ratio terms for faster convergence.</p>
+
+<h4>Focal loss</h4>
+<p>A dense detector evaluates \(\sim10^5\) anchors per image, of which a handful are positive. Even at low individual loss, the sheer count of easy negatives dominates the gradient. Let \(p_t=p\) if \(y=1\) else \(1-p\). Then</p>
+\[ \mathrm{FL}(p_t)=-\alpha_t(1-p_t)^{\gamma}\log p_t . \]
+<p>The modulating factor \((1-p_t)^\gamma\) is the whole idea: a well-classified example with \(p_t=0.9\) and \(\gamma=2\) has its loss scaled by \(0.01\), while a hard example at \(p_t=0.5\) is scaled by \(0.25\) — a 25× relative reweighting toward the hard cases. It is class balancing by <em>difficulty</em> rather than by frequency, and it is what let one-stage detectors match two-stage accuracy.</p>
+
+<p><strong>Anchor-based (Faster R-CNN, RetinaNet)</strong>: a region-proposal network scores predefined anchors and regresses offsets in the parameterization \(t_x=(x-x_a)/w_a\), \(t_w=\log(w/w_a)\) — the log makes width errors scale-relative, and the divisions make the targets translation-invariant. Non-maximum suppression removes duplicates. <strong>DETR</strong> removes both anchors and NMS by predicting a fixed set of \(N\) queries and matching them to ground truth with a one-to-one <strong>Hungarian assignment</strong>:</p>
+\[ \hat\sigma=\argmin_{\sigma\in\mathfrak S_N}\sum_{i}\L_{\text{match}}\big(y_i,\hat y_{\sigma(i)}\big), \]
+<p>solvable in \(O(N^3)\). Because the assignment is a bijection, duplicate predictions are penalized by construction — set prediction makes NMS unnecessary rather than merely unhelpful.</p>
+</section>
+
+<section id="s27">
+<h3><span class="n">27</span> <span>Segmentation</span></h3>
+
+<p>Per-pixel cross-entropy is the baseline but is dominated by the background class. <strong>Dice loss</strong> optimizes overlap directly, in a differentiable relaxation:</p>
+\[ \L_{\text{Dice}}=1-\frac{2\sum_i p_ig_i+\varepsilon}{\sum_i p_i^2+\sum_i g_i^2+\varepsilon}. \]
+<p>Its gradient is largest for small structures, which is exactly the class-imbalance correction that medical segmentation needs; the usual recipe is a sum of Dice and cross-entropy, because Dice alone is unstable early in training. Tversky loss generalizes it with asymmetric false-positive/false-negative weights \(\alpha,\beta\), letting you tune the precision–recall trade-off from the loss itself.</p>
+
+<p><strong>Architectures.</strong> Encoder–decoder with skip connections (U-Net) concatenates high-resolution encoder features into the decoder, restoring the spatial detail that pooling destroyed; dilated convolutions (DeepLab) keep resolution while growing the receptive field per §20; atrous spatial pyramid pooling fuses several dilation rates for multi-scale context. <strong>Dense CRF</strong> refinement minimizes the energy</p>
+\[ E(\mathbf y)=\sum_i\psi_u(y_i)+\sum_{i&lt;j}\psi_p(y_i,y_j),\qquad \psi_p=\mu(y_i,y_j)\sum_m w_m\,k^{(m)}(f_i,f_j), \]
+<p>with Gaussian edge kernels on position and colour; mean-field inference over this fully connected graph runs in \(O(N)\) per iteration via permutohedral-lattice filtering, and can be unrolled as recurrent layers and trained end-to-end. <strong>Panoptic quality</strong> \(\mathrm{PQ}=\frac{\sum_{TP}\mathrm{IoU}}{|TP|+\tfrac12|FP|+\tfrac12|FN|}\) factors cleanly into segmentation quality × recognition quality.</p>
+</section>
+
+<section id="s28">
+<h3><span class="n">28</span> <span>Vision transformers</span></h3>
+
+<p>Split the image into \(N=HW/P^2\) patches of size \(P\times P\), flatten, project linearly to \(d\): \(z_0=[x_{\text{cls}};\,x_p^1E;\dots;x_p^NE]+E_{\text{pos}}\). The patch embedding is itself a convolution with kernel \(=\) stride \(=P\) — a ViT is a one-layer CNN followed by a transformer. From there it is §22 verbatim.</p>
+
+<div class="key"><span class="lab">The inductive-bias trade</span>
+<p>A CNN hard-codes locality and translation equivariance; a ViT hard-codes neither and must learn both from data. Below ~10M images this loses badly to a ResNet; above ~100M it wins, because the learned attention patterns are less restrictive than the imposed ones. The practical resolution is hybrids — convolutional stems, windowed attention with shifts (Swin, restoring locality and giving \(O(N)\) rather than \(O(N^2)\) attention), and ConvNeXt, which shows that a CNN modernized with the transformer's <em>training recipe</em> and macro-design closes most of the gap. The architecture mattered less than the data scale and the recipe.</p></div>
+
+<h4>Self-supervised pretraining</h4>
+<p><strong>Contrastive (SimCLR, MoCo).</strong> Two augmentations of the same image are positives; everything else in the batch is negative. The InfoNCE loss with temperature \(\tau\):</p>
+\[ \L_{i,j}=-\log\frac{\exp(\mathrm{sim}(z_i,z_j)/\tau)}{\sum_{k\ne i}\exp(\mathrm{sim}(z_i,z_k)/\tau)} . \]
+<div class="env thm"><span class="lab">Theorem <em>InfoNCE bounds mutual information</em></span>
+<p>With \(K\) negatives, \(I(z_i;z_j)\ \ge\ \log K - \L_{\text{InfoNCE}}\).</p></div>
+<div class="env prf"><span class="lab">Proof sketch</span>
+<p>InfoNCE is the cross-entropy of a \(K{+}1\)-way classification: identify the positive among \(K\) distractors. The Bayes-optimal classifier has posterior \(\frac{p(z_j\mid z_i)/p(z_j)}{\sum_k p(z_k\mid z_i)/p(z_k)}\), so the optimal score is the density ratio \(f\propto p(z_j\mid z_i)/p(z_j)\). Substituting it and applying Jensen to the log of the sum yields \(\L\ge\log K - I(z_i;z_j)\).</p></div>
+<p>The bound is capped by \(\log K\), which is precisely why batch size (or a momentum queue, as in MoCo) matters so much. \(\tau\) controls how hard the loss pushes on the nearest negatives: small \(\tau\) makes the softmax peaky and concentrates gradient on the hardest negatives.</p>
+<p><strong>Non-contrastive (BYOL, DINO)</strong> drops negatives entirely and avoids collapse architecturally: a momentum ("teacher") encoder \(\xi\leftarrow m\xi+(1-m)\theta\), a predictor head on the student only, and — in DINO — centring and sharpening of the teacher's output distribution. The stop-gradient is load-bearing: without it, the trivial constant solution is a global minimum. DINOv2/v3 features are strong enough to be used frozen for segmentation and depth. <strong>Masked autoencoding (MAE)</strong> masks 75% of patches, encodes only the visible ones, and reconstructs pixels with a lightweight decoder; the high mask ratio is what makes the task non-trivial (images are far more redundant than text) and makes the encoder 4× cheaper to train.</p>
+
+<h4>Vision–language</h4>
+<p><strong>CLIP</strong> trains image and text encoders with a symmetric InfoNCE over a batch of \(N\) pairs: logits \(L=\tau\,\hat I\hat T^{\mathsf T}\), loss \(\tfrac12[\mathrm{CE}(L,\text{diag})+\mathrm{CE}(L\T,\text{diag})]\). Because the shared space is trained on natural-language supervision, zero-shot classification is just nearest-text-embedding among prompts — no classifier head, no fine-tuning. SigLIP replaces the softmax with a pairwise sigmoid loss, removing the need for a global normalization over the batch and so decoupling quality from batch size. Modern VLMs (LLaVA-style) then bolt a frozen vision encoder to an LLM through a small projector, training the projector first and the whole stack second.</p>
+</section>
+
+<section id="s29">
+<h3><span class="n">29</span> <span>3-D: volume rendering and splatting</span></h3>
+
+<p><strong>NeRF</strong> represents a scene as \(F_\Theta:(x,d)\mapsto(\sigma,c)\) — density and view-dependent colour — and renders by the classical volume-rendering integral along a ray \(r(t)=o+td\):</p>
+\[ C(r)=\int_{t_n}^{t_f}T(t)\,\sigma(r(t))\,c(r(t),d)\,\d t,\qquad T(t)=\exp\left(-\int_{t_n}^{t}\sigma(r(s))\,\d s\right). \]
+<p>\(T\) is the transmittance — the probability that the ray reaches \(t\) unoccluded, which is why it is an exponential of accumulated density (a survival function). Discretizing with samples \(t_i\) and \(\delta_i=t_{i+1}-t_i\), and integrating \(\sigma\) as piecewise constant:</p>
+\[ \hat C(r)=\sum_i T_i\,\big(1-e^{-\sigma_i\delta_i}\big)\,c_i,\qquad T_i=\exp\Big(-\sum_{j&lt;i}\sigma_j\delta_j\Big). \]
+<p>Setting \(\alpha_i = 1-e^{-\sigma_i\delta_i}\) turns this into standard alpha compositing, \(\hat C=\sum_i\alpha_i\prod_{j&lt;i}(1-\alpha_j)c_i\) — every term is differentiable, so photometric loss against ground-truth pixels trains \(\Theta\) directly. Because an MLP is spectrally biased toward low frequencies, NeRF applies positional encoding \(\gamma(p)=[\sin(2^k\pi p),\cos(2^k\pi p)]_{k=0}^{L-1}\) to the inputs, which is what recovers fine detail; the NTK analysis of this is the rigorous version of "Fourier features fix the blur".</p>
+
+<p><strong>3-D Gaussian splatting</strong> keeps the same compositing equation but replaces the ray-marched MLP with an explicit set of anisotropic 3-D Gaussians \(G(x)=\exp(-\tfrac12(x-\mu)\T\Sigma^{-1}(x-\mu))\), parameterized as \(\Sigma=RSS\T R\T\) so that \(\Sigma\succeq0\) is guaranteed by construction while \(R\) (a quaternion) and \(S\) (a scale) stay unconstrained for the optimizer. Projecting a Gaussian to 2-D under the local affine approximation \(J\) of the projection gives \(\Sigma'=JW\Sigma W\T J\T\) — still a Gaussian, hence rasterizable. Sorting by depth and alpha-compositing per tile gives real-time rendering with no network evaluation at all: same physics, different representation, three orders of magnitude faster.</p>
+</section>
+
+<div class="part" id="p6">
+  <p class="pn">Part VI</p>
+  <h2>Reinforcement learning</h2>
+  <p>The part with the most actual theorems. Almost everything follows from one fact: the Bellman operator is a contraction.</p>
+</div>
+
+<section id="s30">
+<h3><span class="n">30</span> <span>MDPs and the Bellman equations</span></h3>
+
+<div class="env def"><span class="lab">Definition <em>Markov decision process</em></span>
+<p>\(\mathcal M=(\S,\A,P,r,\gamma)\) with transition kernel \(P(s'\mid s,a)\), reward \(r(s,a)\in[0,R_{\max}]\), discount \(\gamma\in[0,1)\). A policy \(\pi(a\mid s)\) induces a distribution over trajectories; the return is \(G_t=\sum_{k\ge0}\gamma^k r_{t+k}\).</p></div>
+
+<p>Value functions: \(V^\pi(s)=\E_\pi[G_t\mid s_t=s]\) and \(Q^\pi(s,a)=\E_\pi[G_t\mid s_t=s,a_t=a]\). Note \(|V^\pi|\le R_{\max}/(1-\gamma)\), so everything lives in a bounded space — the discount is what makes the infinite sum well defined and the analysis finite.</p>
+
+<div class="env prf"><span class="lab">Derivation of the Bellman expectation equation</span>
+<p>Split the return: \(G_t=r_t+\gamma G_{t+1}\). Take conditional expectations and use the Markov property (the future depends on the past only through \(s_{t+1}\)):</p>
+\[ V^\pi(s)=\E_\pi[r_t+\gamma G_{t+1}\mid s_t=s]=\sum_a\pi(a\mid s)\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\,\E_\pi[G_{t+1}\mid s_{t+1}=s']\Big], \]
+<p>and the inner expectation is by definition \(V^\pi(s')\).</p></div>
+
+\[ \boxed{\ V^\pi(s)=\sum_a\pi(a\mid s)\Big[r(s,a)+\gamma\textstyle\sum_{s'}P(s'\mid s,a)V^\pi(s')\Big]\ },\qquad Q^\pi(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V^\pi(s'). \]
+
+<p>In matrix form over a finite state space, \(V^\pi=r^\pi+\gamma P^\pi V^\pi\), so \(V^\pi=(I-\gamma P^\pi)^{-1}r^\pi\). The inverse exists because \(\|\gamma P^\pi\|_\infty=\gamma&lt;1\), so the Neumann series \(\sum_k(\gamma P^\pi)^k\) converges — <em>policy evaluation for a finite MDP is a linear solve</em>. The optimality equations replace the policy average with a max:</p>
+\[ V^\star(s)=\max_a\Big[r(s,a)+\gamma\textstyle\sum_{s'}P(s'\mid s,a)V^\star(s')\Big],\qquad \pi^\star(s)\in\argmax_a Q^\star(s,a). \]
+<p>Nonlinear because of the max, so no closed form — hence iteration, and hence §31.</p>
+</section>
+
+<section id="s31">
+<h3><span class="n">31</span> <span>The Bellman operators are contractions</span></h3>
+
+<p>Define, on the space of bounded functions \(\S\to\R\) with the sup norm \(\|V\|_\infty=\max_s|V(s)|\):</p>
+\[ (T^\pi V)(s)=\sum_a\pi(a\mid s)\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\Big], \]
+\[ (T^\star V)(s)=\max_a\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\Big]. \]
+
+<div class="env thm"><span class="lab">Theorem <em>γ-contraction</em></span>
+<p>For all \(V,U\): \(\|T^\pi V-T^\pi U\|_\infty\le\gamma\|V-U\|_\infty\) and \(\|T^\star V-T^\star U\|_\infty\le\gamma\|V-U\|_\infty\).</p></div>
+
+<div class="env prf"><span class="lab">Proof</span>
+<p>For \(T^\pi\), at any \(s\) the reward terms cancel:</p>
+\[ \begin{aligned} |(T^\pi V-T^\pi U)(s)| &= \gamma\Big|\sum_a\pi(a|s)\sum_{s'}P(s'|s,a)\big[V(s')-U(s')\big]\Big| \\ &\le \gamma\sum_a\pi(a|s)\sum_{s'}P(s'|s,a)\,\|V-U\|_\infty \;=\; \gamma\|V-U\|_\infty, \end{aligned} \]
+<p>using that \(\pi\) and \(P\) are probability distributions summing to 1. For \(T^\star\), use \(|\max_a f(a)-\max_a g(a)|\le\max_a|f(a)-g(a)|\) (if \(\max f\ge\max g\), let \(a^\dagger=\argmax f\); then \(0\le\max f-\max g\le f(a^\dagger)-g(a^\dagger)\le\max_a|f-g|\), and symmetrically). Apply the same bound inside.</p></div>
+
+<div class="env thm"><span class="lab">Corollary <em>Banach fixed point</em></span>
+<p>\(T^\pi\) and \(T^\star\) each have a <em>unique</em> fixed point (\(V^\pi\) and \(V^\star\) respectively), and for any \(V_0\), the iterates \(V_{k+1}=TV_k\) converge geometrically: \(\|V_k-V^\star\|_\infty\le\gamma^k\|V_0-V^\star\|_\infty\).</p></div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>The space of bounded functions with \(\|\cdot\|_\infty\) is complete. \(\|V_{k+1}-V_k\|\le\gamma^k\|V_1-V_0\|\), so \(\sum_k\|V_{k+1}-V_k\|<\infty\) and \((V_k)\) is Cauchy, hence convergent to some \(V^\infty\); continuity of \(T\) (it is Lipschitz) gives \(TV^\infty=V^\infty\). Uniqueness: two fixed points would satisfy \(\|V-U\|=\|TV-TU\|\le\gamma\|V-U\|\), forcing \(\|V-U\|=0\).</p></div>
+
+<div class="key"><span class="lab">This one theorem gives you</span>
+<p>Existence and uniqueness of \(V^\pi\) and \(V^\star\); convergence of iterative policy evaluation; convergence of value iteration at a <em>known geometric rate</em>; the stopping rule \(\|V_{k+1}-V_k\|_\infty<\epsilon(1-\gamma)/2\gamma \Rightarrow \|V_{k+1}-V^\star\|_\infty<\epsilon/2\); and the error bound below, which propagates approximation error through the whole of approximate dynamic programming.</p></div>
+
+<div class="env thm"><span class="lab">Theorem <em>Policy improvement</em></span>
+<p>If \(\pi'(s)\in\argmax_a Q^\pi(s,a)\) then \(V^{\pi'}\ge V^\pi\) pointwise, with strict improvement somewhere unless \(\pi\) is already optimal.</p></div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>By construction \(Q^\pi(s,\pi'(s))\ge V^\pi(s)\). Then expand repeatedly:</p>
+\[ V^\pi(s)\le Q^\pi(s,\pi'(s)) = \E_{\pi'}[r_t+\gamma V^\pi(s_{t+1})] \le \E_{\pi'}[r_t+\gamma Q^\pi(s_{t+1},\pi'(s_{t+1}))]\le\cdots\le\E_{\pi'}\Big[\sum_k\gamma^kr_{t+k}\Big]=V^{\pi'}(s). \]
+<p>Each step re-applies the same inequality one timestep deeper; the tail \(\gamma^k V^\pi\to0\) since \(\gamma&lt;1\) and \(V^\pi\) is bounded.</p></div>
+<p>Since there are finitely many deterministic policies and each iteration strictly improves until it cannot, <strong>policy iteration terminates in finitely many steps</strong> at an optimal policy.</p>
+
+<div class="env thm"><span class="lab">Lemma <em>Greedy-policy error bound</em></span>
+<p>If \(\|V-V^\star\|_\infty\le\epsilon\) and \(\pi\) is greedy w.r.t. \(V\), then \(\|V^\pi-V^\star\|_\infty\le\dfrac{2\gamma\epsilon}{1-\gamma}\).</p></div>
+<p>This is the amplification factor that governs every approximate method: value error \(\epsilon\) becomes policy suboptimality \(2\gamma\epsilon/(1-\gamma)\), which at \(\gamma=0.99\) is a factor of ~200. It is why long-horizon RL is hard, and why the "effective horizon" \(1/(1-\gamma)\) shows up in every sample-complexity bound.</p>
+</section>
+
+<section id="s32">
+<h3><span class="n">32</span> <span>Dynamic programming and the performance-difference lemma</span></h3>
+
+<p><strong>Value iteration:</strong> \(V_{k+1}=T^\star V_k\), cost \(O(|\S|^2|\A|)\) per sweep, geometric convergence by §31. <strong>Policy iteration:</strong> alternate exact evaluation (a linear solve, \(O(|\S|^3)\)) with greedy improvement; fewer, more expensive iterations, and it converges in finitely many steps. Modified policy iteration interpolates by running \(m\) sweeps of \(T^\pi\) instead of solving exactly. All three are planning algorithms: they need \(P\) and \(r\).</p>
+
+<div class="env thm"><span class="lab">Lemma <em>Performance difference</em></span>
+<p>For any two policies, with \(d^{\pi'}_{s_0}\) the discounted state-visitation distribution of \(\pi'\):</p>
+\[ V^{\pi'}(s_0)-V^{\pi}(s_0)=\frac{1}{1-\gamma}\ \E_{s\sim d^{\pi'}_{s_0}}\E_{a\sim\pi'(\cdot\mid s)}\big[A^{\pi}(s,a)\big],\qquad A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s). \]</div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>Telescope along a trajectory of \(\pi'\). Write \(V^{\pi'}(s_0)-V^\pi(s_0)=\E_{\pi'}\big[\sum_{t\ge0}\gamma^t r_t\big]-V^\pi(s_0)\) and insert the zero-sum \(\sum_{t\ge0}(\gamma^{t}V^\pi(s_t)-\gamma^{t}V^\pi(s_t))\) so that consecutive terms pair up:</p>
+\[ =\E_{\pi'}\Big[\sum_{t\ge0}\gamma^t\big(r_t+\gamma V^\pi(s_{t+1})-V^\pi(s_t)\big)\Big], \]
+<p>and the bracket has conditional expectation \(Q^\pi(s_t,a_t)-V^\pi(s_t)=A^\pi(s_t,a_t)\). Rewriting the discounted sum over time as \(\frac{1}{1-\gamma}\E_{s\sim d^{\pi'}}\) completes it.</p></div>
+<div class="key"><span class="lab">Why this lemma matters more than it looks</span>
+<p>It says the gain from switching policies is the advantage of the <em>new</em> policy's actions, averaged over the <em>new</em> policy's state distribution. The dependence on \(d^{\pi'}\) — which you cannot sample before you have \(\pi'\) — is the central difficulty of policy optimization. TRPO (§38) handles it by bounding the error from using \(d^{\pi}\) instead, and that bound is where the KL trust region comes from. It also immediately re-proves policy improvement (§31): if every advantage is \(\ge0\), the difference is \(\ge0\).</p></div>
+</section>
+
+<section id="s33">
+<h3><span class="n">33</span> <span>Monte Carlo and temporal difference learning</span></h3>
+
+<p>Without \(P\), estimate from experience. <strong>Monte Carlo</strong> averages complete returns: \(V(s_t)\leftarrow V(s_t)+\alpha[G_t-V(s_t)]\). Unbiased, but variance grows with the horizon and it needs episodes to terminate. <strong>TD(0)</strong> bootstraps instead:</p>
+\[ V(s_t)\leftarrow V(s_t)+\alpha\,\delta_t,\qquad \delta_t=r_t+\gamma V(s_{t+1})-V(s_t). \]
+<p>The TD error \(\delta_t\) is a sampled Bellman residual: \(\E[\delta_t\mid s_t]=(T^\pi V)(s_t)-V(s_t)\), so TD(0) is stochastic approximation applied to the fixed-point equation \(V=T^\pi V\). It is biased while \(V\) is wrong (it bootstraps off its own estimate) but has far lower variance, learns online, and works in continuing tasks. The bias–variance trade-off between them is parameterized by \(n\)-step returns \(G_t^{(n)}=\sum_{k&lt;n}\gamma^kr_{t+k}+\gamma^nV(s_{t+n})\), and TD(λ) averages all of them geometrically:</p>
+\[ G_t^\lambda=(1-\lambda)\sum_{n\ge1}\lambda^{n-1}G_t^{(n)},\qquad \lambda=0\Rightarrow\text{TD(0)},\quad\lambda=1\Rightarrow\text{MC}. \]
+<p>Implemented backwards with <strong>eligibility traces</strong> \(e_t = \gamma\lambda e_{t-1}+\nabla_\theta V(s_t)\), updating \(\theta\leftarrow\theta+\alpha\delta_te_t\). The forward view (what is computed) and the backward view (how) are provably equivalent for offline updates — a short telescoping argument.</p>
+
+<p><strong>Control.</strong> SARSA is on-policy: \(Q(s,a)\leftarrow Q(s,a)+\alpha[r+\gamma Q(s',a')-Q(s,a)]\) with \(a'\sim\pi\). Q-learning is off-policy: it uses \(\max_{a'}Q(s',a')\) regardless of what was actually taken, so it learns \(Q^\star\) while behaving \(\epsilon\)-greedily. The classic distinction: on the cliff-walking task SARSA learns the safe path (it accounts for its own exploration) and Q-learning learns the optimal path along the edge (it does not).</p>
+</section>
+
+<section id="s34">
+<h3><span class="n">34</span> <span>Q-learning converges — the stochastic-approximation argument</span></h3>
+
+<div class="env thm"><span class="lab">Theorem <em>Convergence of tabular Q-learning</em> (Watkins &amp; Dayan; Jaakkola et al.)</span>
+<p>If every state–action pair is visited infinitely often, rewards are bounded, and the step sizes satisfy the Robbins–Monro conditions</p>
+\[ \sum_t\alpha_t(s,a)=\infty,\qquad \sum_t\alpha_t^2(s,a)<\infty, \]
+<p>then \(Q_t\to Q^\star\) with probability 1.</p></div>
+
+<div class="env prf"><span class="lab">Proof sketch</span>
+<p>Write the update as \(\Delta_{t+1}=(1-\alpha_t)\Delta_t+\alpha_tF_t\) for the error \(\Delta_t=Q_t-Q^\star\), where \(F_t(s,a)=r+\gamma\max_{a'}Q_t(s',a')-Q^\star(s,a)\). Because \(Q^\star=T^\star Q^\star\),</p>
+\[ \|\E[F_t\mid\mathcal F_t]\|_\infty=\|T^\star Q_t-T^\star Q^\star\|_\infty\le\gamma\|\Delta_t\|_\infty, \]
+<p>which is exactly the contraction of §31 — the conditional mean of the noise term is a \(\gamma\)-contraction of the current error. The conditional variance is bounded by \(C(1+\|\Delta_t\|^2)\) since rewards are bounded. The stochastic-approximation lemma then applies: the first Robbins–Monro condition ensures the steps do not die out before reaching the fixed point, the second ensures the accumulated noise is summable, and together they give \(\Delta_t\to0\) a.s.</p></div>
+
+<div class="pit"><span class="lab">Maximization bias</span>
+<p>\(\E[\max_a X_a]\ge\max_a\E[X_a]\) by Jensen, so using the same estimates to both <em>select</em> and <em>evaluate</em> the greedy action systematically overestimates \(Q\). Double Q-learning decorrelates the two roles by keeping two estimators and using one to select, the other to evaluate: \(Q_1(s,a)\leftarrow Q_1+\alpha[r+\gamma Q_2(s',\argmax_{a'}Q_1(s',a'))-Q_1]\). Double DQN applies exactly this with the online network selecting and the target network evaluating — one line of code, a large empirical gain.</p></div>
+</section>
+
+<section id="s35">
+<h3><span class="n">35</span> <span>Function approximation and the deadly triad</span></h3>
+
+<p>With \(Q_\theta\) parameterized, the "semi-gradient" TD update is</p>
+\[ \theta\leftarrow\theta+\alpha\big[r+\gamma\max_{a'}Q_\theta(s',a')-Q_\theta(s,a)\big]\nabla_\theta Q_\theta(s,a), \]
+<p>where the target is deliberately treated as a constant. This is <em>not</em> the gradient of any objective — the true gradient of the squared Bellman residual would include a \(\gamma\nabla_\theta\max_{a'}Q_\theta(s')\) term — so none of §5's convergence theory applies.</p>
+
+<div class="key"><span class="lab">The deadly triad</span>
+<p>Divergence is possible whenever all three of these are present: <strong>function approximation</strong>, <strong>bootstrapping</strong>, and <strong>off-policy training</strong>. Any two are safe; Baird's counterexample shows the trio diverging on a 7-state MDP with linear features. Deep RL insists on all three, so every stabilization trick in DQN is aimed at the triad:</p>
+<ul>
+<li><strong>Experience replay</strong> — breaks temporal correlation, restoring something closer to the i.i.d. assumption behind stochastic approximation.</li>
+<li><strong>Target network</strong> \(\theta^-\), updated every \(C\) steps — freezes the bootstrap target so the regression has a stationary objective within each window.</li>
+<li><strong>Huber loss</strong> — bounds the gradient of large TD errors, \(\ell_\delta(x)=\tfrac12x^2\) for \(|x|\le\delta\), \(\delta(|x|-\tfrac\delta2)\) beyond.</li>
+<li><strong>Prioritized replay</strong> — samples with \(p_i\propto|\delta_i|^\alpha\), correcting the induced bias with importance weights \(w_i=(Np_i)^{-\beta}\).</li>
+<li><strong>Dueling heads</strong> — \(Q=V+A-\frac1{|\A|}\sum_{a'}A\), where the mean subtraction fixes the otherwise-unidentifiable split between \(V\) and \(A\).</li>
+</ul></div>
+
+<p>Convergent alternatives exist: <strong>LSTD</strong> solves the projected fixed point \(V_\theta=\Pi T^\pi V_\theta\) in closed form for linear features, and <strong>gradient TD</strong> methods (GTD2, TDC) do true gradient descent on the mean-square projected Bellman error, with guaranteed convergence off-policy at the price of a second set of weights. For linear on-policy TD, the classic bound is \(\|V_\theta-V^\pi\|_D\le\frac{1}{1-\gamma}\|\Pi V^\pi-V^\pi\|_D\): the approximation is within a horizon factor of the best in the class.</p>
+</section>
+
+<section id="s36">
+<h3><span class="n">36</span> <span>The policy gradient theorem, proved</span></h3>
+
+<p>Parameterize \(\pi_\theta(a\mid s)\) directly and maximize \(J(\theta)=\E_{\tau\sim\pi_\theta}[R(\tau)]\). The difficulty is that \(\theta\) affects the <em>distribution</em>, not the integrand.</p>
+
+<div class="env prf"><span class="lab">The likelihood-ratio (score function) trick</span>
+<p>\(\nabla_\theta p_\theta = p_\theta\nabla_\theta\log p_\theta\). Hence</p>
+\[ \nabla_\theta\E_{p_\theta}[f] = \int f\nabla_\theta p_\theta = \int p_\theta f\nabla_\theta\log p_\theta = \E_{p_\theta}\big[f(x)\nabla_\theta\log p_\theta(x)\big], \]
+<p>which is an expectation under the same distribution — so it can be estimated from samples. Applied to trajectories, \(\log p_\theta(\tau)=\log\rho(s_0)+\sum_t\big[\log\pi_\theta(a_t\mid s_t)+\log P(s_{t+1}\mid s_t,a_t)\big]\), and the dynamics terms do not depend on \(\theta\), so they vanish under \(\nabla_\theta\). <strong>No model is needed.</strong></p></div>
+
+\[ \nabla_\theta J = \E_\tau\Big[\Big(\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\Big)R(\tau)\Big] \quad\text{(REINFORCE)}. \]
+
+<div class="env thm"><span class="lab">Theorem <em>Policy gradient</em> (Sutton et al., 2000)</span>
+\[ \nabla_\theta J(\theta)=\E_{s\sim d^{\pi_\theta},\,a\sim\pi_\theta}\big[\nabla_\theta\log\pi_\theta(a\mid s)\,Q^{\pi_\theta}(s,a)\big]. \]</div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>Differentiate the Bellman equation for \(V^\pi\). Using \(V^\pi(s)=\sum_a\pi(a|s)Q^\pi(s,a)\) and the product rule:</p>
+\[ \nabla V^\pi(s)=\sum_a\big[\nabla\pi(a|s)Q^\pi(s,a)+\pi(a|s)\nabla Q^\pi(s,a)\big]. \]
+<p>Now \(Q^\pi(s,a)=r(s,a)+\gamma\sum_{s'}P(s'|s,a)V^\pi(s')\), whose \(\theta\)-gradient is \(\gamma\sum_{s'}P(s'|s,a)\nabla V^\pi(s')\) — the reward and dynamics carry no \(\theta\). Substituting gives a recursion in \(\nabla V^\pi\):</p>
+\[ \nabla V^\pi(s)=\sum_a\nabla\pi(a|s)Q^\pi(s,a)+\gamma\sum_a\pi(a|s)\sum_{s'}P(s'|s,a)\nabla V^\pi(s'). \]
+<p>Unrolling it \(k\) times accumulates \(\gamma^k\) times the \(k\)-step transition probabilities, i.e. exactly the discounted visitation measure \(d^\pi(s')=\sum_k\gamma^k\P(s_k=s'\mid s_0)\):</p>
+\[ \nabla V^\pi(s_0)=\sum_{s}d^\pi(s)\sum_a\nabla\pi(a|s)Q^\pi(s,a). \]
+<p>Finally rewrite \(\nabla\pi=\pi\nabla\log\pi\) to turn the inner sum into an expectation.</p></div>
+
+<div class="key"><span class="lab">Read the result</span><p>The gradient is \(\E[\nabla\log\pi\cdot Q]\): increase the log-probability of actions in proportion to how good they are. The environment's dynamics appear <em>only</em> through the state distribution \(d^\pi\) and the value \(Q^\pi\), both estimable from samples. That is why policy gradients are model-free, and why they extend to continuous action spaces where \(\max_a Q\) is intractable.</p></div>
+</section>
+
+<section id="s37">
+<h3><span class="n">37</span> <span>Variance reduction: baselines and GAE</span></h3>
+
+<div class="env thm"><span class="lab">Theorem <em>Baselines are free</em></span>
+<p>For any \(b(s)\) not depending on \(a\), \(\E_{a\sim\pi}[\nabla_\theta\log\pi_\theta(a\mid s)\,b(s)]=0\). Hence replacing \(Q\) by \(Q-b\) leaves the gradient unbiased.</p></div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>\(\E_a[\nabla\log\pi\cdot b(s)]=b(s)\sum_a\pi(a|s)\frac{\nabla\pi(a|s)}{\pi(a|s)}=b(s)\nabla_\theta\sum_a\pi(a|s)=b(s)\nabla_\theta 1=0\).</p></div>
+
+<p>The variance-minimizing baseline is close to \(V^\pi(s)\), which makes the natural choice \(Q-V=A^\pi\), the advantage. Intuition for the variance reduction: without a baseline, in an environment where all returns are positive, every sampled action's probability is pushed <em>up</em>, and only the relative magnitudes distinguish good from bad — the signal rides on a large common offset. Subtracting \(V(s)\) removes the offset and centres the signal at zero.</p>
+
+<p><strong>Generalized advantage estimation.</strong> Let \(\delta_t=r_t+\gamma V(s_{t+1})-V(s_t)\). The \(n\)-step advantage estimator is \(\hat A_t^{(n)}=\sum_{l&lt;n}\gamma^l\delta_{t+l}\) — small \(n\) means low variance and high bias (it trusts \(V\)), large \(n\) the reverse. GAE takes the same exponentially weighted average as TD(λ):</p>
+\[ \hat A_t^{\mathrm{GAE}(\gamma,\lambda)}=(1-\lambda)\sum_{n\ge1}\lambda^{n-1}\hat A_t^{(n)}=\sum_{l\ge0}(\gamma\lambda)^l\delta_{t+l}, \]
+<p>computed backwards in one pass as \(\hat A_t=\delta_t+\gamma\lambda\hat A_{t+1}\). \(\lambda=0\) gives \(\delta_t\) (low variance, biased by \(V\)'s error); \(\lambda=1\) gives the Monte Carlo advantage (unbiased, high variance). \(\lambda\approx0.95\), \(\gamma\approx0.99\) is the standard setting and the single most reliable knob in practical policy-gradient tuning.</p>
+
+<p><strong>Actor–critic</strong> is then the natural algorithm: the critic \(V_\phi\) is fit by regression on returns or TD targets, and the actor follows \(\nabla_\theta J\approx\E[\nabla\log\pi_\theta\,\hat A_t]\). The <em>compatible function approximation</em> theorem says the critic introduces no bias if its features are \(\nabla_\theta\log\pi_\theta(a\mid s)\) and it is fit by least squares — which is precisely the linear critic that natural policy gradient uses.</p>
+</section>
+
+<section id="s38">
+<h3><span class="n">38</span> <span>Natural policy gradient, TRPO, PPO</span></h3>
+
+<p>The vanilla policy gradient is steepest ascent under the Euclidean metric on \(\theta\), which is arbitrary: two parameterizations of the same policy give different steps, and a small step in \(\theta\) can be an enormous step in policy space. The fix from §18: measure distance by KL.</p>
+\[ \KL(\pi_\theta\,\|\,\pi_{\theta+\delta})\approx\tfrac12\delta\T F\delta,\qquad F=\E_{s,a}\big[\nabla_\theta\log\pi_\theta\,\nabla_\theta\log\pi_\theta\T\big]. \]
+<p>Solving \(\max_\delta g\T\delta\) s.t. \(\tfrac12\delta\T F\delta\le\epsilon\) with a Lagrange multiplier gives \(\delta\propto F^{-1}g\) and the step size \(\sqrt{2\epsilon/(g\T F^{-1}g)}\) — the <strong>natural policy gradient</strong>. It is invariant to reparameterization, which vanilla PG is not.</p>
+
+<div class="env thm"><span class="lab">Theorem <em>TRPO monotonic improvement</em></span>
+<p>Define the surrogate \(L_\pi(\tilde\pi)=J(\pi)+\E_{s\sim d^{\pi}, a\sim\tilde\pi}[A^\pi(s,a)]\) — the performance-difference lemma with the <em>old</em> state distribution substituted. Then</p>
+\[ J(\tilde\pi)\ \ge\ L_\pi(\tilde\pi)-\frac{4\epsilon\gamma}{(1-\gamma)^2}\,D^{\max}_{\mathrm{KL}}(\pi,\tilde\pi),\qquad \epsilon=\max_{s,a}|A^\pi(s,a)|. \]</div>
+<p>The lemma of §32 is exact but requires \(d^{\tilde\pi}\); the surrogate uses \(d^\pi\), and the KL term bounds the resulting error. Maximizing the right-hand side therefore guarantees \(J\) cannot decrease — a genuine monotonic-improvement algorithm. In practice the theoretical coefficient is far too conservative, so TRPO replaces the penalty with a hard trust region \(\bar D_{\mathrm{KL}}\le\delta\), solves it with conjugate gradients (Fisher-vector products, never forming \(F\)) and a backtracking line search.</p>
+
+<p><strong>PPO</strong> achieves the same effect with first-order machinery only. With the importance ratio \(r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{\text{old}}}(a_t\mid s_t)}\):</p>
+\[ \L^{\mathrm{CLIP}}(\theta)=\E_t\Big[\min\big(r_t(\theta)\hat A_t,\ \operatorname{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat A_t\big)\Big]. \]
+<div class="env rmk"><span class="lab">Why the min, not just the clip</span>
+<p>The \(\min\) makes the objective a <em>pessimistic</em> bound. When \(\hat A_t>0\), it caps the gain at \(r=1+\epsilon\), removing the incentive to push the ratio further. When \(\hat A_t&lt;0\), the clip alone would cap the penalty at \(r=1-\epsilon\) — but the \(\min\) selects the unclipped, more negative term, so an action that turned out badly keeps being pushed down no matter how far the ratio has already moved. The asymmetry is deliberate: unbounded optimism is dangerous, unbounded pessimism is not. Typical \(\epsilon=0.2\), with several epochs of minibatch updates per rollout — the clipping is what makes that data reuse safe.</p></div>
+</section>
+
+<section id="s39">
+<h3><span class="n">39</span> <span>Continuous control: DPG, TD3, and maximum-entropy RL</span></h3>
+
+<div class="env thm"><span class="lab">Theorem <em>Deterministic policy gradient</em></span>
+<p>For a deterministic \(\mu_\theta:\S\to\A\), \(\nabla_\theta J=\E_{s\sim d^\mu}\big[\nabla_\theta\mu_\theta(s)\,\nabla_aQ^\mu(s,a)\big|_{a=\mu_\theta(s)}\big]\).</p></div>
+<p>The expectation is over states only — no action integral — so the estimator's variance does not grow with the action-space dimension, and it is off-policy by construction (the states can come from any behaviour policy). DDPG combines this with DQN's replay and target networks, exploring by adding noise to \(\mu\).</p>
+
+<p><strong>TD3</strong> fixes DDPG's overestimation with three targeted changes: <em>clipped double Q</em>, taking \(y=r+\gamma\min_{i=1,2}Q_{\phi_i^-}(s',\tilde a')\) so the bias points downward rather than upward; <em>delayed policy updates</em> (one actor update per two critic updates), since a policy that chases a noisy critic amplifies its errors; and <em>target policy smoothing</em>, \(\tilde a'=\mu_{\theta^-}(s')+\operatorname{clip}(\varepsilon,-c,c)\), which regularizes \(Q\) to be smooth in \(a\) and prevents the actor from exploiting narrow spikes in the critic.</p>
+
+<h4>Maximum-entropy RL and SAC</h4>
+<p>Change the objective to reward stochasticity explicitly:</p>
+\[ J(\pi)=\E_\pi\Big[\sum_t\gamma^t\big(r_t+\alpha\,\H(\pi(\cdot\mid s_t))\big)\Big]. \]
+<p>The Bellman operator becomes soft, with the max replaced by a log-sum-exp:</p>
+\[ Q^{\text{soft}}(s,a)=r+\gamma\,\E_{s'}\big[V^{\text{soft}}(s')\big],\qquad V^{\text{soft}}(s)=\alpha\log\int_\A\exp\big(Q^{\text{soft}}(s,a)/\alpha\big)\,\d a. \]
+<div class="env prf"><span class="lab">Derivation of the optimal policy</span>
+<p>At each state solve \(\max_\pi \E_{a\sim\pi}[Q(s,a)]+\alpha\H(\pi)\) subject to \(\int\pi=1\). The Lagrangian is \(\int\pi Q-\alpha\int\pi\log\pi+\lambda(1-\int\pi)\); setting the variational derivative to zero gives \(Q-\alpha\log\pi-\alpha-\lambda=0\), so</p>
+\[ \pi^\star(a\mid s)=\frac{\exp(Q(s,a)/\alpha)}{Z(s)},\qquad Z(s)=\int\exp(Q(s,a)/\alpha)\,\d a, \]
+<p>a Boltzmann distribution over \(Q\), and substituting it back gives \(V^{\text{soft}}=\alpha\log Z\) — the log-sum-exp above. The soft operator remains a \(\gamma\)-contraction (log-sum-exp is 1-Lipschitz in \(\|\cdot\|_\infty\)), so all of §31 still holds.</p></div>
+<p>SAC cannot represent that Boltzmann policy exactly for a Gaussian actor, so it projects onto the tractable family by minimizing \(\KL\big(\pi_\theta(\cdot\mid s)\,\big\|\,\exp(Q(s,\cdot)/\alpha)/Z\big)\) — the \(Z\) drops out of the gradient. Actions are squashed through \(\tanh\), which requires the log-density correction \(\log\pi(a)=\log\mu(u)-\sum_i\log(1-\tanh^2u_i)\) from the change-of-variables formula (§23). The temperature \(\alpha\) is tuned automatically by dual gradient descent against an entropy constraint \(\E[-\log\pi]\ge\bar\H\), which removes the hardest hyperparameter. Entropy regularization is not a heuristic here: it makes the objective smoother, keeps exploration alive, and yields a policy robust to model error — the same reason it appears as a KL penalty in RLHF (§42).</p>
+</section>
+
+<section id="s40">
+<h3><span class="n">40</span> <span>Exploration: bandits, UCB, MCTS</span></h3>
+
+<p>The stochastic \(K\)-armed bandit is RL with one state. Regret \(R_T=T\mu^\star-\E\sum_t\mu_{a_t}\). <strong>UCB1</strong> plays \(a_t=\argmax_a\big[\hat\mu_a+\sqrt{2\ln t/n_a}\big]\).</p>
+<div class="env prf"><span class="lab">Where the bonus comes from</span>
+<p>Hoeffding (§3) on \(n_a\) samples in \([0,1]\) gives \(\P(|\hat\mu_a-\mu_a|\ge\sqrt{2\ln t/n_a})\le 2t^{-4}\). So the bonus is exactly the width of a confidence interval that shrinks fast enough for the failure probabilities to be summable over all \(t\) and \(a\). Acting greedily <em>with respect to the upper confidence bound</em> is optimism under uncertainty: an arm is played either because it looks good or because it is uncertain, and each suboptimal arm can only be played \(O(\ln T/\Delta_a^2)\) times before its interval separates from the optimum. Total regret \(O\!\big(\sum_{a:\Delta_a>0}\frac{\ln T}{\Delta_a}\big)\), matching the Lai–Robbins lower bound up to constants.</p></div>
+<p>Thompson sampling instead draws \(\tilde\mu_a\) from the posterior and plays the argmax; it achieves the same order of regret and is usually better empirically. In deep RL the practical analogues are count-based bonuses \(r^+=\beta/\sqrt{N(s)}\) with hashed or density-model pseudo-counts, curiosity via prediction error (ICM), and random network distillation.</p>
+
+<p><strong>MCTS</strong> lifts UCB to trees. Each iteration: <em>select</em> down the tree by PUCT, \(\argmax_a\big[Q(s,a)+c\,P(s,a)\frac{\sqrt{\sum_bN(s,b)}}{1+N(s,a)}\big]\); <em>expand</em> a leaf; <em>evaluate</em> it (a rollout classically, a value network in AlphaZero); <em>back up</em> the value along the path. The prior \(P\) from the policy network focuses the search, and the visit counts \(N(s,a)^{1/\tau}\) become the improved policy target — MCTS acts as a policy-improvement operator, which is the sense in which AlphaZero is policy iteration (§32) with a learned evaluator and a search-based improvement step.</p>
+</section>
+
+<section id="s41">
+<h3><span class="n">41</span> <span>Offline and distributional RL</span></h3>
+
+<p><strong>Offline RL</strong> learns from a fixed dataset \(\D\) collected by some behaviour policy \(\beta\), with no further interaction. The failure mode is precise: the target \(\max_{a'}Q(s',a')\) queries actions with no support in \(\D\), where \(Q\) is unconstrained and typically over-optimistic; the error is then bootstrapped, so it compounds instead of being corrected by fresh data. Every method is a way of staying near the data.</p>
+<ul>
+<li><strong>CQL</strong> adds a penalty that lower-bounds the true value: \(\min_Q \alpha\big(\E_{s\sim\D,a\sim\pi}[Q]-\E_{(s,a)\sim\D}[Q]\big)+\text{TD error}\), pushing down \(Q\) on policy actions and up on dataset actions.</li>
+<li><strong>IQL</strong> avoids querying out-of-distribution actions at all, by fitting an expectile of the value: \(L(V)=\E_{(s,a)\sim\D}[|\tau-\mathbb 1(Q(s,a)-V(s)<0)|\,(Q(s,a)-V(s))^2]\). With \(\tau\to1\) the expectile approaches \(\max_a\) over <em>in-dataset</em> actions, giving an implicit max without ever evaluating an unseen action. Policy extraction is then advantage-weighted regression, \(\max_\pi\E[e^{\beta A(s,a)}\log\pi(a|s)]\).</li>
+<li><strong>Decision transformer</strong> reframes the problem as sequence modelling: condition on a target return and autoregress \((\hat R_t,s_t,a_t)\). No Bellman backup at all, so no bootstrapping error — but no stitching of suboptimal trajectories either.</li>
+</ul>
+
+<p><strong>Distributional RL</strong> models the full return distribution \(Z^\pi(s,a)\) rather than its mean, satisfying the distributional Bellman equation \(Z(s,a)\overset{D}{=}r+\gamma Z(s',a')\). C51 uses a fixed support of 51 atoms with learned probabilities, and must project the shifted-and-scaled distribution back onto the support before taking a cross-entropy loss. QR-DQN inverts the parameterization — fixed probabilities \(1/N\), learned quantile locations — which removes the projection step and lets it minimize the Wasserstein distance properly, via the quantile Huber loss</p>
+\[ \rho^\kappa_\tau(u)=\big|\tau-\mathbb 1(u&lt;0)\big|\cdot\L_\kappa(u)/\kappa. \]
+<p>The distributional Bellman operator is a \(\gamma\)-contraction in the maximal Wasserstein metric — the same fixed-point theory as §31, lifted from values to distributions. Learning the distribution improves performance even when only the mean is used, apparently because it is a richer auxiliary signal for representation learning.</p>
+</section>
+
+<section id="s42">
+<h3><span class="n">42</span> <span>RLHF, DPO, GRPO</span></h3>
+
+<p><strong>Preference model.</strong> Given a prompt \(x\) and responses \(y_w\succ y_l\), the Bradley–Terry model posits a latent reward \(r^\star\) with</p>
+\[ p(y_w\succ y_l\mid x)=\frac{\exp r^\star(x,y_w)}{\exp r^\star(x,y_w)+\exp r^\star(x,y_l)}=\sigma\big(r^\star(x,y_w)-r^\star(x,y_l)\big). \]
+<p>Fitting \(r_\phi\) by maximum likelihood gives \(\L_R=-\E\big[\log\sigma(r_\phi(x,y_w)-r_\phi(x,y_l))\big]\) — logistic regression on reward differences. Note \(r^\star\) is only identified up to a per-prompt additive constant, which matters below.</p>
+
+<p><strong>The RLHF objective</strong> then maximizes reward while staying near the reference model:</p>
+\[ \max_\pi\ \E_{x,\,y\sim\pi}\big[r_\phi(x,y)\big]-\beta\,\KL\big(\pi(y\mid x)\,\|\,\pi_{\text{ref}}(y\mid x)\big). \]
+<p>The KL term is not optional: without it the policy collapses onto whatever adversarial text maximizes an imperfect learned reward (reward hacking). PPO (§38) optimizes this with the KL folded into the per-token reward.</p>
+
+<div class="env thm"><span class="lab">Theorem <em>Closed-form optimum, and DPO</em></span>
+<p>The KL-regularized objective is solved exactly by</p>
+\[ \pi^\star(y\mid x)=\frac{1}{Z(x)}\,\pi_{\text{ref}}(y\mid x)\exp\!\Big(\tfrac1\beta r(x,y)\Big), \qquad\text{hence}\qquad r(x,y)=\beta\log\frac{\pi^\star(y\mid x)}{\pi_{\text{ref}}(y\mid x)}+\beta\log Z(x). \]</div>
+<div class="env prf"><span class="lab">Proof</span>
+<p>Write the objective as \(-\beta\,\KL\big(\pi\,\|\,\tfrac1Z\pi_{\text{ref}}e^{r/\beta}\big)+\beta\log Z(x)\) by completing the KL — expand both sides to check the identity. The second term is constant in \(\pi\), and KL is minimized uniquely at zero, so \(\pi=\pi^\star\). This is the same variational computation as SAC's policy in §39.</p></div>
+
+<p><strong>Direct preference optimization</strong> substitutes that expression for \(r\) into the Bradley–Terry likelihood. The intractable \(\beta\log Z(x)\) depends only on \(x\), so it <em>cancels in the difference</em> \(r(x,y_w)-r(x,y_l)\), leaving a loss on the policy alone:</p>
+\[ \L_{\mathrm{DPO}}=-\E_{(x,y_w,y_l)}\left[\log\sigma\!\left(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)}-\beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\right)\right]. \]
+<p>No reward model, no sampling, no RL loop — a supervised classification loss whose implicit reward is the log-ratio to the reference. Its gradient weights each pair by \(\sigma(\hat r_l-\hat r_w)\), i.e. by how wrong the implicit reward model currently is on that pair. The trade-off is that DPO is fully offline, so it cannot correct itself on its own samples the way PPO can; the follow-ups (IPO, KTO, online/iterative DPO) address exactly that.</p>
+
+<p><strong>GRPO</strong>, used for reasoning models, removes the value network instead of the reward model. Sample a group of \(G\) responses per prompt and use the group's own statistics as the baseline:</p>
+\[ \hat A_i=\frac{r_i-\operatorname{mean}(r_1,\dots,r_G)}{\operatorname{std}(r_1,\dots,r_G)}, \]
+<p>then apply the PPO clipped objective with these advantages plus a KL penalty to the reference. The group mean is a valid baseline by §37 (it does not depend on the sampled action being scored, in the leave-one-out formulation), so the estimator stays essentially unbiased while halving memory — no critic to train, which matters enormously at LLM scale. With verifiable rewards (a unit test passes, a final answer matches) this becomes RLVR, where the reward is a program rather than a model and reward hacking is correspondingly harder.</p>
+</section>
+
+<div class="part" id="p7">
+  <p class="pn">Part VII</p>
+  <h2>Reference</h2>
+  <p>The notation table, the recurring ideas worth naming, and an order to read all of this in.</p>
+</div>
+
+<section id="s43">
+<h3><span class="n">43</span> <span>Notation and the ideas that recur</span></h3>
+
+<div class="tw"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th><th>First used</th></tr></thead>
+<tbody>
+<tr><td>\(x\in\R^d,\ X\in\R^{n\times d}\)</td><td>feature vector; design matrix, rows = examples</td><td>§7</td></tr>
+<tr><td>\(\theta,\ w\)</td><td>parameters; weights of a linear model</td><td>§7</td></tr>
+<tr><td>\(\ell,\ \L,\ R,\ \hat R_S\)</td><td>per-example loss; objective; true risk; empirical risk</td><td>§6</td></tr>
+<tr><td>\(\N(\mu,\Sigma)\), \(\KL(p\|q)\)</td><td>Gaussian; Kullback–Leibler divergence</td><td>§3</td></tr>
+<tr><td>\(A\succeq0\), \(\rho(A)\), \(\sigma_i\)</td><td>positive semidefinite; spectral radius; singular values</td><td>§1</td></tr>
+<tr><td>\(\mu,L,\kappa\)</td><td>strong-convexity constant; smoothness constant; \(\kappa=L/\mu\)</td><td>§5</td></tr>
+<tr><td>\(\delta^{(l)}\), \(\phi\), \(\odot\)</td><td>layer error \(\partial\ell/\partial z^{(l)}\); activation; elementwise product</td><td>§15</td></tr>
+<tr><td>\(\bar\alpha_t,\ \epsilon_\theta\)</td><td>cumulative diffusion signal rate; noise-prediction network</td><td>§23</td></tr>
+<tr><td>\(V^\pi,Q^\pi,A^\pi\)</td><td>state value; action value; advantage \(Q-V\)</td><td>§30</td></tr>
+<tr><td>\(T^\pi,T^\star\)</td><td>Bellman expectation / optimality operator</td><td>§31</td></tr>
+<tr><td>\(\gamma,\ d^\pi,\ \delta_t\)</td><td>discount; discounted visitation measure; TD error</td><td>§30–33</td></tr>
+<tr><td>\(F\)</td><td>Fisher information matrix</td><td>§18</td></tr>
+</tbody></table></div>
+
+<h4>Seven ideas that keep reappearing</h4>
+<ol>
+<li><strong>The ELBO identity.</strong> \(\log p(x)=\mathrm{ELBO}+\KL(q\|p(z|x))\) is EM (§12), variational inference, the VAE (§23), and the diffusion training objective (§23). Learn it once.</li>
+<li><strong>Contraction ⇒ unique fixed point ⇒ geometric convergence.</strong> Value iteration, policy evaluation, Q-learning, soft Q-iteration and distributional RL are all this theorem (§31) wearing different metrics.</li>
+<li><strong>An additive path preserves gradients.</strong> LSTM cell state (§21), residual connections (§20), the transformer residual stream (§22) — the same repair for the same product-of-Jacobians problem (§15).</li>
+<li><strong>Duality turns a hard primal into a tractable dual.</strong> KKT gives support-vector sparsity (§9); Kantorovich–Rubinstein gives the WGAN critic (§23); Lagrange multipliers give the natural-gradient step (§38), the SAC policy (§39) and the RLHF optimum (§42).</li>
+<li><strong>Score functions vs pathwise gradients.</strong> \(\nabla\E_{p_\theta}[f]=\E[f\nabla\log p_\theta]\) is REINFORCE (§36) and the discrete-latent VAE gradient; reparameterization (§23) is the lower-variance alternative when the sample is differentiable in \(\theta\).</li>
+<li><strong>Everything is shrinkage.</strong> Ridge, early stopping, dropout, label smoothing, weight decay, KL penalties in RLHF — each is a prior pulling the solution toward a reference point, and §7 and §19 show several of them are the <em>same</em> shrinkage in different coordinates.</li>
+<li><strong>The exponential family / softmax connection.</strong> \(\sm=\nabla\,\mathrm{LSE}=\nabla A(\eta)\) explains why cross-entropy gradients are \(p-y\) (§2), why GLMs are convex (§8), why the max-entropy policy is Boltzmann (§39), and why the DPO reward is a log-ratio (§42).</li>
+</ol>
+</section>
+
+<section id="s44">
+<h3><span class="n">44</span> <span>An order to learn it in</span></h3>
+
+<p>Twelve to sixteen weeks at ~10 hours a week, assuming comfort with calculus and linear algebra. Do the derivations by hand — reading a proof and reproducing it are different skills, and only the second one transfers.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Weeks</th><th>Read</th><th>Sections here</th><th>Prove or build</th></tr></thead>
+<tbody>
+<tr><td>1–2</td><td>MML book Pt. I; Boyd ch. 2–5</td><td>§1–5</td><td>Derive the ridge solution three ways; do the KKT conditions for the SVM primal by hand.</td></tr>
+<tr><td>3</td><td>Rigollet 18.657 lec. 1–5</td><td>§6</td><td>Prove Hoeffding from the Chernoff bound; derive the finite-\(\H\) generalization bound.</td></tr>
+<tr><td>4–5</td><td>ESL ch. 3, 4, 9, 10; Bishop ch. 9</td><td>§7–13</td><td>Implement EM for a GMM from scratch and watch the log-likelihood increase monotonically.</td></tr>
+<tr><td>6–7</td><td>Prince ch. 5–9; Goodfellow ch. 7–8</td><td>§14–19</td><td>Write backprop for an MLP with no autodiff; gradient-check it to \(10^{-7}\).</td></tr>
+<tr><td>8–9</td><td>CS231n 2025 notes lec. 4–8; Prince ch. 10–12</td><td>§20–22</td><td>Implement conv forward and backward by hand; implement single-head attention with a KV cache.</td></tr>
+<tr><td>10</td><td>Prince ch. 17–18; the diffusion SDE tutorial</td><td>§23–24</td><td>Derive the DDPM loss from the ELBO; verify Tweedie's identity numerically.</td></tr>
+<tr><td>11–12</td><td>CS231n 2025 notes lec. 9–16; Szeliski ch. 2, 11</td><td>§25–29</td><td>Estimate a fundamental matrix with the 8-point algorithm + RANSAC; implement the NeRF compositing equation.</td></tr>
+<tr><td>13–14</td><td>Zhao ch. 1–7; Sutton &amp; Barto ch. 3–7</td><td>§30–35</td><td>Prove the \(\gamma\)-contraction and the policy improvement theorem from a blank page. Non-negotiable.</td></tr>
+<tr><td>15–16</td><td>Zhao ch. 8–10; CS285 lec. 5–9; Spinning Up</td><td>§36–42</td><td>Prove the policy gradient theorem; implement REINFORCE → A2C → PPO on CartPole, then derive the DPO loss yourself.</td></tr>
+</tbody></table></div>
+
+<div class="key"><span class="lab">Three checkpoints</span>
+<p>If you can (1) derive backpropagation for an arbitrary computational graph, (2) prove that the Bellman optimality operator is a \(\gamma\)-contraction and say what that buys you, and (3) derive the ELBO and explain why the KL gap closes in the E-step, then the rest of this document is reference material rather than study material. Those three are the load-bearing derivations.</p></div>
+
+<hr class="soft">
+<p class="fine">Compiled September 2026. Every derivation here is stated in the form it is usually needed in, not the most general form it admits — where a result has been specialized (finite MDPs, bounded rewards, i.i.d. sampling), the assumption is named at the point of use. Corrections and gaps: the source map in Part 0 is where to go deeper on any single topic, and the ranked ordering there reflects mathematical depth, not popularity.</p>
+</section>
+
+</div><!-- /wrap -->
+</main>
+</div><!-- /shell -->
+
+<script>
+(function(){
+  var wrap = document.querySelector('.wrap');
+  var toc  = document.getElementById('toc');
+  var nodes = wrap.querySelectorAll(':scope > .part, :scope > section');
+  var links = [];
+
+  nodes.forEach(function(node){
+    if (node.classList.contains('part')) {
+      var lab = document.createElement('div');
+      lab.className = 'p';
+      lab.textContent = node.querySelector('h2').textContent;
+      toc.appendChild(lab);
+    } else {
+      var h = node.querySelector('h3');
+      if (!h) return;
+      var a = document.createElement('a');
+      a.href = '#' + node.id;
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = h.querySelector('.n') ? h.querySelector('.n').textContent : '';
+      var t = document.createElement('span');
+      t.textContent = h.querySelector('.n') ? h.lastElementChild.textContent : h.textContent;
+      a.appendChild(n); a.appendChild(t);
+      toc.appendChild(a);
+      links.push({a: a, el: node});
+    }
+  });
+
+  var prog = document.getElementById('prog');
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    var current = null;
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].el.getBoundingClientRect().top <= 120) current = links[i];
+    }
+    links.forEach(function(l){ l.a.classList.toggle('on', l === current); });
+    if (current) {
+      var r = current.a.getBoundingClientRect(), rail = current.a.closest('.rail');
+      if (rail && (r.top < 60 || r.bottom > window.innerHeight - 20)) {
+        current.a.scrollIntoView({block: 'nearest'});
+      }
+    }
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, {passive: true});
+  update();
+
+  var filter = document.getElementById('filter');
+  filter.addEventListener('input', function(){
+    var q = filter.value.trim().toLowerCase();
+    links.forEach(function(l){
+      l.a.classList.toggle('hid', q !== '' && l.a.textContent.toLowerCase().indexOf(q) === -1);
+    });
+    toc.querySelectorAll('.p').forEach(function(p){ p.classList.toggle('hid', q !== ''); });
+  });
+})();
+</script>
