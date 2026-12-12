@@ -4,95 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VARJO_PRIVÉ embroidery studio</title>
-<meta name="claude:search" content="A storefront website for a minimal embroidery fashion label, with a multi-brand hoodie shop, custom kurtis and a live embroidery customiser where you pick a garment, colour, text, font, motif, thread and placement and see it stitched on an illustrated garment. It also has ready-made design templates, a studio chat and consultation booking, the order and proof process, and a shopping bag. Black and off-white with a muted peach accent, elegant serif headings, like a premium streetwear or personalised gift shop.">
+<meta name="claude:search" content="A boutique storefront for a hand-embroidery fashion label, with photos of embroidered hoodies, tees and shirts: floral-filled surname letters, French-knot tulips, handwritten quotes and flower garlands. Shoppers browse the pieces, shop by stitch, open a lookbook, and design their own hoodie, shirt, tee or kurti in a live studio with stitch styles, thread colours and placements, then chat with the studio or book a design call. Black and off-white with a muted peach accent and elegant serif headings, like a premium personalised clothing shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Great+Vibes&family=Oswald:wght@500;600&family=Graduate&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Great+Vibes&family=Oswald:wght@500;600&family=Graduate&family=Playfair+Display:wght@900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f3efe8,#121110);--paper:light-dark(#fbf8f3,#1a1917);--ink:light-dark(#141312,#efe9df);--mute:light-dark(#5f5a53,#a69f94);
---line:light-dark(#d9d2c6,#33302c);--black:#0f0e0d;--off:#efe9df;--peach:#e3a98a;--peachd:light-dark(#a8603e,#e8b394);--sage:#9aa58f;
+--bg:light-dark(#f4f0ea,#121110);--paper:light-dark(#fbf9f5,#1a1917);--ink:light-dark(#141312,#efe9df);--mute:light-dark(#5f5a53,#a69f94);
+--line:light-dark(#ddd6ca,#33302c);--black:#0f0e0d;--off:#efe9df;--peach:#e3a98a;--peachd:light-dark(#a8603e,#e8b394);--sage:#9aa58f;--tile:light-dark(#e9e3d9,#22201d);
 --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
-img,svg{max-width:100%}
+img,svg{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,4.4vw,52px)}
+h2{font-size:clamp(34px,4.4vw,52px)}
 h3{font-size:24px}
 p{margin:0}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--peach);outline-offset:2px}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 .lede{color:var(--mute);max-width:60ch;margin-top:14px;font-size:17px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;background:none;text-decoration:none;font-weight:600;font-size:15px;transition:background .3s,color .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;background:none;text-decoration:none;font-weight:600;font-size:15px;transition:background .3s,color .3s,border-color .3s}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.solid:hover{background:var(--peachd);border-color:var(--peachd)}
 .btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 .small{font-size:13px;color:var(--mute)}
+.link{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
 /* announcement + nav */
-.ann{background:var(--peach);color:#1b1310;text-align:center;font-size:13px;font-weight:600;padding:8px 16px}
-nav.top{position:sticky;top:0;z-index:20;background:var(--black);color:var(--off);display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:64px;border-bottom:1px solid #2a2725}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.02em;white-space:nowrap}
-.mark svg{width:22px;height:22px}
-nav.top .links{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-nav.top .links a{text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;padding:6px 0;background:linear-gradient(var(--peach),var(--peach)) 0 100%/0 1px no-repeat;transition:background-size .35s}
-nav.top .links a:hover{background-size:100% 1px}
-.bagbtn{display:flex;align-items:center;gap:8px;background:none;border:1px solid #3a3734;color:var(--off);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}
+.ann{background:var(--black);color:var(--off);text-align:center;font-size:13px;font-weight:500;padding:9px 16px}
+.ann b{color:var(--peach);font-weight:600}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 max(5vw,16px);height:68px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:.02em;white-space:nowrap}
+.mark svg{width:20px;height:20px}
+nav.top .links{display:flex;gap:22px}
+nav.top a.nl{text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;padding:6px 0;background:linear-gradient(var(--peachd),var(--peachd)) 0 100%/0 1px no-repeat;transition:background-size .35s}
+nav.top a.nl:hover{background-size:100% 1px}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.bagbtn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:999px;min-height:42px;padding:0 14px;font-size:14px;font-weight:600}
 .bagbtn b{background:var(--peach);color:#1b1310;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
-@media(max-width:820px){nav.top .links{display:none}nav.top .bagbtn{margin-left:auto}}
+@media(max-width:980px){nav.top{grid-template-columns:auto 1fr}nav.top .links,.right a.nl{display:none}.mark{order:-1}}
 
 /* hero */
-.hero{background:var(--black);color:var(--off);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:32px;padding-block:clamp(36px,5vw,72px);overflow:hidden;position:relative}
-.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:500;letter-spacing:-.01em}
-.hero h1 i{font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--black);color:var(--off);min-height:min(88vh,800px)}
+.hero figure{margin:0;position:relative;overflow:hidden}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:rgba(15,14,13,.72);color:var(--off);font-size:13px;padding:8px 12px;border-radius:999px}
+.hero .txt{padding:clamp(36px,6vw,88px) max(5vw,24px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px);font-weight:500;letter-spacing:-.01em}
+.hero h1 i{font-weight:500;color:var(--peach)}
 .hero .lede{color:#bdb5aa;font-size:18px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .hero .btn.solid{background:var(--off);color:var(--black);border-color:var(--off)}
 .hero .btn.solid:hover{background:var(--peach);border-color:var(--peach)}
-.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid #2c2926}
-.hero .facts b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--off)}
-.hero .facts span{font-size:13px;color:#9d968b}
-.hero .art{position:relative}
-.hero .art svg{display:block;width:100%;height:auto;max-height:640px}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .art{order:-1;max-width:460px;margin-inline:auto;width:100%}}
-.stitch{stroke-dasharray:3 2.2}
-.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.2s .4s ease forwards}
-.fadein{opacity:0;animation:fade 1s 2.6s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}.fadein{opacity:1}}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid #2c2926}
+.facts b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;color:var(--off)}
+.facts span{font-size:13px;color:#9d968b}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero figure{height:64vh;min-height:380px}}
 
-/* marquee row of values */
-.vals{background:var(--paper);border-block:1px solid var(--line);display:flex;gap:40px;justify-content:center;flex-wrap:wrap;padding:18px max(5vw,16px);font-family:var(--serif);font-size:20px;font-style:italic}
-.vals span{display:flex;align-items:center;gap:10px}
+.vals{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:var(--serif);font-size:21px;font-style:italic}
+.vals div{display:inline-flex;gap:44px;animation:mq 38s linear infinite;padding-left:44px}
+.vals span{display:inline-flex;align-items:center;gap:12px}
 .vals svg{width:12px;height:12px;fill:var(--peachd)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* shop */
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:500}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.card .pic{position:relative;background:light-dark(#e9e3d9,#22201d);aspect-ratio:4/4.4;display:grid;place-items:center}
-.card .pic svg{width:86%;height:auto;transition:transform .5s}
-.card:hover .pic svg{transform:scale(1.04)}
-.badge{position:absolute;top:12px;left:12px;background:var(--black);color:var(--off);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
-.badge.p{background:var(--peach);color:#1b1310}
-.card .info{padding:16px 16px 18px;display:grid;gap:6px;flex:1}
-.card .brand{font-size:13px;color:var(--mute);font-weight:600}
-.card .name{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
-.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
-.price{font-family:var(--serif);font-size:22px;font-weight:600}
-.dots{display:flex;gap:6px}
-.dots i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}
-.card .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.card .acts .btn{min-height:42px;padding:0 10px;font-size:14px}
-.note{font-size:13px;color:var(--mute);margin-top:18px}
+/* product grid with photos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 22px}
+.pc{display:flex;flex-direction:column;gap:10px}
+.pc .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--tile);border-radius:4px}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.pc .ph img.b{opacity:0}
+.pc:hover .ph img.b{opacity:1}
+.pc:hover .ph img.a{transform:scale(1.04)}
+.pc .q{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;opacity:0;transform:translateY(8px);transition:.35s}
+.pc:hover .q,.pc:focus-within .q{opacity:1;transform:none}
+@media(hover:none){.pc .q{opacity:1;transform:none}}
+.pc .q button{min-height:42px;border-radius:999px;border:0;font-size:13px;font-weight:700;background:var(--off);color:var(--black)}
+.pc .q button.d{background:var(--black);color:var(--off)}
+.badge{position:absolute;top:12px;left:12px;background:var(--off);color:var(--black);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.pc .nm{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+.pc .ds{font-size:14px;color:var(--mute)}
+.pc .pr{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price{font-family:var(--serif);font-size:21px;font-weight:600}
+.own{background:var(--black);color:var(--off);border-radius:4px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;gap:12px;text-decoration:none}
+.own svg{width:64px;height:64px;margin-bottom:auto}
+.own b{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.05}
+.own span{color:#b3ab9f;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+
+/* shop by stitch */
+.stitch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.st{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:0;padding:0;text-align:left;color:#fff;background:#222}
+.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.st:hover img{transform:scale(1.05)}
+.st div{position:absolute;inset:auto 0 0 0;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.st b{font-family:var(--serif);font-size:30px;font-weight:600;display:block;line-height:1.05}
+.st span{font-size:14px;opacity:.88}
 
 /* collections */
 .cols{background:var(--black);color:var(--off)}
@@ -102,21 +114,28 @@ nav.top .links a:hover{background-size:100% 1px}
 .fam svg{width:54px;height:54px}
 .fam h3{font-size:28px}
 .fam p{color:#b3ab9f;font-size:15px}
-.fam a{color:var(--peach);font-weight:600;font-size:14px;text-decoration:none;margin-top:6px}
+
+/* brand store */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}
+.bc{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 10px 14px;display:grid;gap:6px}
+.bc .pic{background:var(--tile);border-radius:3px;padding:8px}
+.bc b{font-size:13px;color:var(--mute)}
+.bc span{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.15}
+.bc .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.bc button{min-height:40px;border-radius:999px;border:1px solid var(--ink);background:none;font-size:13px;font-weight:700;padding:0 12px}
 
 /* customiser */
-.studio{background:var(--bg)}
 .cz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){.cz{grid-template-columns:1fr}}
-.stage{position:sticky;top:80px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.stage{position:sticky;top:84px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
 @media(max-width:900px){.stage{position:relative;top:0}}
 .stagebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
 .seg button{border:0;background:none;min-height:38px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .canvas{position:relative;margin-top:10px;background:radial-gradient(circle at 50% 38%,light-dark(#fff,#2a2724),light-dark(#e6dfd3,#171614) 70%);border-radius:6px;overflow:hidden}
-.canvas svg{display:block;width:100%;height:auto;transition:transform .45s}
-.canvas.zoom svg{transform:scale(1.9)}
+.canvas svg{width:100%;height:auto;transition:transform .45s}
+.canvas.zoom svg{transform:scale(2)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:500}
 .tbtn:disabled{opacity:.4;cursor:default}
@@ -124,19 +143,25 @@ nav.top .links a:hover{background-size:100% 1px}
 .warn.on{display:block}
 .panel{display:grid;gap:14px}
 .step{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px}
-.step>h3{font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.step>h3{font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .step>h3 small{font-family:var(--sans);font-size:13px;color:var(--mute);font-weight:500}
+.lbl{font-size:13px;color:var(--mute);margin-bottom:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opt{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
 .opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
-.sw{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);padding:0;position:relative}
+.opt small{font-size:11px;color:var(--peachd);font-weight:700}
+.sw{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);padding:0}
 .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .swrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .swname{font-size:14px;color:var(--mute);margin-top:8px}
+.pal{width:auto;border-radius:999px;padding:0 12px 0 4px;display:inline-flex;align-items:center;gap:8px;height:40px;font-size:13px;font-weight:600;background:var(--bg)}
+.pal i{width:30px;height:30px;border-radius:50%;flex:none}
 label.f{display:grid;gap:6px;font-size:14px;font-weight:600}
 input[type=text],textarea,select{font-size:16px;min-height:46px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);width:100%}
 textarea{min-height:90px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--peachd);flex:none}
 .layers{display:grid;gap:8px;margin-bottom:12px}
 .layer{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:6px 6px 6px 12px;background:var(--bg)}
 .layer[aria-current=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--peachd)}
@@ -144,7 +169,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .layer button.pick small{color:var(--mute);font-size:13px}
 .layer .x{border:0;background:none;width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--mute)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.mot{width:56px;height:56px;padding:6px;justify-content:center}
+.mot{width:58px;height:58px;padding:6px;justify-content:center}
 .mot svg{width:100%;height:100%}
 .sum{background:var(--black);color:var(--off);border-radius:8px;padding:20px}
 .sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0 0;font-size:14px}
@@ -153,8 +178,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .sum .tot b{font-family:var(--serif);font-size:34px;font-weight:600}
 .proof{margin-top:14px;padding:12px;border:1px dashed #4a4540;border-radius:6px;font-size:14px}
 .proof code{font-family:var(--sans);font-weight:700;letter-spacing:.12em;color:var(--peach);overflow-wrap:anywhere}
-.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
-.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--peach)}
+.sum .chk{margin-top:12px}
 .sum .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .sum .btn{border-color:#5a544d}
 .sum .btn.solid{background:var(--peach);color:#1b1310;border-color:var(--peach)}
@@ -164,12 +188,15 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .tpls{background:var(--paper);border-block:1px solid var(--line)}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .tcard{border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
-.tcard .pic{background:light-dark(#e9e3d9,#22201d);display:grid;place-items:center;padding:8px}
+.tcard .pic{background:var(--tile);padding:8px}
 .tcard .pic svg{width:100%;height:auto}
 .tcard .t{padding:12px 14px 16px;display:grid;gap:4px}
 .tcard b{font-family:var(--serif);font-size:20px;font-weight:600}
 .tcard span{font-size:13px;color:var(--mute)}
 .tcard:hover{border-color:var(--ink)}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
 
 /* kurtis */
 .kur{background:light-dark(#e7ddd0,#1e1b18);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -177,12 +204,26 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .kur .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .kur .pair div{background:var(--paper);border-radius:6px;padding:10px;border:1px solid var(--line)}
 .kur ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
-.kur li{display:flex;gap:12px;align-items:baseline}
+.kur li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .kur li b{font-family:var(--serif);font-size:20px;min-width:7.5em}
 .kur li span{color:var(--mute);font-size:15px}
 
+/* lookbook */
+.look{columns:4 240px;column-gap:14px}
+.look button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;break-inside:avoid;position:relative;border-radius:4px;overflow:hidden;text-align:left}
+.look img{width:100%;height:auto;transition:transform .8s}
+.look button:hover img{transform:scale(1.03)}
+.look span{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(15,14,13,.7);color:var(--off);font-size:13px;padding:6px 10px;border-radius:999px;width:fit-content;max-width:calc(100% - 20px)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,9,8,.94);display:none;grid-template-rows:1fr auto;padding:16px}
+.lb.on{display:grid}
+.lb img{max-height:calc(100vh - 110px);max-width:100%;margin:auto;object-fit:contain;border-radius:4px}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--off);padding-top:12px;flex-wrap:wrap}
+.lb .bar p{font-family:var(--serif);font-size:22px}
+.lb .bar div{display:flex;gap:8px}
+.lb button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #4a4540;background:none;color:var(--off);font-weight:600}
+
 /* process */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;margin-top:10px;position:relative}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:10px}
 .steps div{padding:22px 18px 0 0;position:relative;border-top:2px solid var(--ink)}
 .steps div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--peach);border:2px solid var(--ink)}
 .steps b{font-family:var(--serif);font-size:24px;font-weight:600;display:block}
@@ -193,7 +234,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .prom b{display:block;font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:4px}
 .prom p{font-size:15px;color:var(--mute)}
 
-/* talk to studio */
+/* talk */
 .talk{background:var(--black);color:var(--off)}
 .talk .lede{color:#b3ab9f}
 .tk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:36px}
@@ -202,13 +243,13 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .chat header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #2f2b28}
 .av{width:40px;height:40px;border-radius:50%;background:var(--peach);color:#1b1310;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:20px;flex:none}
 .chat header small{display:block;color:#9d968b;font-size:13px}
-.on{width:8px;height:8px;border-radius:50%;background:#8fbf7f;display:inline-block;margin-right:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#8fbf7f;display:inline-block;margin-right:6px}
 .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .m{max-width:82%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .m.them{background:#2a2724;border-bottom-left-radius:4px}
 .m.me{background:var(--off);color:var(--black);align-self:flex-end;border-bottom-right-radius:4px}
-.m img{display:block;max-width:180px;border-radius:8px;margin-top:6px}
-.m.card2{background:#2a2724;border:1px solid var(--peach)}
+.m img{max-width:180px;border-radius:8px;margin-top:6px}
+.m.card2{border:1px solid var(--peach)}
 .m small{display:block;color:#9d968b;font-size:12px;margin-top:4px}
 .m.me small{color:#6b655d}
 .quick{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:thin}
@@ -224,12 +265,12 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .slots button{min-height:44px;border-radius:6px;border:1px solid #3d3935;background:none;color:var(--off);font-size:14px}
 .slots button[aria-pressed=true]{background:var(--peach);color:#1b1310;border-color:var(--peach);font-weight:700}
-.book input,.book select,.book textarea{background:#121110;border-color:#3d3935;color:var(--off)}
+.book input,.book textarea{background:#121110;border-color:#3d3935;color:var(--off)}
 .book .opt{background:#121110;border-color:#3d3935}
 .book .opt[aria-pressed=true]{border-color:var(--peach);box-shadow:inset 0 0 0 1px var(--peach)}
 .ok{display:none;border:1px solid var(--sage);border-radius:6px;padding:12px;font-size:14px;color:#cfd8c6}
 .ok.on{display:block}
-.demo{font-size:12px;color:#8a8379;margin-top:8px}
+.demo{font-size:12px;color:#8a8379;margin-top:10px}
 
 /* packaging + faq */
 .pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -240,16 +281,16 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .faq details[open] summary::after{content:"–"}
 .faq p{color:var(--mute);margin-top:10px;max-width:62ch}
 
-footer{background:var(--black);color:#b3ab9f;padding:64px max(5vw,16px) 32px}
-footer .big{font-family:var(--serif);color:var(--off);font-size:clamp(40px,8vw,112px);line-height:1;font-weight:500}
-footer .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px;margin-top:48px;padding-top:28px;border-top:1px solid #2c2926;font-size:14px}
-footer h4{color:var(--off);margin:0 0 10px;font-size:14px}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-footer a{text-decoration:none}footer a:hover{color:var(--peach)}
+footer.ft{background:var(--black);color:#b3ab9f;padding:64px max(5vw,16px) 32px}
+.ft .big{font-family:var(--serif);color:var(--off);font-size:clamp(40px,8vw,112px);line-height:1;font-weight:500}
+.ft .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px;margin-top:48px;padding-top:28px;border-top:1px solid #2c2926;font-size:14px}
+.ft h4{color:var(--off);margin:0 0 10px;font-size:14px}
+.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ft a{text-decoration:none}.ft a:hover{color:var(--peach)}
 .news{display:flex;gap:8px;margin-top:10px}
 .news input{background:#1a1816;border-color:#3d3935;color:var(--off)}
 
-/* bag drawer */
+/* bag */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
@@ -258,70 +299,81 @@ footer a{text-decoration:none}footer a:hover{color:var(--peach)}
 .drawer header h3{font-size:28px}
 .items{flex:1;overflow-y:auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
 .it{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
-.it .th{background:light-dark(#e9e3d9,#22201d);border-radius:4px}
+.it .th{background:var(--tile);border-radius:4px;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center}
+.it .th img{width:100%;height:100%;object-fit:cover}
 .it b{font-family:var(--serif);font-size:18px;display:block;line-height:1.2}
 .it small{color:var(--mute);font-size:13px;display:block}
-.drawer footer{background:none;color:inherit;padding:18px 20px;border-top:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:50;transition:transform .35s,opacity .35s,visibility .35s;max-width:calc(100% - 32px)}
+.dfoot{padding:18px 20px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:70;transition:transform .35s,opacity .35s,visibility .35s;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
 
-<div class="ann">Free digital proof on every custom piece · Stitching starts only after you approve</div>
+<div class="ann">Hand-embroidered in our studio · <b>Free digital proof</b> before we stitch · Delivering across India and the UAE</div>
 <nav class="top" aria-label="Main">
+  <div class="links"><a class="nl" href="#shop">Shop</a><a class="nl" href="#stitch">Shop by stitch</a><a class="nl" href="#studio">Design your own</a><a class="nl" href="#kurtis">Kurtis</a></div>
   <a class="mark" href="#top"><svg viewBox="-50 -50 100 100"><path fill="#e3a98a" d="M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z"/></svg>VARJO_PRIVÉ</a>
-  <div class="links"><a href="#shop">Hoodie store</a><a href="#studio">Customise</a><a href="#templates">Templates</a><a href="#kurtis">Kurtis</a><a href="#process">How it works</a><a href="#talk">Talk to the studio</a></div>
-  <button class="bagbtn" id="bagOpen" aria-label="Open bag">Bag <b id="bagCount">0</b></button>
+  <div class="right"><a class="nl" href="#lookbook">Lookbook</a><a class="nl" href="#talk">Talk to us</a><button class="bagbtn" id="bagOpen" aria-label="Open bag">Bag <b id="bagCount">0</b></button></div>
 </nav>
 
-<header class="hero band" id="top">
-  <div class="wrap" style="max-width:600px;margin:0;justify-self:end;width:100%">
-    <h1>Wear what <i>matters.</i></h1>
-    <p class="lede">Hoodies and kurtis embroidered with your name, your initials, a date or a small symbol that means something. Design it here, see it stitched on screen, and approve a proof before we thread a needle.</p>
-    <div class="cta"><a class="btn solid" href="#studio">Design your piece</a><a class="btn" href="#shop">Shop the hoodie store</a></div>
+<header class="hero" id="top">
+  <figure><img src="img/dhaliwal.jpg" alt="Black hoodie with the surname DHALIWAL hand-embroidered in burgundy French knots with pink roses and pearls" fetchpriority="high"><figcaption>Rosebud surname hoodie · hand-stitched</figcaption></figure>
+  <div class="txt">
+    <h1>Your name,<br>stitched <i>by hand.</i></h1>
+    <p class="lede">Letters filled with tiny roses, tulips in French knots, a line from someone you love. Every VARJO_PRIVÉ piece is embroidered by hand in our studio and made for one person.</p>
+    <div class="cta"><a class="btn solid" href="#studio">Design your piece</a><a class="btn" href="#shop">Shop the pieces</a></div>
     <div class="facts">
-      <div><b>4</b><span>garments to embroider</span></div>
-      <div><b>12</b><span>thread colours</span></div>
-      <div><b>1 proof</b><span>approved by you first</span></div>
+      <div><b>By hand</b><span>every letter and flower</span></div>
+      <div><b>Proof first</b><span>approved by you</span></div>
+      <div><b>5 garments</b><span>hoodies to kurtis</span></div>
     </div>
   </div>
-  <div class="art" id="heroArt"></div>
 </header>
 
-<div class="vals" aria-label="Brand values">
-  <span><svg viewBox="-50 -50 100 100"><path d="M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z"/></svg>Meaning over trends</span>
-  <span><svg viewBox="-50 -50 100 100"><path d="M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z"/></svg>Craftsmanship</span>
-  <span><svg viewBox="-50 -50 100 100"><path d="M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z"/></svg>Timeless</span>
-  <span><svg viewBox="-50 -50 100 100"><path d="M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z"/></svg>Personal expression</span>
-  <span><svg viewBox="-50 -50 100 100"><path d="M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z"/></svg>Quiet confidence</span>
-</div>
+<div class="vals" aria-hidden="true"><div id="mq"></div></div>
 
 <section class="band" id="shop">
   <div class="wrap">
     <div class="head">
-      <div><h2>The hoodie store</h2><p class="lede">Our own label beside hoodies from brands you already trust. Buy one as it is, or send it to the studio for embroidery.</p></div>
-      <div class="filters" id="shopFilter" role="group" aria-label="Filter hoodies"></div>
+      <div><h2>From the studio</h2><p class="lede">Pieces we have stitched and love making. Order one as shown with your own name or words, or change every detail in the design studio.</p></div>
+      <a class="link" href="#lookbook">See the lookbook</a>
     </div>
-    <div class="grid" id="shopGrid"></div>
-    <p class="note">Sample listings and indicative prices in INR. Replace them with the brands and stock you carry.</p>
+    <div class="grid" id="pGrid"></div>
+    <p class="note">Sample prices in INR. Names shown were stitched for our customers; yours will carry your own.</p>
+  </div>
+</section>
+
+<section class="band" id="stitch" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><h2>Shop by stitch</h2><p class="lede">Four hand techniques, each with its own feel. Pick one to see templates in that style.</p></div></div>
+    <div class="stitch" id="stGrid"></div>
   </div>
 </section>
 
 <section class="band cols" id="collections">
   <div class="wrap">
     <h2>Four collections, one signature</h2>
-    <p class="lede">Every VARJO_PRIVÉ piece keeps embroidery as the hero: one placement, one idea, no clutter.</p>
+    <p class="lede">Embroidery stays the hero: one placement, one idea, no clutter.</p>
     <div class="fam" id="fam"></div>
   </div>
 </section>
 
-<section class="band studio" id="studio">
+<section class="band" id="brands">
   <div class="wrap">
     <div class="head">
-      <div><h2>Design studio</h2><p class="lede">Choose a garment, add up to three embroidery pieces, then check the proof. Your design is saved in this browser as you work.</p></div>
+      <div><h2>Brand hoodie store</h2><p class="lede">Prefer a hoodie from a brand you already wear? Buy it here and we will embroider it, or buy it plain.</p></div>
     </div>
+    <div class="bgrid" id="bGrid"></div>
+    <p class="note">Sample listings and indicative prices. Replace them with the brands and stock you carry.</p>
+  </div>
+</section>
+
+<section class="band" id="studio" style="background:var(--paper);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head"><div><h2>Design studio</h2><p class="lede">Choose a garment and colour, add up to three pieces of embroidery, then check the proof. Your design is saved in this browser as you work.</p></div></div>
     <div class="cz">
       <div class="stage">
         <div class="stagebar">
@@ -330,15 +382,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--peach)}
         </div>
         <div class="canvas" id="canvas"></div>
         <div class="tools">
-          <button class="tbtn" id="undo">Undo</button>
-          <button class="tbtn" id="redo">Redo</button>
-          <button class="tbtn" id="zoom" aria-pressed="false">Zoom on stitches</button>
-          <button class="tbtn" id="reset">Start over</button>
+          <button class="tbtn" id="undo">Undo</button><button class="tbtn" id="redo">Redo</button>
+          <button class="tbtn" id="zoom" aria-pressed="false">Zoom on stitches</button><button class="tbtn" id="reset">Start over</button>
         </div>
         <div class="warn" id="warn"></div>
-        <p class="small" style="margin-top:10px">Screen colours differ slightly from real thread. Ask the studio for a thread card if the shade matters.</p>
+        <p class="small" style="margin-top:10px">A preview, not a photo. Hand embroidery varies a little from piece to piece; that is part of its charm.</p>
       </div>
-
       <div class="panel">
         <div class="step"><h3>Garment <small id="gPrice"></small></h3><div class="opts" id="gOpts"></div>
           <div class="two" style="margin-top:12px">
@@ -349,30 +398,28 @@ footer a{text-decoration:none}footer a:hover{color:var(--peach)}
         <div class="step"><h3>Fabric colour</h3><div class="swrow" id="cOpts"></div><div class="swname" id="cName"></div></div>
         <div class="step"><h3>Embroidery <small>up to 3 pieces</small></h3>
           <div class="layers" id="layers"></div>
-          <div class="opts"><button class="opt" id="addText">Add text</button><button class="opt" id="addMotif">Add symbol</button></div>
+          <div class="opts"><button class="opt" id="addText">Add words</button><button class="opt" id="addMotif">Add a motif</button></div>
         </div>
-        <div class="step" id="edit"><h3>Edit piece <small id="editWhich"></small></h3>
-          <div id="editBody" style="display:grid;gap:14px"></div>
-        </div>
+        <div class="step" id="edit"><h3>Edit piece <small id="editWhich"></small></h3><div id="editBody" style="display:grid;gap:16px"></div></div>
         <div class="sum" aria-live="polite">
           <h3 style="font-size:26px">Your piece</h3>
           <dl id="sumList"></dl>
           <div class="tot"><span>Total</span><b id="sumTotal"></b></div>
           <div class="proof"><span class="small" style="color:#9d968b">Spelling check, letter by letter</span><div id="proofText" style="margin-top:6px"></div></div>
-          <label class="chk"><input type="checkbox" id="agree"> I have checked spelling, placement and thread colour. I understand personalised pieces are made for me.</label>
+          <label class="chk"><input type="checkbox" id="agree"> I have checked spelling, placement and thread colours. I understand personalised pieces are made for me.</label>
           <div class="acts"><button class="btn solid" id="addBag" disabled>Add to bag</button><button class="btn" id="toStudio">Send to studio</button></div>
           <button class="btn" id="copyDesign" style="width:100%;margin-top:8px">Copy design summary</button>
-          <p class="small" style="color:#8a8379;margin-top:10px">Sample prices. Embroidery adds ₹349 for text, ₹299 for a symbol and ₹699 for a large back piece.</p>
+          <p class="small" style="color:#8a8379;margin-top:10px">Sample prices. Hand techniques cost more because they take hours: floral letters ₹1,499, French-knot letters ₹999, handwritten ₹599, motifs from ₹299, garlands and scatters ₹1,299.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band tpls" id="templates">
+<section class="band" id="templates">
   <div class="wrap">
     <div class="head">
-      <div><h2>Start from a template</h2><p class="lede">Signature placements our studio stitches well. Load one, then change any word, thread or colour.</p></div>
+      <div><h2>Start from a template</h2><p class="lede">Our signature designs as editable starting points. Load one, then change the words, colours and placement.</p></div>
       <div class="filters" id="tFilter" role="group" aria-label="Filter templates"></div>
     </div>
     <div class="tg" id="tGrid"></div>
@@ -383,25 +430,33 @@ footer a{text-decoration:none}footer a:hover{color:var(--peach)}
   <div class="pair" id="kPair"></div>
   <div>
     <h2>Kurtis, embroidered for one person</h2>
-    <p class="lede">The same quiet craft on a kurti: a name tucked into the yoke, a vine along the hem, a motif on the sleeve. Made for festivals, weddings, gifts and everyday wear.</p>
+    <p class="lede">The same hand craft on a kurti: a rose garland at the neckline, a name at the yoke, a vine along the hem. For festivals, weddings, gifts and everyday wear.</p>
     <ul>
-      <li><b>Yoke</b><span>Initials or a short word set under the neckline</span></li>
-      <li><b>Hem border</b><span>A repeating vine, bloom or paisley along the hem</span></li>
-      <li><b>Sleeve</b><span>A small symbol or date at the cuff</span></li>
+      <li><b>Neck garland</b><span>Roses and leaves following the neckline</span></li>
+      <li><b>Yoke</b><span>Initials or a short word under the neck</span></li>
+      <li><b>Hem border</b><span>A repeating bloom, rose or paisley</span></li>
       <li><b>Back neck</b><span>A hidden name, seen when the hair is up</span></li>
     </ul>
-    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><button class="btn solid" id="kGo">Design a kurti</button><a class="btn" href="#talk">Ask about bridal and group orders</a></div>
+    <div class="cta"><button class="btn solid" id="kGo">Design a kurti</button><a class="btn" href="#talk">Bridal and group orders</a></div>
   </div>
 </section>
 
-<section class="band" id="process">
+<section class="band" id="lookbook">
+  <div class="wrap">
+    <div class="head"><div><h2>Made by our hands</h2><p class="lede">Real pieces from the studio table. Tap any photo to look closer.</p></div></div>
+    <div class="look" id="look"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lbImg" alt=""><div class="bar"><p id="lbCap"></p><div><button id="lbPrev">Previous</button><button id="lbNext">Next</button><button id="lbUse">Make one like this</button><button id="lbClose">Close</button></div></div></div>
+
+<section class="band" id="process" style="background:var(--paper);border-top:1px solid var(--line)">
   <div class="wrap">
     <h2>From idea to a piece worth keeping</h2>
-    <p class="lede" style="margin-bottom:40px">Every custom order follows the same five steps, so you always know what happens next. Timelines are typical and confirmed on your proof.</p>
+    <p class="lede" style="margin-bottom:40px">Every custom order follows the same five steps. Timelines are typical and confirmed on your proof.</p>
     <div class="steps" id="steps"></div>
     <div class="prom">
-      <div><b>Proof before production</b><p>You see the exact size, placement and thread on a digital proof. Changes are free until you approve.</p></div>
-      <div><b>Checked twice</b><p>Every stitch, size and finish is checked by two people before packing.</p></div>
+      <div><b>Proof before production</b><p>You see the exact words, size, placement and colours. Changes are free until you approve.</p></div>
+      <div><b>Checked twice</b><p>Every knot, letter and finish is checked by two people before packing.</p></div>
       <div><b>Your story stays private</b><p>Names, photos and stories you share are used only to make your piece.</p></div>
       <div><b>Group and gift orders</b><p>Couples, families, teams and weddings: one conversation, one proof sheet.</p></div>
     </div>
@@ -411,10 +466,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--peach)}
 <section class="band talk" id="talk">
   <div class="wrap">
     <h2>Talk to the studio</h2>
-    <p class="lede">Not sure about a font, a placement or how a photo would stitch? Message a designer, share a reference, or book a short video call.</p>
+    <p class="lede">Not sure which stitch suits a name, or how a photo would look in thread? Message a designer, share a reference, or book a short video call.</p>
     <div class="tk">
       <div class="chat">
-        <header><div class="av">V</div><div><b>VARJO_PRIVÉ studio</b><small><span class="on"></span>Designers reply within working hours</small></div></header>
+        <header><div class="av">V</div><div><b>VARJO_PRIVÉ studio</b><small><span class="dot"></span>Designers reply within working hours</small></div></header>
         <div class="msgs" id="msgs" aria-live="polite"></div>
         <div class="quick" id="quick"></div>
         <form class="compose" id="compose">
@@ -446,25 +501,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--peach)}
     <div id="packArt"></div>
     <div>
       <h2>Made personal. Kept forever.</h2>
-      <p class="lede">Each custom piece arrives folded in off-white tissue inside a matte black box, with care instructions and a handwritten note. Packaging supports the piece; it never shouts over it.</p>
+      <p class="lede">Each piece arrives folded in off-white tissue inside a matte black box, with a care card and a handwritten note. Packaging supports the piece; it never shouts over it.</p>
       <div class="faq" style="margin-top:28px">
-        <details><summary>How long does a custom piece take?</summary><p>Typically a proof within one working day, then 5 to 7 working days to stitch and check, plus delivery. Your proof shows the confirmed date.</p></details>
-        <details><summary>Can I embroider a hoodie I bought elsewhere?</summary><p>Yes. Message the studio first so we can check the fabric. Thick fleece and cotton blends stitch best; some technical fabrics do not.</p></details>
-        <details><summary>Can I return a personalised piece?</summary><p>Because it is made for you, a personalised piece can only be replaced if it has a fault or differs from the approved proof.</p></details>
-        <details><summary>How do I wash embroidery?</summary><p>Turn it inside out, wash cold on a gentle cycle and dry flat. Iron on the reverse, never directly on the stitches.</p></details>
+        <details><summary>How long does a hand-embroidered piece take?</summary><p>Typically a proof within one working day, then 7 to 10 working days to stitch and check, plus delivery. Floral letters take longest. Your proof shows the confirmed date.</p></details>
+        <details><summary>Can I send my own hoodie or shirt?</summary><p>Yes. Message the studio first so we can check the fabric. Cotton fleece and woven cotton stitch best; very stretchy or technical fabrics do not.</p></details>
+        <details><summary>Can you stitch handwriting or a drawing?</summary><p>Yes. Send a clear photo on white paper. We redraw it for thread and show you the proof before stitching.</p></details>
+        <details><summary>Can I return a personalised piece?</summary><p>Because it is made for you, a personalised piece is replaced only if it has a fault or differs from the approved proof.</p></details>
+        <details><summary>How do I wash hand embroidery?</summary><p>Turn it inside out, wash cold on a gentle cycle or by hand, and dry flat. Iron on the reverse, never on the knots.</p></details>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
+<footer class="ft">
   <div class="wrap">
     <div class="big">Your story,<br>your signature.</div>
     <div class="fg">
-      <div><h4>Shop</h4><ul><li><a href="#shop">Hoodie store</a></li><li><a href="#kurtis">Kurtis</a></li><li><a href="#collections">Collections</a></li><li><a href="#templates">Templates</a></li></ul></div>
-      <div><h4>Studio</h4><ul><li><a href="#studio">Design studio</a></li><li><a href="#talk">Talk to a designer</a></li><li><a href="#process">How it works</a></li></ul></div>
-      <div><h4>Care</h4><ul><li>Washing embroidery</li><li>Size guide</li><li>Shipping in India and the UAE</li></ul></div>
-      <div><h4>Letters from the studio</h4><p>New collections and limited drops, rarely.</p><form class="news" id="news"><input type="text" id="newsIn" placeholder="Email address" aria-label="Email address"><button class="btn" style="color:var(--off)">Join</button></form></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">From the studio</a></li><li><a href="#stitch">Shop by stitch</a></li><li><a href="#brands">Brand hoodies</a></li><li><a href="#kurtis">Kurtis</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="#studio">Design your own</a></li><li><a href="#templates">Templates</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#talk">Talk to a designer</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#process">How it works</a></li><li>Caring for embroidery</li><li>Shipping in India and the UAE</li></ul></div>
+      <div><h4>Letters from the studio</h4><p>New pieces and limited drops, rarely.</p><form class="news" id="news"><input type="text" id="newsIn" placeholder="Email address" aria-label="Email address"><button class="btn" style="color:var(--off)">Join</button></form></div>
     </div>
     <p style="margin-top:40px;font-size:13px">© VARJO_PRIVÉ. Wear what matters.</p>
   </div>
@@ -474,11 +530,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--peach)}
 <aside class="drawer" id="drawer" aria-label="Bag">
   <header><h3>Your bag</h3><button class="tbtn" id="bagClose">Close</button></header>
   <div class="items" id="items"></div>
-  <footer>
+  <div class="dfoot">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><span>Subtotal</span><b class="price" id="bagTotal"></b></div>
     <p class="small" style="margin:8px 0 12px">Custom pieces go to the studio for a proof before payment is taken.</p>
     <button class="btn solid" style="width:100%" id="checkout">Checkout</button>
-  </footer>
+  </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
@@ -488,354 +544,378 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const STAR='M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z';
 
 /* ---------- data ---------- */
-const THREADS=[['Ecru','#eadfca'],['Ivory','#f7f3ea'],['Shadow','#1b1a19'],['Peach','#e8a888'],['Sage','#9fae92'],['Gold','#c9a14a'],['Silver','#b9bcc0'],['Bordeaux','#7a2436'],['Rose','#d99aa5'],['Navy','#26355c'],['Forest','#2f4a3a'],['Sky','#9cbcd6']];
+const THREADS=[['Ecru','#eadfca'],['Ivory','#f7f3ea'],['Shadow','#1b1a19'],['Peach','#e8a888'],['Fuchsia','#d6336c'],['Poppy','#c62a3a'],['Bordeaux','#7a2436'],['Rose','#e7a0ae'],['Leaf','#5f8a4e'],['Sage','#9fae92'],['Gold','#c9a14a'],['Navy','#26355c'],['Sky','#9cbcd6'],['Silver','#b9bcc0']];
+const MIX=['#e94b6a','#f2c230','#2fb3c6','#f08a3c','#9b7fd6','#d6336c','#c62a3a'];
+const PALS=[['Rose garden',['#d99ab4','#8e1f35','#6b8f4e','#f4ead8']],['Berry',['#7d1830','#e9a3b5','#4f7a3e','#f2e6df']],['Autumn',['#a3485a','#7a1c2c','#e0a37a','#f1dcc9']],['Meadow',['#f4efe2','#e2b13c','#7fa36a','#c9677f']]];
 const COLS={
- std:[['Shadow black','#1a1918'],['Off-white','#ece6db'],['Stone','#bdb3a4'],['Sage','#97a38c'],['Peach','#e2b49b'],['Charcoal','#3b3a38'],['Navy','#1f2a44'],['Maroon','#5b2129']],
+ std:[['Shadow black','#1a1918'],['Off-white','#ece6db'],['White','#f7f5f0'],['Sand','#cdb79a'],['Stone','#bdb3a4'],['Sage','#97a38c'],['Peach','#e2b49b'],['Charcoal','#3b3a38'],['Navy','#1f2a44'],['Maroon','#5b2129']],
+ shirt:[['White','#f7f5f0'],['Ecru','#ece2cf'],['Sky','#c4d5e8'],['Sage','#b4bfa7'],['Black','#1a1918']],
  kurti:[['Ivory','#efe7d6'],['Indigo','#2b3a67'],['Mustard','#c99a2e'],['Rose','#cf8f98'],['Sage','#97a38c'],['Black','#1a1918'],['Teal','#1f5a5a'],['Rani pink','#b8336a']]};
 const GAR={
  hoodie:{n:'Hoodie',p:2490,d:'Heavy fleece, 380 GSM',cols:'std'},
  sweat:{n:'Sweatshirt',p:1990,d:'Brushed cotton, 330 GSM',cols:'std'},
  tee:{n:'T-shirt',p:1290,d:'Combed cotton, 240 GSM',cols:'std'},
+ shirt:{n:'Shirt',p:2290,d:'Cotton oxford, long sleeve',cols:'shirt'},
  kurti:{n:'Kurti',p:2290,d:'Cotton-silk, straight cut',cols:'kurti'}};
-const FONTS={serif:['Serif',"'Cormorant Garamond',serif",700],script:['Script',"'Great Vibes',cursive",400],block:['Block',"'Oswald',sans-serif",600],varsity:['Varsity',"'Graduate',serif",400],mono:['Monogram',"'Cormorant Garamond',serif",700]};
+/* text styles: name, font, weight, uppercase, fill kind, char width */
+const STY={
+ floral:['Floral letters',"'Playfair Display',serif",900,1,'flo',.78,1],
+ knot:['French knot',"'Playfair Display',serif",900,1,'knot',.78,1],
+ hand:['Handwritten',"'Patrick Hand',cursive",400,0,'solid',.42,1],
+ sig:['Signature',"'Great Vibes',cursive",400,0,'solid',.42,1],
+ serif:['Serif',"'Cormorant Garamond',serif",700,0,'sat',.5,0],
+ block:['Block',"'Oswald',sans-serif",600,1,'sat',.5,0],
+ varsity:['Varsity',"'Graduate',serif",400,1,'sat',.72,0],
+ mono:['Monogram',"'Cormorant Garamond',serif",700,1,'sat',.6,0]};
+/* placements: key, name, view, x, y, base size, rotation, max width, mode */
 const PL={
- hoodie:[['lchest','Left chest','f',246,176,17,0],['chest','Centre chest','f',200,212,30,0],['sleeve','Left sleeve','f',74,268,14,-77],['hood','Hood','b',200,122,16,0],['back','Centre back','b',200,262,40,0]],
- sweat:[['lchest','Left chest','f',246,170,17,0],['chest','Centre chest','f',200,212,30,0],['sleeve','Left sleeve','f',74,268,14,-77],['nape','Back neck','b',200,128,13,0],['back','Centre back','b',200,250,40,0]],
- tee:[['lchest','Left chest','f',246,166,16,0],['chest','Centre chest','f',200,212,30,0],['sleeve','Sleeve','f',80,166,11,-48],['nape','Back neck','b',200,124,13,0],['back','Centre back','b',200,250,40,0]],
- kurti:[['yoke','Yoke','f',200,150,16,0],['hem','Hem border','f',200,414,15,0],['sleeve','Sleeve cuff','f',88,240,11,-72],['nape','Back neck','b',200,140,15,0],['bhem','Back hem','b',200,414,15,0]]};
-const bloom=(()=>{let d='';for(let i=0;i<5;i++){const a=i*72*Math.PI/180,cx=Math.sin(a)*24,cy=-Math.cos(a)*24,ex=Math.sin(a)*48,ey=-Math.cos(a)*48;d+=`M0,0 Q${(cx+Math.cos(a)*18).toFixed(1)},${(cy+Math.sin(a)*18).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} Q${(cx-Math.cos(a)*18).toFixed(1)},${(cy-Math.sin(a)*18).toFixed(1)} 0,0Z`}return d+'M-9,0a9,9 0 1,0 18,0a9,9 0 1,0 -18,0Z'})();
+ hoodie:[['lchest','Left chest','f',246,178,18,0,64],['chest','Centre chest','f',200,222,34,0,150],['sleeve','Left sleeve','f',74,262,16,-77,90],['cuff','Cuff','f',52,330,10,-77,40],['hood','Hood','b',200,122,16,0,90],['back','Centre back','b',200,262,40,0,160]],
+ sweat:[['lchest','Left chest','f',246,172,18,0,64],['chest','Centre chest','f',200,212,34,0,150],['neck','Neck garland','f',200,112,14,0,0,'arc'],['sleeve','Left sleeve','f',74,262,16,-77,90],['cuff','Cuff','f',52,330,10,-77,40],['nape','Back neck','b',200,128,13,0,70],['back','Centre back','b',200,250,40,0,160]],
+ tee:[['lchest','Left chest','f',246,166,16,0,60],['chest','Centre chest','f',200,212,32,0,150],['neck','Neck garland','f',200,112,14,0,0,'arc'],['sleeve','Sleeve','f',80,166,11,-48,40],['nape','Back neck','b',200,124,13,0,70],['back','Centre back','b',200,250,40,0,160]],
+ shirt:[['lchest','Pocket side','f',248,170,16,0,60],['scatter','All-over scatter','f',200,240,13,0,0,'scatter'],['cuff','Cuff','f',58,340,10,-77,40],['yoke','Back yoke','b',200,130,16,0,120],['back','Centre back','b',200,250,38,0,150]],
+ kurti:[['yoke','Yoke','f',200,150,16,0,80],['neck','Neck garland','f',200,110,14,0,0,'arc'],['hem','Hem border','f',200,414,15,0,170,'row'],['sleeve','Sleeve cuff','f',88,240,11,-72,40],['nape','Back neck','b',200,140,15,0,70],['bhem','Back hem','b',200,414,15,0,170,'row']]};
+const petals=(n,r,w)=>{let d='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n,s=Math.sin(a),c=Math.cos(a),ex=s*r,ey=-c*r,mx=s*r*.5,my=-c*r*.5;d+=`M0,0 Q${(mx+c*w).toFixed(1)},${(my+s*w).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} Q${(mx-c*w).toFixed(1)},${(my-s*w).toFixed(1)} 0,0Z`}return d};
+const CIRC=r=>`M${-r},0a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
+/* motif parts: [path, colour role, fill kind] roles: main, alt, leaf, gold, dark ; kinds: sat, knot, line */
 const MOT={
- star:['V star','M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z',1],
- heart:['Heart','M0,40 C-40,10 -48,-14 -36,-30 C-24,-46 -4,-40 0,-24 C4,-40 24,-46 36,-30 C48,-14 40,10 0,40Z',1],
- moon:['Moon','M14,-46 A46,46 0 1,0 14,46 A36,36 0 1,1 14,-46Z',1],
- bloom:['Bloom',bloom,1],
- paisley:['Paisley','M12,-46 C42,-40 48,2 26,28 C10,46 -22,50 -36,32 C-48,16 -40,-6 -20,-8 C-4,-10 6,4 -2,14 C18,6 16,-24 -4,-32 C0,-42 6,-46 12,-46Z',1],
- vmark:['V mark','M-42,-40 L-22,-40 L0,20 L22,-40 L42,-40 L8,44 L-8,44Z',1],
- wave:['Wave','M-48,4 C-36,-18 -24,-18 -12,4 C0,26 12,26 24,4 C36,-18 48,-18 50,-6',0],
- peak:['Peaks','M-48,30 L-20,-18 L-4,8 L14,-36 L48,30',0]};
+ tulips:['Tulip pair',[['M-34,-6 C-46,-14 -46,-36 -40,-48 L-30,-38 L-24,-50 L-16,-38 L-8,-46 C-4,-30 -14,-8 -34,-6Z','alt','knot'],['M2,-14 C-10,-22 -10,-42 -4,-52 L4,-42 L12,-54 L18,-42 L28,-50 C32,-34 24,-14 2,-14Z','main','knot'],['M12,-14 C10,6 2,26 -12,46','main','line'],['M8,12 C20,2 32,-2 40,-6 C34,8 22,14 8,12Z','main','sat'],['M-44,24 C-32,14 -18,16 -8,22 C-20,30 -34,30 -44,24Z','alt','sat'],['M-4,30 C6,22 18,22 26,28 C16,34 4,34 -4,30Z','alt','sat']],1],
+ rose:['Rose',[['M28,14 C40,8 48,18 50,30 C38,32 30,26 28,14Z','leaf','sat'],['M-28,14 C-40,8 -48,18 -50,30 C-38,32 -30,26 -28,14Z','leaf','sat'],[CIRC(30),'main','knot'],['M-4,-2 C-4,-12 12,-12 12,0 C12,14 -14,14 -16,0 C-18,-18 10,-22 20,-8','dark','line']],1],
+ daisy:['Daisy',[[petals(6,46,30),'main','sat'],[CIRC(12),'gold','knot']],0],
+ heart:['Heart',[['M0,40 C-40,10 -48,-14 -36,-30 C-24,-46 -4,-40 0,-24 C4,-40 24,-46 36,-30 C48,-14 40,10 0,40Z','main','knot']],0],
+ star:['V star',[[STAR,'main','sat']],0],
+ bloom:['Bloom',[[petals(5,48,28)+CIRC(9),'main','sat']],0],
+ moon:['Moon',[['M14,-46 A46,46 0 1,0 14,46 A36,36 0 1,1 14,-46Z','main','sat']],0],
+ paisley:['Paisley',[['M12,-46 C42,-40 48,2 26,28 C10,46 -22,50 -36,32 C-48,16 -40,-6 -20,-8 C-4,-10 6,4 -2,14 C18,6 16,-24 -4,-32 C0,-42 6,-46 12,-46Z','main','sat']],0],
+ sprig:['Sprig',[['M0,46 C0,10 4,-20 10,-46','leaf','line'],['M2,20 C-14,14 -22,4 -24,-6 C-10,-4 0,6 2,20Z','leaf','sat'],['M4,-4 C20,-10 26,-20 28,-30 C14,-28 6,-18 4,-4Z','leaf','sat'],[CIRC(8).replace('M-8,0','M2,-46'),'main','knot']],0],
+ peak:['Peaks',[['M-48,30 L-20,-18 L-4,8 L14,-36 L48,30','main','line']],0]};
 
-/* ---------- defs (thread textures) ---------- */
+/* ---------- shared svg defs ---------- */
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
-$('#gdefs').innerHTML=THREADS.map(([n,c],i)=>`<pattern id="sat${i}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.6" height="2.6" fill="${c}"/><rect width="1.1" height="2.6" fill="${shade(c,.22)}"/><rect x="2.1" width=".5" height="2.6" fill="${shade(c,-.28)}"/></pattern>`).join('')+
-`<filter id="raise" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".45"/></filter>
-<linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
-<radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
-const ti=c=>{const i=THREADS.findIndex(t=>t[1]===c);return i<0?0:i};
+const hid=c=>c.slice(1);
+const ALL=[...new Set([...THREADS.map(t=>t[1]),...MIX])];
+$('#gdefs').innerHTML=ALL.map(c=>`<pattern id="s${hid(c)}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.6" height="2.6" fill="${c}"/><rect width="1.1" height="2.6" fill="${shade(c,.2)}"/><rect x="2.1" width=".5" height="2.6" fill="${shade(c,-.3)}"/></pattern>
+<pattern id="k${hid(c)}" width="4" height="3.6" patternUnits="userSpaceOnUse"><rect width="4" height="3.6" fill="${shade(c,-.35)}"/><circle cx="1" cy="1" r="1.25" fill="${c}"/><circle cx="3" cy="2.8" r="1.25" fill="${c}"/><circle cx=".7" cy=".7" r=".4" fill="${shade(c,.35)}"/><circle cx="2.7" cy="2.5" r=".4" fill="${shade(c,.35)}"/></pattern>`).join('')+
+PALS.map(([n,[base,rose,leaf,dot]],i)=>`<pattern id="fl${i}" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="13" height="13" fill="${base}"/><circle cx="3" cy="3" r="1.2" fill="${shade(base,.3)}"/><circle cx="9" cy="1.6" r="1" fill="${dot}"/><ellipse cx="9.4" cy="6" rx="2.6" ry="1.2" fill="${leaf}" transform="rotate(-35 9.4 6)"/><circle cx="4.2" cy="8.8" r="2.7" fill="${rose}"/><circle cx="4.2" cy="8.8" r="1.1" fill="${shade(rose,-.35)}"/><circle cx="11" cy="11" r="1.1" fill="${dot}"/><circle cx="1.2" cy="12.2" r=".8" fill="${dot}"/><ellipse cx="7.6" cy="11.6" rx="1.7" ry=".8" fill="${leaf}" transform="rotate(30 7.6 11.6)"/></pattern>`).join('')+
+`<filter id="raise" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".4"/></filter>
+<linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
+<radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+const tname=c=>c==='mix'?'Mixed':(THREADS.find(t=>t[1]===c)||['Custom'])[0];
 
-/* ---------- garment drawing ---------- */
+/* ---------- garments ---------- */
 const P={
  body:'M152,92 C132,96 114,100 100,112 L64,200 L38,352 L82,362 L113,214 L116,402 L284,402 L287,214 L318,362 L362,352 L336,200 L300,112 C286,100 268,96 248,92 Z',
  tee:'M154,92 C134,96 116,100 102,110 L52,172 L90,200 L117,172 L118,402 L282,402 L283,172 L310,200 L348,172 L298,110 C284,100 266,96 246,92 Z',
  kurti:'M164,90 C148,94 134,98 124,106 L92,186 L72,262 L104,270 L124,198 L122,296 L104,442 L296,442 L278,296 L276,198 L296,270 L328,262 L308,186 L276,106 C266,98 252,94 236,90 Z'};
 function garment(g,c,v){
- const dk='rgba(0,0,0,.22)',dk2='rgba(0,0,0,.38)',lt='rgba(255,255,255,.14)';
+ const dk='rgba(0,0,0,.2)',dk2='rgba(0,0,0,.36)',lt='rgba(255,255,255,.4)';
  let s=`<ellipse cx="200" cy="${g==='kurti'?452:424}" rx="170" ry="16" fill="url(#cast)"/>`;
  if(g==='kurti'){
-  s+=`<path d="${P.kurti}" fill="${c}"/><path d="${P.kurti}" fill="url(#lit)"/>
-  <path d="M120,300 L112,442 M280,300 L288,442" stroke="${dk}" stroke-width="1.5"/>
-  <path d="M106,436 L294,436" stroke="${dk}" stroke-width="1" stroke-dasharray="3 3"/>
-  <path d="M124,106 Q132,150 124,198 M276,106 Q268,150 276,198" stroke="${dk}" fill="none" stroke-width="1.4"/>
-  <path d="M72,262 L104,270 L102,278 L70,270Z M328,262 L296,270 L298,278 L330,270Z" fill="${dk}"/>
-  <path d="M160,250 Q170,330 150,420 M240,250 Q232,340 252,420" stroke="${dk}" fill="none" stroke-width="1"/>`;
-  s+=v==='f'?`<path d="M166,90 C172,118 228,118 234,90" fill="none" stroke="${dk2}" stroke-width="5"/><path d="M200,114 L200,186" stroke="${dk}" stroke-width="1.6"/>${[132,152,172].map(y=>`<circle cx="200" cy="${y}" r="2.6" fill="${lt}" stroke="${dk}"/>`).join('')}`
-           :`<path d="M168,90 C176,104 224,104 232,90" fill="none" stroke="${dk2}" stroke-width="4"/><path d="M200,92 L200,440" stroke="${dk}" stroke-width=".8"/>`;
+  s+=`<path d="${P.kurti}" fill="${c}"/><path d="${P.kurti}" fill="url(#lit)"/><path d="M120,300 L112,442 M280,300 L288,442" stroke="${dk}" stroke-width="1.5"/><path d="M106,436 L294,436" stroke="${dk}" stroke-dasharray="3 3"/><path d="M124,106 Q132,150 124,198 M276,106 Q268,150 276,198" stroke="${dk}" fill="none" stroke-width="1.4"/><path d="M72,262 L104,270 L102,278 L70,270Z M328,262 L296,270 L298,278 L330,270Z" fill="${dk}"/><path d="M160,250 Q170,330 150,420 M240,250 Q232,340 252,420" stroke="${dk}" fill="none"/>`;
+  s+=v==='f'?`<path d="M166,90 C172,118 228,118 234,90" fill="none" stroke="${dk2}" stroke-width="5"/><path d="M200,114 L200,186" stroke="${dk}" stroke-width="1.6"/>${[132,152,172].map(y=>`<circle cx="200" cy="${y}" r="2.6" fill="${lt}" stroke="${dk}"/>`).join('')}`:`<path d="M168,90 C176,104 224,104 232,90" fill="none" stroke="${dk2}" stroke-width="4"/>`;
   return s}
  const body=g==='tee'?P.tee:P.body;
  s+=`<path d="${body}" fill="${c}"/><path d="${body}" fill="url(#lit)"/>`;
- if(g!=='tee'){
-  s+=`<path d="M38,352 L82,362 L78,384 L33,374Z M362,352 L318,362 L322,384 L367,374Z" fill="${c}"/><path d="M38,352 L82,362 L78,384 L33,374Z M362,352 L318,362 L322,384 L367,374Z" fill="${dk}"/>
-  <rect x="116" y="400" width="168" height="24" rx="3" fill="${c}"/><rect x="116" y="400" width="168" height="24" rx="3" fill="${dk}"/>
-  ${[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>`<path d="M${122+i*12},404 v16" stroke="${dk}" stroke-width="1"/>`).join('')}
-  <path d="M108,118 Q120,165 113,214 M292,118 Q280,165 287,214" stroke="${dk}" fill="none" stroke-width="1.4"/>
-  <path d="M60,250 q14,8 30,2 M340,250 q-14,8 -30,2 M52,300 q12,6 26,0 M348,300 q-12,6 -26,0" stroke="${dk}" fill="none" stroke-width="1.2"/>`;
- }else{
-  s+=`<path d="M52,172 L90,200 L87,206 L48,178Z M348,172 L310,200 L313,206 L352,178Z" fill="${dk}"/><path d="M118,396 L282,396" stroke="${dk}" stroke-dasharray="3 3"/>`;
+ if(g==='tee') s+=`<path d="M52,172 L90,200 L87,206 L48,178Z M348,172 L310,200 L313,206 L352,178Z" fill="${dk}"/><path d="M118,396 L282,396" stroke="${dk}" stroke-dasharray="3 3"/>`;
+ else{
+  const cuff='M38,352 L82,362 L78,384 L33,374Z M362,352 L318,362 L322,384 L367,374Z';
+  s+=`<path d="${cuff}" fill="${c}"/><path d="${cuff}" fill="${dk}"/><path d="M108,118 Q120,165 113,214 M292,118 Q280,165 287,214" stroke="${dk}" fill="none" stroke-width="1.4"/><path d="M60,250 q14,8 30,2 M340,250 q-14,8 -30,2 M52,300 q12,6 26,0 M348,300 q-12,6 -26,0" stroke="${dk}" fill="none" stroke-width="1.2"/>`;
+  if(g==='shirt') s+=`<path d="M116,398 L284,398" stroke="${dk}" stroke-dasharray="3 3"/>`;
+  else s+=`<rect x="116" y="400" width="168" height="24" rx="3" fill="${c}"/><rect x="116" y="400" width="168" height="24" rx="3" fill="${dk}"/>${Array.from({length:14},(_,i)=>`<path d="M${122+i*12},404 v16" stroke="${dk}"/>`).join('')}`;
  }
  if(g==='hoodie'){
-  if(v==='f'){
-   s+=`<path d="M138,104 C124,58 158,22 200,22 C242,22 276,58 262,104 C246,126 224,134 200,134 C176,134 154,126 138,104Z" fill="${c}"/><path d="M138,104 C124,58 158,22 200,22 C242,22 276,58 262,104 C246,126 224,134 200,134 C176,134 154,126 138,104Z" fill="url(#lit)"/>
-   <path d="M158,100 C156,66 176,46 200,46 C224,46 244,66 242,100 C230,114 216,120 200,120 C184,120 170,114 158,100Z" fill="${dk2}"/><path d="M164,98 C164,74 180,60 200,60 C220,60 236,74 236,98" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="6"/>
-   <path d="M186,128 Q183,160 182,198 M214,128 Q217,160 218,198" stroke="#e9e2d6" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="179" y="196" width="6" height="12" rx="1.5" fill="#8d877d"/><rect x="215" y="196" width="6" height="12" rx="1.5" fill="#8d877d"/>
-   <path d="M146,300 L254,300 C262,332 270,360 274,384 L126,384 C130,360 138,332 146,300Z" fill="${c}"/><path d="M146,300 L254,300 C262,332 270,360 274,384 L126,384 C130,360 138,332 146,300Z" fill="url(#lit)" stroke="${dk}" stroke-width="1.5"/>
-   <path d="M146,300 C142,330 134,356 126,384 M254,300 C258,330 266,356 274,384" stroke="${dk2}" stroke-width="2.5" fill="none"/>`;
-  }else{
-   s+=`<path d="M140,104 C132,70 166,56 200,56 C234,56 268,70 260,104 L252,168 C238,190 220,198 200,198 C180,198 162,190 148,168Z" fill="${c}"/><path d="M140,104 C132,70 166,56 200,56 C234,56 268,70 260,104 L252,168 C238,190 220,198 200,198 C180,198 162,190 148,168Z" fill="url(#lit)" stroke="${dk}" stroke-width="1.4"/><path d="M200,58 L200,196" stroke="${dk}" stroke-width="1.2"/>`;
-  }
+  const hood='M138,104 C124,58 158,22 200,22 C242,22 276,58 262,104 C246,126 224,134 200,134 C176,134 154,126 138,104Z',pk='M146,300 L254,300 C262,332 270,360 274,384 L126,384 C130,360 138,332 146,300Z',bh='M140,104 C132,70 166,56 200,56 C234,56 268,70 260,104 L252,168 C238,190 220,198 200,198 C180,198 162,190 148,168Z';
+  s+=v==='f'?`<path d="${hood}" fill="${c}"/><path d="${hood}" fill="url(#lit)"/><path d="M158,100 C156,66 176,46 200,46 C224,46 244,66 242,100 C230,114 216,120 200,120 C184,120 170,114 158,100Z" fill="${dk2}"/><path d="M186,128 Q183,160 182,198 M214,128 Q217,160 218,198" stroke="#e9e2d6" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="179" y="196" width="6" height="12" rx="1.5" fill="#8d877d"/><rect x="215" y="196" width="6" height="12" rx="1.5" fill="#8d877d"/><path d="${pk}" fill="${c}"/><path d="${pk}" fill="url(#lit)" stroke="${dk}" stroke-width="1.5"/><path d="M146,300 C142,330 134,356 126,384 M254,300 C258,330 266,356 274,384" stroke="${dk2}" stroke-width="2.5" fill="none"/>`
+   :`<path d="${bh}" fill="${c}"/><path d="${bh}" fill="url(#lit)" stroke="${dk}" stroke-width="1.4"/><path d="M200,58 L200,196" stroke="${dk}" stroke-width="1.2"/>`;
+ }else if(g==='shirt'){
+  s+=v==='f'?`<path d="M200,124 L200,402" stroke="${dk}" stroke-width="1.4"/><path d="M206,124 L206,402" stroke="${dk}" stroke-width=".8"/>${[150,190,230,270,310,350,390].map(y=>`<circle cx="203" cy="${y}" r="3" fill="${lt}" stroke="${dk}"/>`).join('')}<path d="M154,94 L200,126 L246,94 L238,78 L200,104 L162,78Z" fill="${c}"/><path d="M154,94 L200,126 L246,94 L238,78 L200,104 L162,78Z" fill="url(#lit)" stroke="${dk2}" stroke-width="1.2"/><path d="M200,104 L200,126" stroke="${dk2}"/>`
+   :`<path d="M156,92 C170,100 230,100 244,92 L246,82 C230,90 170,90 154,82Z" fill="${dk}"/><path d="M110,150 C160,160 240,160 290,150" stroke="${dk}" fill="none" stroke-width="1.4"/><path d="M196,160 L200,176 L204,160" stroke="${dk}" fill="none"/>`;
  }else{
-  s+=v==='f'?`<path d="M154,94 C166,120 234,120 246,94" fill="none" stroke="${c}" stroke-width="9"/><path d="M154,94 C166,120 234,120 246,94" fill="none" stroke="${dk2}" stroke-width="9"/>`
-           :`<path d="M156,93 C170,106 230,106 244,93" fill="none" stroke="${dk2}" stroke-width="7"/>`;
+  s+=v==='f'?`<path d="M154,94 C166,120 234,120 246,94" fill="none" stroke="${c}" stroke-width="9"/><path d="M154,94 C166,120 234,120 246,94" fill="none" stroke="${dk2}" stroke-width="9"/>`:`<path d="M156,93 C170,106 230,106 244,93" fill="none" stroke="${dk2}" stroke-width="7"/>`;
  }
  return s}
 
-/* ---------- embroidery drawing ---------- */
-function piece(L,g,anim){
- const pl=(PL[g]||PL.hoodie).find(p=>p[0]===L.place)||PL[g][0];
- const [,,,x,y,base,r]=pl, sz=base*L.scale, t=ti(L.thread), col=THREADS[t][1], st=shade(col,-.35);
- const rot=r?` transform="rotate(${r} ${x} ${y})"`:'';
+/* ---------- embroidery ---------- */
+const SCAT=[[142,150],[258,138],[168,200],[244,214],[134,262],[232,276],[170,318],[262,330],[146,376],[236,384],[74,236],[326,232],[58,308],[342,306],[180,150],[262,176]];
+function spots(mode,x,y){
+ if(mode==='row') return Array.from({length:9},(_,i)=>[108+i*23,y,1,0]);
+ if(mode==='arc') return Array.from({length:11},(_,i)=>{const t=-1+i*.2,a=Math.atan2(-2*t*26,92)*180/Math.PI;return [200+t*92,y+(1-t*t)*26,.55+.55*(1-Math.abs(t)),a]});
+ if(mode==='scatter') return SCAT.map(([a,b],i)=>[a,b,.9+(i%3)*.12,(i*47)%90-45]);
+ return [[x,y,1,0]];
+}
+function motif(key,col,k,dkc){
+ const M=MOT[key]||MOT.star;
+ return M[1].map(([d,role,kind])=>{
+  const c=role==='main'?col:role==='alt'?'#f7f3ea':role==='leaf'?'#5f8a4e':role==='gold'?'#e2b13c':shade(col,-.4);
+  if(kind==='line') return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${(role==='dark'?1.6:3)/Math.max(k,.15)*.35}" stroke-linecap="round" stroke-dasharray="${role==='dark'?'':'4 1.5'}"/>`;
+  return `<path d="${d}" fill="url(#${kind==='knot'?'k':'s'}${hid(c)})" stroke="${shade(c,-.35)}" stroke-width="${.6/Math.max(k,.15)}"/>`}).join('');
+}
+function piece(L,g){
+ const pl=PL[g].find(p=>p[0]===L.place)||PL[g][0];
+ const [,,,x,y,base,r,maxW,mode]=pl;
+ const col=L.thread==='mix'?MIX[0]:L.thread;
  if(L.type==='text'){
-  let txt=(L.text||'').slice(0,18); if(!txt) return '';
-  const F=FONTS[L.font]||FONTS.serif;
-  if(L.font==='mono'){const a=txt.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,3).split('');
-   if(!a.length) return '';
-   const mid=a.length===3?1:-1;
-   return `<text${rot} x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${F[1]}" font-weight="700" fill="url(#sat${t})" stroke="${st}" stroke-width=".5" filter="url(#raise)">${a.map((ch,i)=>`<tspan font-size="${(i===mid?1.35:1)*sz}">${esc(ch)}</tspan>`).join('')}</text>`}
-  const fs=Math.min(sz,sz*9/Math.max(txt.length,9)*(L.font==='script'?1.4:1)*(g==='kurti'&&L.place.includes('hem')?2:1));
-  const size=L.font==='script'?fs*1.35:fs;
-  return `<text${rot} x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${F[1]}" font-weight="${F[2]}" font-size="${size.toFixed(1)}" fill="url(#sat${t})" stroke="${st}" stroke-width="${L.font==='script'?.35:.5}" filter="url(#raise)" ${L.font==='varsity'||L.font==='block'?'letter-spacing="1"':''}>${esc(txt)}</text>`;
+  const S=STY[L.style]||STY.serif;
+  let txt=(L.text||'').trim();if(!txt) return '';
+  if(S[3]) txt=txt.toUpperCase();
+  if(L.style==='mono') txt=txt.replace(/[^A-Za-z]/g,'').slice(0,3);
+  const w=maxW||150, fs=Math.min(base,w/(S[5]*Math.max(txt.length,1)))*L.scale;
+  const fill=S[4]==='flo'?`url(#fl${L.pal||0})`:S[4]==='knot'?`url(#k${hid(col)})`:S[4]==='sat'?`url(#s${hid(col)})`:col;
+  const rot=r?` transform="rotate(${r} ${x} ${y})"`:'';
+  const heart=L.heart?`<tspan fill="#d6336c" stroke="none" font-family="Manrope,sans-serif" font-size="${(fs*.38).toFixed(1)}" dx="${(fs*.12).toFixed(1)}">♥</tspan>`:'';
+  const open=L.quote?`<tspan fill="#d6336c" stroke="none">“</tspan>`:'';
+  let inner=esc(txt);
+  if(L.style==='mono'&&txt.length===3) inner=txt.split('').map((ch,i)=>`<tspan font-size="${(i===1?1.35:1)*fs}">${esc(ch)}</tspan>`).join('');
+  return `<text${rot} x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${S[1]}" font-weight="${S[2]}" font-size="${fs.toFixed(1)}" fill="${fill}" ${S[4]==='solid'?'':`stroke="${S[4]==='flo'?'rgba(0,0,0,.25)':shade(col,-.4)}" stroke-width=".5"`} filter="url(#raise)">${open}${inner}${heart}</text>`;
  }
- const M=MOT[L.motif]||MOT.star, k=sz*1.3/100;
- const shape=`<path d="${M[1]}" fill="${M[2]?`url(#sat${t})`:'none'}" stroke="${M[2]?st:col}" stroke-width="${M[2]?.8/k:5}" ${M[2]?'':'stroke-linecap="round"'} vector-effect="${M[2]?'':'non-scaling-stroke'}" filter="url(#raise)"/>`;
- const border=g==='kurti'&&L.place.includes('hem');
- if(border){const n=9,step=184/(n-1),kk=11/100*L.scale*1.6;return `<g>${Array.from({length:n},(_,i)=>`<g transform="translate(${108+i*step+0} ${y}) scale(${kk})"><path d="${M[1]}" fill="${M[2]?`url(#sat${t})`:'none'}" stroke="${M[2]?st:col}" stroke-width="${M[2]?.8/kk:3}" vector-effect="${M[2]?'':'non-scaling-stroke'}"/></g>`).join('')}<path d="M104,${y+14} L296,${y+14}" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 2"/></g>`}
- return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k.toFixed(3)})">${shape}</g>`;
+ const k=base*1.3/100*L.scale;
+ return spots(mode,x,y).map(([px,py,s,a],i)=>{const kk=k*s*({arc:1.25,row:.95,scatter:1}[mode]||1),c=L.thread==='mix'?MIX[i%MIX.length]:col;
+  return `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(r||0)+a}) scale(${kk.toFixed(3)})" filter="url(#raise)">${motif(L.motif,c,kk)}</g>`}).join('');
 }
-function svg(st,v,opt={}){
- const g=st.g, L=(st.layers||[]).filter(l=>{const p=PL[g].find(q=>q[0]===l.place);return p&&p[2]===v});
- const vb=g==='kurti'?'0 0 400 470':'0 0 400 450';
- return `<svg viewBox="${vb}" role="img" aria-label="${esc(GAR[g].n)} preview">${garment(g,st.color,v)}${L.map(l=>piece(l,g)).join('')}${opt.extra||''}</svg>`;
+const pview=(g,l)=>(PL[g].find(p=>p[0]===l.place)||PL[g][0])[2];
+function svg(st,v){
+ const g=st.g,L=(st.layers||[]).filter(l=>pview(g,l)===v);
+ return `<svg viewBox="${g==='kurti'?'0 0 400 470':'0 0 400 450'}" role="img" aria-label="${esc(GAR[g].n)} preview">${garment(g,st.color,v)}${L.map(l=>piece(l,g)).join('')}</svg>`;
 }
+const bestView=st=>st.layers.length&&st.layers.every(l=>pview(st.g,l)==='b')?'b':'f';
 
 /* ---------- state ---------- */
-let uid=1;const mk=o=>Object.assign({id:uid++,type:'text',text:'',font:'serif',motif:'star',thread:THREADS[0][1],place:'lchest',scale:1},o);
-const DEF=()=>({g:'hoodie',color:'#1a1918',brand:'',base:0,view:'f',size:'M',fit:'Oversized',sel:0,layers:[mk({text:'Aanya',font:'script',thread:'#e8a888'}),mk({type:'motif',motif:'star',place:'sleeve',thread:'#eadfca'})]});
-let S=store.get('vp-design',null);
+let uid=1;const mk=o=>Object.assign({id:uid++,type:'text',text:'',style:'serif',pal:0,heart:false,quote:false,motif:'tulips',thread:'#d6336c',place:'lchest',scale:1},o);
+const DEF=()=>({g:'hoodie',color:'#ece6db',brand:'',base:0,view:'f',size:'M',fit:'Oversized',sel:0,layers:[mk({text:'Dhillon',style:'floral',pal:0,place:'chest'}),mk({text:'Jgi',style:'sig',place:'cuff',thread:'#7a2436',heart:true})]});
+let S=store.get('vp-design2',null);
 if(!S||!S.layers||!GAR[S.g]) S=DEF();
-S.layers.forEach(l=>{l.id=uid++});
 let hist=[],fut=[];
 const snap=()=>JSON.stringify(S);
 function commit(fn){hist.push(snap());if(hist.length>60)hist.shift();fut=[];fn();render()}
-function lay(){return S.layers[S.sel]||S.layers[0]}
+const lay=()=>S.layers[S.sel]||S.layers[0];
+const plOf=l=>PL[S.g].find(p=>p[0]===l.place)||PL[S.g][0];
 
-/* ---------- static renders ---------- */
-const BRANDS=[
- {b:'VARJO_PRIVÉ',n:'Essentials oversized hoodie',p:2490,c:['#1a1918','#ece6db','#97a38c'],tag:'Our label',own:1,L:[{type:'motif',motif:'star',place:'lchest',thread:'#e8a888',scale:.8}]},
- {b:'Nike',n:'Club fleece pullover hoodie',p:3295,c:['#3b3a38','#1f2a44','#bdb3a4']},
- {b:'Adidas Originals',n:'Trefoil essentials hoodie',p:4599,c:['#1a1918','#5b2129','#ece6db']},
- {b:'Puma',n:'Essentials big logo hoodie',p:2999,c:['#1f2a44','#3b3a38','#e2b49b']},
- {b:'H&M',n:'Relaxed fit hoodie',p:1999,c:['#bdb3a4','#97a38c','#1a1918']},
- {b:'Jack & Jones',n:'Star basic sweat hoodie',p:2799,c:['#5b2129','#1a1918','#1f2a44']},
- {b:'Fear of God Essentials',n:'Heavyweight fleece hoodie',p:14999,c:['#bdb3a4','#3b3a38','#ece6db'],tag:'Limited'}];
-let shopF='All';
-function renderShop(){
- const fs=['All','Our label','Under ₹3,000','Premium'];
- $('#shopFilter').innerHTML=fs.map(f=>`<button class="chip" aria-pressed="${f===shopF}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
- const list=BRANDS.map((x,i)=>({...x,i})).filter(x=>shopF==='All'||(shopF==='Our label'&&x.own)||(shopF==='Under ₹3,000'&&x.p<3000)||(shopF==='Premium'&&x.p>=4000));
- $('#shopGrid').innerHTML=list.map(x=>`<article class="card"><div class="pic">${x.tag?`<span class="badge${x.own?' p':''}">${esc(x.tag)}</span>`:''}<span class="badge p" style="left:auto;right:12px">Personalise</span>${svg({g:'hoodie',color:x.c[0],layers:(x.L||[]).map(mk)},'f')}</div>
- <div class="info"><span class="brand">${esc(x.b)}</span><span class="name">${esc(x.n)}</span>
- <div class="row"><span class="price">${inr(x.p)}</span><span class="dots">${x.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span></div>
- <div class="acts"><button class="btn" data-buy="${x.i}">Add to bag</button><button class="btn solid" data-emb="${x.i}">Embroider it</button></div></div></article>`).join('');
-}
-$('#shopFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){shopF=b.dataset.f;renderShop()}});
-$('#shopGrid').addEventListener('click',e=>{
- const b=e.target.closest('[data-buy]'),m=e.target.closest('[data-emb]');
- if(b){const x=BRANDS[+b.dataset.buy];addBag({t:x.b+' '+x.n,d:'Size M · as sold',p:x.p,st:{g:'hoodie',color:x.c[0],layers:x.L||[]}})}
- if(m){const x=BRANDS[+m.dataset.emb];commit(()=>{S.g='hoodie';S.color=x.c[0];S.brand=x.own?'':x.b;S.base=x.own?0:x.p;S.view='f';fixPlaces()});location.hash='studio';toast('Loaded '+x.b+' hoodie into the studio')}
-});
-
-const FAM=[
- ['VARJO Essentials','Everyday premium tees and hoodies with refined fits and one signature stitch.','star','essentials'],
- ['VARJO Personal','Names, initials and personal symbols. The clearest expression of who you are.','vmark','personal'],
- ['VARJO Artisan','Florals, illustrations and limited creative collections in hand-guided thread.','bloom','artisan'],
- ['VARJO Memento','Keepsakes and gifts: a date, a place, a person, kept close.','heart','memento']];
-$('#fam').innerHTML=FAM.map(([n,d,m,f])=>`<div><svg viewBox="-55 -55 110 110"><path d="${MOT[m][1]}" fill="url(#sat3)" stroke="#a4664a" stroke-width="1"/></svg><h3>${n}</h3><p>${d}</p><a href="#templates" data-tf="${f}">See templates</a></div>`).join('');
-
+/* ---------- templates ---------- */
 const TPL=[
- {n:'Classic monogram',d:'Three initials, left chest',f:'personal',g:'hoodie',c:'#1a1918',L:[{text:'APK',font:'mono',thread:'#c9a14a'}]},
- {n:'Script name',d:'A first name, centre chest',f:'personal',g:'sweat',c:'#ece6db',L:[{text:'Meher',font:'script',place:'chest',thread:'#7a2436',scale:1.1}]},
- {n:'Coordinates',d:'Where it began, on the sleeve',f:'memento',g:'hoodie',c:'#97a38c',L:[{text:'28.61N 77.20E',font:'block',place:'sleeve',thread:'#f7f3ea'},{type:'motif',motif:'star',place:'lchest',thread:'#f7f3ea',scale:.7}]},
- {n:'A date to keep',d:'Roman numerals, centre back',f:'memento',g:'hoodie',c:'#3b3a38',L:[{text:'XIV · II · MMXXV',font:'serif',place:'back',thread:'#e8a888',scale:.9},{type:'motif',motif:'heart',place:'lchest',thread:'#e8a888',scale:.6}]},
- {n:'Couple set',d:'Your initial on one, theirs on the other',f:'memento',g:'hoodie',c:'#ece6db',L:[{text:'R & S',font:'serif',place:'lchest',thread:'#1b1a19'}]},
- {n:'Varsity back',d:'Bold name across the back',f:'essentials',g:'hoodie',c:'#1f2a44',L:[{text:'KABIR',font:'varsity',place:'back',thread:'#eadfca',scale:1.1},{text:'K',font:'varsity',place:'lchest',thread:'#eadfca'}]},
- {n:'Moon and stars',d:'A small night sky, left chest',f:'artisan',g:'sweat',c:'#1f2a44',L:[{type:'motif',motif:'moon',place:'lchest',thread:'#c9a14a',scale:.9},{text:'always',font:'script',place:'sleeve',thread:'#c9a14a'}]},
- {n:'Bloom',d:'A single flower in peach thread',f:'artisan',g:'tee',c:'#ece6db',L:[{type:'motif',motif:'bloom',place:'chest',thread:'#e8a888',scale:.8}]},
- {n:'Paisley hem kurti',d:'Repeating paisley along the hem',f:'kurti',g:'kurti',c:'#2b3a67',L:[{type:'motif',motif:'paisley',place:'hem',thread:'#c9a14a'},{text:'Ishita',font:'script',place:'yoke',thread:'#c9a14a'}]},
- {n:'Festive yoke',d:'Bloom border and a name at the neck',f:'kurti',g:'kurti',c:'#b8336a',L:[{type:'motif',motif:'bloom',place:'hem',thread:'#f7f3ea'},{text:'Nani',font:'script',place:'nape',thread:'#f7f3ea'}]},
- {n:'Quiet V',d:'Our V mark, tone on tone',f:'essentials',g:'hoodie',c:'#bdb3a4',L:[{type:'motif',motif:'vmark',place:'lchest',thread:'#f7f3ea',scale:.7}]},
- {n:'Peaks',d:'A mountain line for travellers',f:'memento',g:'sweat',c:'#97a38c',L:[{type:'motif',motif:'peak',place:'chest',thread:'#1b1a19',scale:1},{text:'Spiti 2026',font:'serif',place:'sleeve',thread:'#1b1a19'}]}];
+ {n:'Floral surname',d:'Letters filled with roses, signature on the cuff',f:'floral',g:'hoodie',c:'#ece6db',L:[{text:'Dhillon',style:'floral',pal:0,place:'chest'},{text:'Jgi',style:'sig',place:'cuff',thread:'#7a2436',heart:true}]},
+ {n:'Rosebud surname',d:'Burgundy knots with pink roses',f:'floral',g:'hoodie',c:'#1a1918',L:[{text:'Dhaliwal',style:'floral',pal:1,place:'chest'}]},
+ {n:'Wildflower name',d:'Autumn florals on sand',f:'floral',g:'hoodie',c:'#cdb79a',L:[{text:'Toor',style:'floral',pal:2,place:'chest',scale:.8}]},
+ {n:'Tulip pair',d:'Two tulips in French knots',f:'knot',g:'hoodie',c:'#f7f5f0',L:[{type:'motif',motif:'tulips',place:'lchest',thread:'#d6336c'}]},
+ {n:'Coming home',d:'A handwritten line, a heart and tulips on the sleeve',f:'words',g:'hoodie',c:'#ece6db',L:[{text:'Heimkehr ist immer erlaubt',style:'hand',place:'chest',thread:'#1b1a19',heart:true,quote:true},{type:'motif',motif:'tulips',place:'sleeve',thread:'#d6336c',scale:.9}]},
+ {n:'Rose garland',d:'Roses and leaves along the neckline',f:'garland',g:'tee',c:'#f7f5f0',L:[{type:'motif',motif:'rose',place:'neck',thread:'#c62a3a'}]},
+ {n:'Daisy scatter',d:'Mixed-colour daisies all over',f:'garland',g:'shirt',c:'#f7f5f0',L:[{type:'motif',motif:'daisy',place:'scatter',thread:'mix'}]},
+ {n:'French-knot initial',d:'One bold letter, textured',f:'knot',g:'sweat',c:'#97a38c',L:[{text:'A',style:'knot',place:'lchest',thread:'#f7f3ea',scale:1.2}]},
+ {n:'Love note',d:'Their words in your handwriting style',f:'words',g:'sweat',c:'#e2b49b',L:[{text:'always yours',style:'hand',place:'chest',thread:'#7a2436',heart:true}]},
+ {n:'Classic monogram',d:'Three initials in gold',f:'classic',g:'hoodie',c:'#1a1918',L:[{text:'APK',style:'mono',thread:'#c9a14a'}]},
+ {n:'Varsity back',d:'Bold name across the back',f:'classic',g:'hoodie',c:'#1f2a44',L:[{text:'Kabir',style:'varsity',place:'back',thread:'#eadfca'},{text:'K',style:'varsity',place:'lchest',thread:'#eadfca'}]},
+ {n:'Paisley hem kurti',d:'Gold paisley border and a name at the yoke',f:'kurti',g:'kurti',c:'#2b3a67',L:[{type:'motif',motif:'paisley',place:'hem',thread:'#c9a14a'},{text:'Ishita',style:'sig',place:'yoke',thread:'#c9a14a'}]},
+ {n:'Festive rose kurti',d:'Rose garland neckline, hidden name',f:'kurti',g:'kurti',c:'#efe7d6',L:[{type:'motif',motif:'rose',place:'neck',thread:'#b8336a'},{text:'Nani',style:'hand',place:'nape',thread:'#7a2436',heart:true}]}];
+const loadT=i=>{const t=TPL[i];commit(()=>{S.g=t.g;S.color=t.c;S.brand='';S.base=0;S.layers=t.L.map(mk);S.sel=0;S.view=pview(t.g,S.layers[0])});location.hash='studio';toast('Template loaded. Make it yours.')};
 let tF='all';
+const TF=[['all','All'],['floral','Floral letters'],['knot','French knots'],['words','Handwritten'],['garland','Garlands'],['classic','Classic'],['kurti','Kurtis']];
 function renderT(){
- const fs=[['all','All'],['personal','Personal'],['memento','Memento'],['artisan','Artisan'],['essentials','Essentials'],['kurti','Kurtis']];
- $('#tFilter').innerHTML=fs.map(([k,n])=>`<button class="chip" aria-pressed="${k===tF}" data-k="${k}">${n}</button>`).join('');
- $('#tGrid').innerHTML=TPL.map((t,i)=>({...t,i})).filter(t=>tF==='all'||t.f===tF).map(t=>{
-  const L=t.L.map(mk),v=L.every(l=>PL[t.g].find(p=>p[0]===l.place)[2]==='b')?'b':'f';
-  return `<button class="tcard" data-t="${t.i}"><div class="pic">${svg({g:t.g,color:t.c,layers:L},v)}</div><div class="t"><b>${esc(t.n)}</b><span>${esc(t.d)} · ${GAR[t.g].n}</span></div></button>`}).join('');
+ $('#tFilter').innerHTML=TF.map(([k,n])=>`<button class="chip" aria-pressed="${k===tF}" data-k="${k}">${n}</button>`).join('');
+ $('#tGrid').innerHTML=TPL.map((t,i)=>({...t,i})).filter(t=>tF==='all'||t.f===tF).map(t=>{const st={g:t.g,color:t.c,layers:t.L.map(mk)};
+  return `<button class="tcard" data-t="${t.i}"><div class="pic">${svg(st,bestView(st))}</div><div class="t"><b>${esc(t.n)}</b><span>${esc(t.d)} · ${GAR[t.g].n}</span></div></button>`}).join('');
 }
 $('#tFilter').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){tF=b.dataset.k;renderT()}});
-$('#fam').addEventListener('click',e=>{const a=e.target.closest('[data-tf]');if(a){tF=a.dataset.tf;renderT()}});
-$('#tGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=TPL[+b.dataset.t];
- commit(()=>{S.g=t.g;S.color=t.c;S.brand='';S.base=0;S.layers=t.L.map(mk);S.sel=0;S.view=PL[t.g].find(p=>p[0]===S.layers[0].place)[2]});
- location.hash='studio';toast('Template loaded. Make it yours.')});
+$('#tGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)loadT(+b.dataset.t)});
+
+/* ---------- products (real photos) ---------- */
+const PROD=[
+ {n:'Floral surname hoodie',d:'Every letter filled with hand-stitched roses and daisies',img:'dhillon',p:4490,t:0,tag:'Bestseller'},
+ {n:'Rosebud surname hoodie',d:'Burgundy French knots, pink roses and tiny pearls',img:'dhaliwal',p:4990,t:1,tag:'Hand-stitched'},
+ {n:'Wildflower name hoodie',d:'A short name in autumn florals',img:'toor',p:3990,t:2},
+ {n:'Tulip pair hoodie',d:'Pink and white tulips in French knots',img:'tulip-chest',p:3290,t:3,tag:'French knots'},
+ {n:'Coming home quote hoodie',d:'“Heimkehr ist immer erlaubt” with a tulip sleeve',img:'quote',img2:'tulip-quote',p:3690,t:4},
+ {n:'Rose garland tee',d:'Roses, berries and leaves around the neckline',img:'garland-tee',p:2490,t:5},
+ {n:'Daisy scatter shirt',d:'Little crochet-style daisies in every colour',img:'daisy-shirt',p:3790,t:6,tag:'New'}];
+$('#pGrid').innerHTML=PROD.map((x,i)=>`<article class="pc"><div class="ph">${x.tag?`<span class="badge">${esc(x.tag)}</span>`:''}<img class="a" src="img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy">${x.img2?`<img class="b" src="img/${x.img2}.jpg" alt="" loading="lazy">`:''}<div class="q"><button data-buy="${i}">Add to bag</button><button class="d" data-per="${i}">Personalise</button></div></div>
+ <span class="nm">${esc(x.n)}</span><span class="ds">${esc(x.d)}</span><div class="pr"><span class="price">${inr(x.p)}</span><a class="link" href="#studio" data-per="${i}" style="font-size:13px">Make it yours</a></div></article>`).join('')+
+ `<a class="own" href="#studio"><svg viewBox="-55 -55 110 110"><path d="${STAR}" fill="#e3a98a"/></svg><b>Design your own from scratch</b><span>Any garment, any words, any stitch. Our designers check every design.</span></a>`;
+$('#pGrid').addEventListener('click',e=>{const b=e.target.closest('[data-buy]'),p=e.target.closest('[data-per]');
+ if(b){const x=PROD[+b.dataset.buy];addBag({t:x.n,d:'Size M · your name confirmed on proof',p:x.p,img:x.img})}
+ if(p){e.preventDefault();loadT(PROD[+p.dataset.per].t)}});
+
+const ST=[['floral','Floral letters','Names filled with tiny roses and leaves','dhillon'],['knot','French knots','Textured tulips, hearts and initials','tulip-chest'],['words','Handwritten words','A quote or a note in a soft hand','quote'],['garland','Garlands and scatter','Necklines and all-over flowers','garland-tee']];
+$('#stGrid').innerHTML=ST.map(([k,n,d,img])=>`<button class="st" data-sf="${k}"><img src="img/${img}.jpg" alt="" loading="lazy"><div><b>${n}</b><span>${d}</span></div></button>`).join('');
+$('#stGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(!b)return;tF=b.dataset.sf;renderT();location.hash='templates'});
+
+const VAL=['Hand-embroidered in our studio','Meaning over trends','Every letter stitched by hand','Proof before production','Made personal, kept forever'];
+$('#mq').innerHTML=[...VAL,...VAL].map(v=>`<span><svg viewBox="-50 -50 100 100"><path d="${STAR}"/></svg>${v}</span>`).join('');
+
+const FAM=[['VARJO Essentials','Everyday premium tees and hoodies with one signature stitch.','star'],['VARJO Personal','Names, initials and symbols. The clearest expression of who you are.','heart'],['VARJO Artisan','Floral letters, French knots and garlands, made slowly by hand.','rose'],['VARJO Memento','Keepsakes and gifts: a date, a place, a line from someone you love.','tulips']];
+$('#fam').innerHTML=FAM.map(([n,d,m])=>`<div><svg viewBox="-55 -55 110 110">${motif(m,'#e8a888',1)}</svg><h3>${n}</h3><p>${d}</p></div>`).join('');
+
+/* ---------- brand hoodies ---------- */
+const BRANDS=[['Nike','Club fleece hoodie',3295,'#3b3a38'],['Adidas Originals','Trefoil essentials hoodie',4599,'#1a1918'],['Puma','Essentials hoodie',2999,'#1f2a44'],['H&M','Relaxed fit hoodie',1999,'#bdb3a4'],['Jack & Jones','Star basic hoodie',2799,'#5b2129'],['Fear of God Essentials','Heavyweight hoodie',14999,'#cdb79a']];
+$('#bGrid').innerHTML=BRANDS.map(([b,n,p,c],i)=>`<div class="bc"><div class="pic">${svg({g:'hoodie',color:c,layers:[]},'f')}</div><b>${esc(b)}</b><span>${esc(n)}</span><div class="row"><span class="price" style="font-size:18px">${inr(p)}</span><button data-emb="${i}">Embroider it</button></div></div>`).join('');
+$('#bGrid').addEventListener('click',e=>{const m=e.target.closest('[data-emb]');if(!m)return;const [b,,p,c]=BRANDS[+m.dataset.emb];
+ commit(()=>{S.g='hoodie';S.color=c;S.brand=b;S.base=p;S.view='f';fixPlaces()});location.hash='studio';toast('Loaded the '+b+' hoodie into the studio')});
 
 /* ---------- customiser ---------- */
-function fixPlaces(){S.layers.forEach(l=>{if(!PL[S.g].find(p=>p[0]===l.place)) l.place=PL[S.g][l.type==='motif'&&S.g==='kurti'?1:0][0]});
+function fixPlaces(){S.layers.forEach(l=>{const ok=PL[S.g].find(p=>p[0]===l.place&&(l.type==='motif'||!p[8]));if(!ok)l.place=PL[S.g][0][0]});
  const cs=COLS[GAR[S.g].cols];if(!cs.find(c=>c[1]===S.color)) S.color=cs[0][1]}
-function price(){let p=S.base||GAR[S.g].p,lines=[];
- S.layers.forEach(l=>{if(l.type==='text'&&!l.text)return;const big=['back','bhem','hem'].includes(l.place);const c=big?699:l.type==='text'?349:299;p+=c;lines.push([(l.type==='text'?'"'+l.text+'"':MOT[l.motif][0])+' · '+PL[S.g].find(q=>q[0]===l.place)[1],c])});
- return {p,lines}}
+function cost(l){const p=plOf(l);
+ if(l.type==='text'){if(!l.text.trim())return 0;const c={floral:1499,knot:999,hand:599,sig:499}[l.style]||349;return p[0]==='back'?Math.round(c*1.4):c}
+ if(p[8])return 1299;return {tulips:699,rose:699,daisy:399}[l.motif]||299}
+function price(){let p=S.base||GAR[S.g].p;const lines=S.layers.map(l=>[(l.type==='text'?'"'+l.text+'" · '+STY[l.style][0]:MOT[l.motif][0])+' · '+plOf(l)[1],cost(l)]).filter(x=>x[1]);lines.forEach(x=>p+=x[1]);return {p,lines}}
+let skipEdit=false;
 function render(){
- const v=S.view;
+ const v=S.view,cs=COLS[GAR[S.g].cols];
  $('#canvas').innerHTML=svg(S,v);
  $('#vFront').setAttribute('aria-pressed',v==='f');$('#vBack').setAttribute('aria-pressed',v==='b');
- const nb=S.layers.filter(l=>PL[S.g].find(p=>p[0]===l.place)[2]==='b').length,nf=S.layers.length-nb;
- $('#stageLabel').textContent=(S.brand?S.brand+' ':'')+GAR[S.g].n+' · '+(v==='f'?`front, ${nf} piece${nf===1?'':'s'}`:`back, ${nb} piece${nb===1?'':'s'}`);
+ const nb=S.layers.filter(l=>pview(S.g,l)==='b').length,nf=S.layers.length-nb,n=v==='f'?nf:nb;
+ $('#stageLabel').textContent=(S.brand?S.brand+' ':'')+GAR[S.g].n+' · '+(v==='f'?'front':'back')+`, ${n} piece${n===1?'':'s'}`;
  $('#gOpts').innerHTML=Object.entries(GAR).map(([k,g])=>`<button class="opt" aria-pressed="${k===S.g}" data-g="${k}">${g.n}</button>`).join('');
- $('#gPrice').textContent=(S.brand?S.brand+' base · ':'')+inr(S.base||GAR[S.g].p)+' · '+GAR[S.g].d;
- const cs=COLS[GAR[S.g].cols];
- $('#cOpts').innerHTML=cs.map(([n,c])=>`<button class="sw" style="background:${c}" aria-label="${n}" aria-pressed="${c===S.color}" data-c="${c}"></button>`).join('');
- $('#cName').textContent=(cs.find(c=>c[1]===S.color)||cs[0])[0];
+ $('#gPrice').textContent=(S.brand?S.brand+' · ':'')+inr(S.base||GAR[S.g].p)+' · '+GAR[S.g].d;
+ $('#cOpts').innerHTML=cs.map(([nm,c])=>`<button class="sw" style="background:${c}" aria-label="${nm}" aria-pressed="${c===S.color}" data-c="${c}"></button>`).join('');
+ const cn=(cs.find(c=>c[1]===S.color)||cs[0])[0];$('#cName').textContent=cn;
  $('#size').value=S.size;$('#fit').value=S.fit;
- $('#layers').innerHTML=S.layers.map((l,i)=>{const pl=PL[S.g].find(p=>p[0]===l.place);return `<div class="layer" aria-current="${i===S.sel}"><button class="pick" data-sel="${i}"><span>${l.type==='text'?esc(l.text||'Empty text'):MOT[l.motif][0]}</span><small>${l.type==='text'?FONTS[l.font][0]:'Symbol'} · ${pl[1]} · ${THREADS[ti(l.thread)][0]} thread</small></button><button class="x" data-del="${i}" aria-label="Remove piece">×</button></div>`}).join('')||'<p class="small">No embroidery yet. Add text or a symbol.</p>';
+ $('#layers').innerHTML=S.layers.map((l,i)=>`<div class="layer" aria-current="${i===S.sel}"><button class="pick" data-sel="${i}"><span>${l.type==='text'?esc(l.text||'Empty'):MOT[l.motif][0]}</span><small>${l.type==='text'?STY[l.style][0]:'Motif'} · ${plOf(l)[1]} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]:tname(l.thread)}</small></button><button class="x" data-del="${i}" aria-label="Remove piece">×</button></div>`).join('')||'<p class="small">No embroidery yet. Add words or a motif.</p>';
  $('#addText').disabled=$('#addMotif').disabled=S.layers.length>=3;
  if(!skipEdit) renderEdit();
  const pr=price();
- $('#sumList').innerHTML=`<dt>Base</dt><dd>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)}, ${esc((cs.find(c=>c[1]===S.color)||cs[0])[0])}, ${S.size}, ${S.fit.toLowerCase()} · ${inr(S.base||GAR[S.g].p)}</dd>`+pr.lines.map(([n,c])=>`<dt>Stitch</dt><dd>${esc(n)} · ${inr(c)}</dd>`).join('');
+ $('#sumList').innerHTML=`<dt>Base</dt><dd>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)}, ${esc(cn)}, ${S.size}, ${S.fit.toLowerCase()} · ${inr(S.base||GAR[S.g].p)}</dd>`+pr.lines.map(([nm,c])=>`<dt>Stitch</dt><dd>${esc(nm)} · ${inr(c)}</dd>`).join('');
  $('#sumTotal').textContent=inr(pr.p);
- const words=S.layers.filter(l=>l.type==='text'&&l.text);
- $('#proofText').innerHTML=words.length?words.map(l=>`<code>${esc((l.font==='mono'?l.text.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,3):l.text).split('').join(' '))}</code>`).join('<br>'):'<span class="small" style="color:#9d968b">No lettering, symbols only.</span>';
+ const words=S.layers.filter(l=>l.type==='text'&&l.text.trim());
+ $('#proofText').innerHTML=words.length?words.map(l=>{let t=l.text.trim();if(STY[l.style][3])t=t.toUpperCase();if(l.style==='mono')t=t.replace(/[^A-Za-z]/g,'').slice(0,3);return `<code>${esc(t.split('').join(' '))}</code>`}).join('<br>'):'<span class="small" style="color:#9d968b">No lettering, motifs only.</span>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
- const w=S.layers.find(l=>l.type==='text'&&l.text&&PL[S.g].find(p=>p[0]===l.place)[5]*l.scale*Math.min(1,9/Math.max(l.text.length,9))<8.5);
- $('#warn').className='warn'+(w?' on':'');$('#warn').textContent=w?`"${w.text}" is getting small for thread. Make it larger, shorten it or move it to a bigger placement so each letter stays crisp.`:'';
+ const small=words.find(l=>{const p=plOf(l),St=STY[l.style],fs=Math.min(p[5],(p[7]||150)/(St[5]*l.text.trim().length))*l.scale;return fs<(St[6]?13:7)});
+ $('#warn').className='warn'+(small?' on':'');
+ $('#warn').textContent=small?`"${small.text}" is too small for ${STY[small.style][0].toLowerCase()} at this placement. Shorten it, make it larger or move it somewhere wider${STY[small.style][6]?', or pick a cleaner stitch like Serif':''}.`:'';
  $('#addBag').disabled=!$('#agree').checked;
- store.set('vp-design',S);
+ store.set('vp-design2',S);
 }
 function renderEdit(){
  const l=lay(),E=$('#editBody');
  if(!l){$('#edit').style.display='none';return}
  $('#edit').style.display='';
- $('#editWhich').textContent=l.type==='text'?'lettering':'symbol';
- const places=PL[S.g].map(p=>`<button class="opt" aria-pressed="${p[0]===l.place}" data-pl="${p[0]}">${p[1]}${p[2]==='b'?' (back)':''}</button>`).join('');
- const threads=THREADS.map(([n,c])=>`<button class="sw" style="background:${c}" aria-label="${n} thread" aria-pressed="${c===l.thread}" data-th="${c}"></button>`).join('');
- E.innerHTML=(l.type==='text'?`<label class="f">Your words<input type="text" id="tIn" maxlength="18" value="${esc(l.text)}" autocomplete="off"></label>
-  <div><div class="small" style="margin-bottom:8px">Lettering</div><div class="opts">${Object.entries(FONTS).map(([k,f])=>`<button class="opt" aria-pressed="${k===l.font}" data-fo="${k}" style="font-family:${f[1]};font-size:${k==='script'?22:16}px;font-weight:${f[2]}">${f[0]}</button>`).join('')}</div></div>`
- :`<div><div class="small" style="margin-bottom:8px">Symbol</div><div class="opts">${Object.entries(MOT).map(([k,m])=>`<button class="opt mot" aria-pressed="${k===l.motif}" data-mo="${k}" aria-label="${m[0]}" title="${m[0]}"><svg viewBox="-55 -55 110 110"><path d="${m[1]}" fill="${m[2]?'currentColor':'none'}" stroke="currentColor" stroke-width="${m[2]?0:6}" stroke-linecap="round"/></svg></button>`).join('')}</div></div>`)+
- `<div><div class="small" style="margin-bottom:8px">Placement</div><div class="opts">${places}</div></div>
-  <div><div class="small" style="margin-bottom:8px">Thread · ${THREADS[ti(l.thread)][0]}</div><div class="swrow">${threads}</div></div>
-  <label class="f">Size <span class="small" id="scV">${Math.round(l.scale*100)}%</span><input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}"></label>`;
+ $('#editWhich').textContent=l.type==='text'?'words':'motif';
+ const places=PL[S.g].filter(p=>l.type==='motif'||!p[8]).map(p=>`<button class="opt" aria-pressed="${p[0]===l.place}" data-pl="${p[0]}">${p[1]}${p[2]==='b'?' (back)':''}</button>`).join('');
+ const threads=THREADS.map(([n,c])=>`<button class="sw" style="background:${c}" aria-label="${n} thread" aria-pressed="${c===l.thread}" data-th="${c}"></button>`).join('')+(l.type==='motif'?`<button class="sw" style="background:conic-gradient(${MIX.join(',')})" aria-label="Mixed colours" aria-pressed="${l.thread==='mix'}" data-th="mix"></button>`:'');
+ const floral=l.type==='text'&&l.style==='floral';
+ E.innerHTML=(l.type==='text'?`<label class="f">Your words<input type="text" id="tIn" maxlength="30" value="${esc(l.text)}" autocomplete="off"></label>
+  <div><div class="lbl">Hand stitch</div><div class="opts">${Object.entries(STY).filter(s=>s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]};font-size:${k==='sig'?22:k==='hand'?18:15}px">${s[0]}</button>`).join('')}</div>
+  <div class="lbl" style="margin-top:12px">Clean stitch</div><div class="opts">${Object.entries(STY).filter(s=>!s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]}">${s[0]}</button>`).join('')}</div></div>
+  <div class="two"><label class="chk"><input type="checkbox" id="heart" ${l.heart?'checked':''}> Small pink heart after</label><label class="chk"><input type="checkbox" id="quote" ${l.quote?'checked':''}> Pink opening quote mark</label></div>`
+ :`<div><div class="lbl">Motif</div><div class="opts">${Object.entries(MOT).map(([k,m])=>`<button class="opt mot" aria-pressed="${k===l.motif}" data-mo="${k}" aria-label="${m[0]}" title="${m[0]}"><svg viewBox="-55 -55 110 110">${motif(k,l.thread==='mix'?MIX[0]:l.thread,1)}</svg></button>`).join('')}</div></div>`)+
+ `<div><div class="lbl">Placement</div><div class="opts">${places}</div></div>`+
+ (floral?`<div><div class="lbl">Flower palette · ${PALS[l.pal][0]}</div><div class="opts">${PALS.map(([n,c],i)=>`<button class="sw pal" aria-pressed="${i===l.pal}" data-pal="${i}"><i style="background:radial-gradient(circle at 35% 40%,${c[1]} 0 22%,transparent 23%),radial-gradient(circle at 68% 62%,${c[2]} 0 16%,transparent 17%),${c[0]}"></i>${n}</button>`).join('')}</div></div>`
+ :`<div><div class="lbl">Thread · ${tname(l.thread)}</div><div class="swrow">${threads}</div></div>`)+
+ `<label class="f">Size <span class="small" id="scV">${Math.round(l.scale*100)}%</span><input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}"></label>`;
  const tIn=$('#tIn');
- if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{l.text=tIn.value;softRender()})}
- $('#sc').addEventListener('pointerdown',()=>{hist.push(snap());fut=[]});
- $('#sc').addEventListener('input',e=>{l.scale=+e.target.value;$('#scV').textContent=Math.round(l.scale*100)+'%';softRender()});
+ if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{l.text=tIn.value;skipEdit=true;render();skipEdit=false;
+  const b=$('#layers [aria-current=true] .pick span');if(b)b.textContent=l.text||'Empty'})}
+ const h=$('#heart');if(h)h.onchange=()=>commit(()=>{l.heart=h.checked});
+ const q=$('#quote');if(q)q.onchange=()=>commit(()=>{l.quote=q.checked});
+ const sc=$('#sc');
+ sc.addEventListener('pointerdown',()=>{hist.push(snap());fut=[]});
+ sc.addEventListener('input',()=>{l.scale=+sc.value;$('#scV').textContent=Math.round(l.scale*100)+'%';skipEdit=true;render();skipEdit=false});
 }
-let skipEdit=false;
-function softRender(){skipEdit=true;render();skipEdit=false} /* keeps focus in the edit panel */
-
 $('#gOpts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&b.dataset.g!==S.g)commit(()=>{S.g=b.dataset.g;S.brand='';S.base=0;fixPlaces();S.view='f'})});
 $('#cOpts').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)commit(()=>{S.color=b.dataset.c})});
 $('#size').addEventListener('change',e=>commit(()=>{S.size=e.target.value}));
 $('#fit').addEventListener('change',e=>commit(()=>{S.fit=e.target.value}));
 $('#vFront').onclick=()=>{S.view='f';render()};$('#vBack').onclick=()=>{S.view='b';render()};
 $('#layers').addEventListener('click',e=>{const s=e.target.closest('[data-sel]'),d=e.target.closest('[data-del]');
- if(s){S.sel=+s.dataset.sel;const p=PL[S.g].find(q=>q[0]===lay().place);S.view=p[2];render()}
+ if(s){S.sel=+s.dataset.sel;S.view=pview(S.g,lay());render()}
  if(d)commit(()=>{S.layers.splice(+d.dataset.del,1);S.sel=Math.max(0,Math.min(S.sel,S.layers.length-1))})});
-$('#addText').onclick=()=>commit(()=>{const used=S.layers.map(l=>l.place);const p=PL[S.g].find(p=>!used.includes(p[0]))||PL[S.g][0];S.layers.push(mk({text:'Your name',place:p[0]}));S.sel=S.layers.length-1;S.view=p[2]});
-$('#addMotif').onclick=()=>commit(()=>{const used=S.layers.map(l=>l.place);const p=PL[S.g].find(p=>!used.includes(p[0]))||PL[S.g][0];S.layers.push(mk({type:'motif',motif:S.g==='kurti'?'paisley':'star',place:p[0]}));S.sel=S.layers.length-1;S.view=p[2]});
-$('#editBody').addEventListener('click',e=>{const l=lay();const t=e.target.closest('button');if(!t||!l)return;
- if(t.dataset.fo)commit(()=>{l.font=t.dataset.fo});
+const freeSpot=t=>{const used=S.layers.map(l=>l.place);return PL[S.g].find(p=>!used.includes(p[0])&&(t==='motif'||!p[8]))||PL[S.g][0]};
+$('#addText').onclick=()=>commit(()=>{const p=freeSpot('text');S.layers.push(mk({text:'Your name',style:'hand',thread:'#1b1a19',place:p[0]}));S.sel=S.layers.length-1;S.view=p[2]});
+$('#addMotif').onclick=()=>commit(()=>{const p=freeSpot('motif');S.layers.push(mk({type:'motif',motif:S.g==='kurti'?'paisley':'tulips',place:p[0]}));S.sel=S.layers.length-1;S.view=p[2]});
+$('#editBody').addEventListener('click',e=>{const l=lay(),t=e.target.closest('button');if(!t||!l)return;
+ if(t.dataset.sty)commit(()=>{l.style=t.dataset.sty});
  if(t.dataset.mo)commit(()=>{l.motif=t.dataset.mo});
- if(t.dataset.pl)commit(()=>{l.place=t.dataset.pl;S.view=PL[S.g].find(p=>p[0]===l.place)[2]});
+ if(t.dataset.pl)commit(()=>{l.place=t.dataset.pl;S.view=pview(S.g,l)});
  if(t.dataset.th)commit(()=>{l.thread=t.dataset.th});
-});
-function restore(j){S=JSON.parse(j);S.layers.forEach(l=>{l.id=uid++});render()}
+ if(t.dataset.pal)commit(()=>{l.pal=+t.dataset.pal})});
+const restore=j=>{S=JSON.parse(j);render()};
 $('#undo').onclick=()=>{if(!hist.length)return;fut.push(snap());restore(hist.pop())};
 $('#redo').onclick=()=>{if(!fut.length)return;hist.push(snap());restore(fut.pop())};
-$('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.target.setAttribute('aria-pressed',on);
- const l=lay();const p=l&&PL[S.g].find(q=>q[0]===l.place);$('#canvas svg').style.transformOrigin=p?`${p[3]/4}% ${p[4]/(S.g==='kurti'?4.7:4.5)}%`:'50% 40%'};
+$('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentTarget.setAttribute('aria-pressed',on);
+ const l=lay(),p=l&&plOf(l);$('#canvas svg').style.transformOrigin=p?`${p[3]/4}% ${p[4]/(S.g==='kurti'?4.7:4.5)}%`:'50% 40%'};
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
-function summary(){const pr=price();const cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.map(l=>`- ${l.type==='text'?`"${l.text}" in ${FONTS[l.font][0]}`:MOT[l.motif][0]+' symbol'}, ${PL[S.g].find(p=>p[0]===l.place)[1]}, ${THREADS[ti(l.thread)][0]} thread, ${Math.round(l.scale*100)}%`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
+function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.map(l=>`- ${l.type==='text'?`"${l.text}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tname(l.thread)+' thread, '}${Math.round(l.scale*100)}%`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
 $('#addBag').onclick=()=>{const pr=price();addBag({t:(S.brand?S.brand+' ':'VARJO ')+GAR[S.g].n+' · custom',d:S.layers.map(l=>l.type==='text'?l.text:MOT[l.motif][0]).join(', ')+' · '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true};
 $('#copyDesign').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Design summary copied')}catch(e){toast('Copy is blocked here. Use Send to studio instead.')}};
 $('#toStudio').onclick=()=>{location.hash='talk';sendDesign()};
 
 /* ---------- bag ---------- */
-let BAG=store.get('vp-bag',[]);
-function addBag(it){BAG.push(it);store.set('vp-bag',BAG);renderBag();toast('Added to your bag');openBag(true)}
+let BAG=store.get('vp-bag2',[]);
+function addBag(it){BAG.push(it);store.set('vp-bag2',BAG);renderBag();toast('Added to your bag');openBag(true)}
 function renderBag(){
  $('#bagCount').textContent=BAG.length;
- $('#items').innerHTML=BAG.length?BAG.map((it,i)=>{const st={g:it.st.g,color:it.st.color,layers:(it.st.layers||[]).map(mk)};const v=st.layers.length&&st.layers.every(l=>PL[st.g].find(p=>p[0]===l.place)[2]==='b')?'b':'f';
-  return `<div class="it"><div class="th">${svg(st,v)}</div><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small><small style="color:var(--ink);font-weight:700;margin-top:4px">${inr(it.p)}</small></div><button class="tbtn" data-rm="${i}" aria-label="Remove">Remove</button></div>`}).join(''):'<p class="small" style="padding:20px 0">Your bag is empty. Start with a hoodie or design your own.</p>';
+ $('#items').innerHTML=BAG.length?BAG.map((it,i)=>{let th='';
+  if(it.img) th=`<img src="img/${esc(it.img)}.jpg" alt="">`;
+  else if(it.st){const st={g:it.st.g,color:it.st.color,layers:it.st.layers||[]};th=svg(st,bestView(st))}
+  return `<div class="it"><div class="th">${th}</div><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small><small style="color:var(--ink);font-weight:700;margin-top:4px">${inr(it.p)}</small></div><button class="tbtn" data-rm="${i}">Remove</button></div>`}).join(''):'<p class="small" style="padding:20px 0">Your bag is empty. Start with a piece from the studio or design your own.</p>';
  $('#bagTotal').textContent=inr(BAG.reduce((a,b)=>a+b.p,0));
 }
 const openBag=o=>{$('#drawer').classList.toggle('on',o);$('#scrim').classList.toggle('on',o)};
 $('#bagOpen').onclick=()=>openBag(true);$('#bagClose').onclick=()=>openBag(false);$('#scrim').onclick=()=>openBag(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false)});
-$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){BAG.splice(+b.dataset.rm,1);store.set('vp-bag',BAG);renderBag()}});
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){BAG.splice(+b.dataset.rm,1);store.set('vp-bag2',BAG);renderBag()}});
 $('#checkout').onclick=()=>toast(BAG.length?'Checkout connects to your payment provider at launch':'Your bag is empty');
 
-/* ---------- toast ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
+/* ---------- lookbook ---------- */
+const LOOK=[['dhaliwal','DHALIWAL in burgundy knots and roses',1],['tulip-chest','Tulip pair on a white hoodie',3],['dhillon','DHILLON in rose-filled letters',0],['garland-tee','Rose garland neckline',5],['quote','“Heimkehr ist immer erlaubt”',4],['toor','TOOR in autumn florals',2],['daisy-shirt','Daisies scattered on a white shirt',6],['tulip-quote','Tulips on the sleeve, words on the chest',4]];
+$('#look').innerHTML=LOOK.map(([img,c],i)=>`<button data-lb="${i}"><img src="img/${img}.jpg" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join('');
+let li=0;
+const showLb=i=>{li=(i+LOOK.length)%LOOK.length;$('#lbImg').src=`img/${LOOK[li][0]}.jpg`;$('#lbImg').alt=LOOK[li][1];$('#lbCap').textContent=LOOK[li][1];$('#lb').classList.add('on');$('#lbClose').focus()};
+const closeLb=()=>$('#lb').classList.remove('on');
+$('#look').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)showLb(+b.dataset.lb)});
+$('#lbPrev').onclick=()=>showLb(li-1);$('#lbNext').onclick=()=>showLb(li+1);$('#lbClose').onclick=closeLb;
+$('#lbUse').onclick=()=>{closeLb();loadT(LOOK[li][2])};
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+document.addEventListener('keydown',e=>{if($('#lb').classList.contains('on')){if(e.key==='ArrowRight')showLb(li+1);if(e.key==='ArrowLeft')showLb(li-1);if(e.key==='Escape')closeLb()}else if(e.key==='Escape')openBag(false)});
+
 /* ---------- chat (demo) ---------- */
-const time=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-const QUICK=[['Which font suits a name?','Script reads beautifully for first names up to about 8 letters. For longer names or anything on a sleeve, Serif or Block stays crisper in thread.'],
- ['Thread colour advice','Tone on tone (ecru on off-white, shadow on black) feels the most premium. Peach and gold are our signature accents on dark fabric.'],
- ['Can you stitch handwriting?','Yes. Attach a clear photo of the handwriting on white paper and we will digitise it and send a proof before stitching.'],
+const QUICK=[['Which stitch suits my name?','Floral letters look best on 3 to 8 letter names across the chest. Longer words or quotes read beautifully in Handwritten. French knots are lovely for a single initial or small motif.'],
+ ['Thread colour advice','Tone on tone feels the most premium. For florals, Rose garden suits ecru and white, Berry glows on black, and Autumn sits warmly on sand.'],
+ ['Can you stitch handwriting?','Yes. Attach a clear photo of the handwriting on white paper and we will redraw it for thread and send a proof before stitching.'],
  ['Group or wedding order','We love these. Tell us how many pieces, the garments and your date, and we will prepare one proof sheet for everyone.'],
- ['Gift wrapping','Every custom piece ships in our matte black box. We can add a handwritten note and leave the price off the invoice.']];
-const MS=[['them','Hello, I am Riya from the studio. Tell me what you would like to make, or send a photo of an idea.']];
+ ['Gift wrapping','Every piece ships in our matte black box. We can add a handwritten note and leave the price off the invoice.']];
+const MS=[['them','Hello, this is the VARJO_PRIVÉ studio. Tell us what you would like to make, or send a photo of an idea.']];
 function renderMsgs(){$('#msgs').innerHTML=MS.map(([w,t,img,c])=>`<div class="m ${w}${c?' card2':''}">${esc(t).replace(/\n/g,'<br>')}${img?`<img src="${img}" alt="Attached reference">`:''}<small>${w==='me'?'You':'Studio'}${c?' · design attached':''}</small></div>`).join('');$('#msgs').scrollTop=1e6}
-function reply(t){setTimeout(()=>{MS.push(['them',t]);renderMsgs()},900)}
+const reply=t=>setTimeout(()=>{MS.push(['them',t]);renderMsgs()},900);
 $('#quick').innerHTML=QUICK.map(([q],i)=>`<button data-q="${i}">${q}</button>`).join('')+'<button data-q="d">Send my current design</button>';
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='d'){sendDesign();return}const [q,a]=QUICK[+b.dataset.q];MS.push(['me',q]);renderMsgs();reply(a)});
-function sendDesign(){MS.push(['me',summary(),null,1]);renderMsgs();reply('Thank you, I have your design. I will check the size and placement and prepare a digital proof for you to approve.')}
-$('#compose').addEventListener('submit',e=>{e.preventDefault();const v=$('#msgIn').value.trim();if(!v)return;MS.push(['me',v]);$('#msgIn').value='';renderMsgs();reply('Thanks! A designer will pick this up and reply here. You can keep adding details or photos meanwhile.')});
-$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;MS.push(['me','Reference: '+f.name,URL.createObjectURL(f)]);renderMsgs();reply('Lovely reference. We will check how fine the details are and suggest the best size for thread.');e.target.value=''});
+function sendDesign(){MS.push(['me',summary(),null,1]);renderMsgs();reply('Thank you, we have your design. We will check size and placement and prepare a digital proof for you to approve.')}
+$('#compose').addEventListener('submit',e=>{e.preventDefault();const v=$('#msgIn').value.trim();if(!v)return;MS.push(['me',v]);$('#msgIn').value='';renderMsgs();reply('Thanks! A designer will pick this up and reply here. Keep adding details or photos meanwhile.')});
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;MS.push(['me','Reference: '+f.name,URL.createObjectURL(f)]);renderMsgs();reply('Lovely reference. We will check how fine the details are and suggest the best stitch and size.');e.target.value=''});
 renderMsgs();
 
 /* ---------- booking (demo) ---------- */
 const WHAT=['Custom hoodie','Kurti','Couple or family','Bulk or team'];let what=0,slot=-1;
 $('#bWhat').innerHTML=WHAT.map((w,i)=>`<button type="button" class="opt" aria-pressed="${i===0}" data-w="${i}">${w}</button>`).join('');
 $('#bWhat').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;what=+b.dataset.w;[...$('#bWhat').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===what))});
-const d=new Date();d.setDate(d.getDate()+1);if(d.getDay()===0)d.setDate(d.getDate()+1);
-$('#bDay').textContent='Next available: '+d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'});
+const day=new Date();day.setDate(day.getDate()+1);if(day.getDay()===0)day.setDate(day.getDate()+1);
+const dayTxt=day.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'});
+$('#bDay').textContent='Next available: '+dayTxt;
 const SL=['10:30','11:15','12:00','14:30','15:15','16:00','17:30','18:15'];
 $('#slots').innerHTML=SL.map((s,i)=>`<button type="button" aria-pressed="false" data-s="${i}">${s}</button>`).join('');
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;slot=+b.dataset.s;[...$('#slots').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===slot))});
 $('#book').addEventListener('submit',e=>{e.preventDefault();const ok=$('#bOk');
- if(slot<0){ok.textContent='Choose a time first.';ok.classList.add('on');return}
- ok.textContent=`Held on this page: ${WHAT[what].toLowerCase()} call, ${$('#bDay').textContent.replace('Next available: ','')} at ${SL[slot]} for ${$('#bName').value.trim()}. In the live site this request goes to the studio, which confirms on WhatsApp.`;ok.classList.add('on')});
+ ok.textContent=slot<0?'Choose a time first.':`Held on this page: ${WHAT[what].toLowerCase()} call, ${dayTxt} at ${SL[slot]} for ${$('#bName').value.trim()}. On the live site this request goes to the studio, which confirms on WhatsApp.`;ok.classList.add('on')});
 $('#news').addEventListener('submit',e=>{e.preventDefault();toast($('#newsIn').value.includes('@')?'Thanks. Sign-up connects to your mailing list at launch.':'Enter an email address')});
 
-/* ---------- hero, kurtis, process, packaging ---------- */
-$('#heroArt').innerHTML=`<svg viewBox="0 0 520 520" role="img" aria-label="A black hoodie with a name being embroidered in peach thread">
- <defs><radialGradient id="spot" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#2d2a27"/><stop offset="1" stop-color="#0f0e0d"/></radialGradient>
- <linearGradient id="needle" x1="0" x2="1"><stop offset="0" stop-color="#e9e6e1"/><stop offset="1" stop-color="#7d7a75"/></linearGradient></defs>
- <rect width="520" height="520" fill="url(#spot)"/>
- <ellipse cx="300" cy="478" rx="230" ry="22" fill="#000" opacity=".55"/>
- <g transform="translate(44 40) scale(1.02)">
-  <g transform="translate(34 18) skewX(-8)" opacity=".5"><path d="${P.body}" fill="#060505"/></g>
-  ${garment('hoodie','#2b2927','f')}
-  <text x="200" y="214" text-anchor="middle" dominant-baseline="central" font-family="'Great Vibes',cursive" font-size="58" fill="none" stroke="#e8a888" stroke-width="1.1" class="draw">Aanya</text>
-  <text x="200" y="214" text-anchor="middle" dominant-baseline="central" font-family="'Great Vibes',cursive" font-size="58" fill="url(#sat3)" stroke="#a4664a" stroke-width=".4" filter="url(#raise)" class="fadein">Aanya</text>
-  <g transform="translate(74 268) rotate(-77) scale(.2)" class="fadein"><path d="${MOT.star[1]}" fill="url(#sat0)" stroke="#8a826f" stroke-width="3" filter="url(#raise)"/></g>
- </g>
- <path d="M520,40 C430,70 400,150 330,200 C300,222 282,236 270,250" fill="none" stroke="#e8a888" stroke-width="1.6" class="draw"/>
- <g transform="translate(424 42) rotate(28)"><rect x="-3" y="-60" width="6" height="96" rx="3" fill="url(#needle)"/><ellipse cx="0" cy="-48" rx="1.4" ry="6" fill="#0f0e0d"/></g>
- <g transform="translate(78 440)"><rect x="-22" y="-44" width="44" height="8" rx="2" fill="#6b4f3a"/><rect x="-16" y="-36" width="32" height="40" fill="#e8a888"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M-16,${-32+i*5.4} h32" stroke="#c98b6c" stroke-width="1.2"/>`).join('')}<rect x="-22" y="4" width="44" height="8" rx="2" fill="#6b4f3a"/></g>
- <text x="78" y="478" text-anchor="middle" fill="#8f877c" font-family="Manrope,sans-serif" font-size="13">Peach thread</text>
-</svg>`;
-
-$('#kPair').innerHTML=[{g:'kurti',color:'#2b3a67',layers:[mk({type:'motif',motif:'paisley',place:'hem',thread:'#c9a14a'}),mk({text:'Ishita',font:'script',place:'yoke',thread:'#c9a14a'}),mk({type:'motif',motif:'bloom',place:'sleeve',thread:'#c9a14a',scale:.8})]},
- {g:'kurti',color:'#efe7d6',layers:[mk({type:'motif',motif:'bloom',place:'hem',thread:'#7a2436'}),mk({text:'Maa',font:'serif',place:'yoke',thread:'#7a2436'})]}].map(s=>`<div>${svg(s,'f')}</div>`).join('');
-$('#kGo').onclick=()=>{commit(()=>{S.g='kurti';S.brand='';S.base=0;S.color='#2b3a67';S.layers=[mk({text:'Ishita',font:'script',place:'yoke',thread:'#c9a14a'}),mk({type:'motif',motif:'paisley',place:'hem',thread:'#c9a14a'})];S.sel=0;S.view='f'});location.hash='studio'};
-
-$('#steps').innerHTML=[['Design','Today','Build it in the studio or start from a template.'],['Talk it through','Optional','Chat or book a call if you want a designer’s eye.'],['Approve your proof','Within 1 working day','A digital proof with exact size, placement and thread. Free changes.'],['Stitched and checked','5 to 7 working days','Embroidered, then checked twice for stitching, size and finish.'],['Delivered','India and UAE','Matte black box, tissue, care card and a personal note.']].map(([b,e,p])=>`<div><em>${e}</em><b>${b}</b><p>${p}</p></div>`).join('');
-
-$('#packArt').innerHTML=`<svg viewBox="0 0 560 400" role="img" aria-label="A matte black gift box with a folded embroidered hoodie in off-white tissue">
- <rect width="560" height="400" rx="8" style="fill:var(--paper)"/>
- <ellipse cx="290" cy="352" rx="220" ry="20" fill="#000" opacity=".18"/>
+/* ---------- kurtis, process, packaging ---------- */
+$('#kPair').innerHTML=[{g:'kurti',color:'#2b3a67',layers:[mk({type:'motif',motif:'paisley',place:'hem',thread:'#c9a14a'}),mk({text:'Ishita',style:'sig',place:'yoke',thread:'#c9a14a'}),mk({type:'motif',motif:'bloom',place:'sleeve',thread:'#c9a14a',scale:.8})]},
+ {g:'kurti',color:'#efe7d6',layers:[mk({type:'motif',motif:'rose',place:'neck',thread:'#b8336a'}),mk({type:'motif',motif:'sprig',place:'hem',thread:'#b8336a'})]}].map(s=>`<div>${svg(s,'f')}</div>`).join('');
+$('#kGo').onclick=()=>loadT(11);
+$('#steps').innerHTML=[['Design','Today','Build it in the studio, start from a template, or send us a photo.'],['Talk it through','Optional','Chat or book a call if you want a designer’s eye.'],['Approve your proof','Within 1 working day','Exact words, size, placement and colours. Free changes.'],['Stitched by hand','7 to 10 working days','Embroidered in our studio, then checked twice.'],['Delivered','India and UAE','Matte black box, tissue, care card and a personal note.']].map(([b,e,p])=>`<div><em>${e}</em><b>${b}</b><p>${p}</p></div>`).join('');
+$('#packArt').innerHTML=`<svg viewBox="0 0 560 400" role="img" aria-label="A matte black gift box holding a folded embroidered hoodie in off-white tissue">
+ <rect width="560" height="400" rx="8" style="fill:var(--tile)"/><ellipse cx="290" cy="352" rx="220" ry="20" fill="#000" opacity=".18"/>
  <path d="M90,170 L470,170 L450,340 L110,340Z" fill="#141312"/><path d="M90,170 L470,170 L466,196 L94,196Z" fill="#232120"/>
  <path d="M120,182 C160,120 220,150 260,110 C300,140 360,112 440,178Z" fill="#f4efe6"/><path d="M260,110 C270,150 250,170 240,180" stroke="#d9d1c3" fill="none"/>
- <path d="M150,178 Q280,150 410,178 L404,196 Q280,176 156,196Z" fill="#2b2927"/>
- <text x="280" y="186" text-anchor="middle" font-family="'Great Vibes',cursive" font-size="22" fill="url(#sat3)">Aanya</text>
+ <path d="M150,178 Q280,150 410,178 L404,196 Q280,176 156,196Z" fill="#ece6db"/>
+ <text x="280" y="186" text-anchor="middle" font-family="'Playfair Display',serif" font-weight="900" font-size="17" fill="url(#fl0)">DHILLON</text>
  <text x="280" y="280" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="700" font-size="26" fill="#d8cfc2" letter-spacing="3">VARJO_PRIVÉ</text>
- <path d="M280,296 m0,-8 c1,4 2,5 8,8 c-6,1 -7,2 -8,8 c-1,-6 -2,-7 -8,-8 c6,-3 7,-4 8,-8z" fill="#e3a98a"/>
+ <path d="M280,288 c1,4 2,5 8,8 c-6,1 -7,2 -8,8 c-1,-6 -2,-7 -8,-8 c6,-3 7,-4 8,-8z" fill="#e3a98a"/>
  <g transform="translate(430 60) rotate(8)"><rect width="96" height="128" rx="3" fill="#fbf8f3" stroke="#d9d1c3"/><text x="14" y="40" font-family="'Great Vibes',cursive" font-size="20" fill="#3a3632">for you,</text><path d="M14,62 h66 M14,78 h58 M14,94 h62" stroke="#cfc6b8"/></g>
 </svg>`;
 
-renderShop();renderT();render();renderBag();
+renderT();render();renderBag();
 }
 </script>
 </body>
