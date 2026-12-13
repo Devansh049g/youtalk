@@ -434,7 +434,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 /* floating buttons */
 .fab{position:fixed;z-index:35;bottom:18px;display:flex;gap:8px;transition:bottom .3s}
 .fab.l{left:16px}.fab.r{right:16px}
-body.sticky-on .fab,body[data-pg=contact] .fab.r{display:none}
+body.sticky-on .fab,body[data-pg=contact] .fab.r,body[data-pg=design] .fab.r{display:none}
 .fab button,.fab a{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(var(--veil),.16)}
 .fab .talk2{background:var(--solid);color:var(--onsolid);border-color:var(--solid)}
 .fab .lbl{color:inherit;font-size:inherit;margin:0}
@@ -442,7 +442,7 @@ body.sticky-on .fab,body[data-pg=contact] .fab.r{display:none}
 @media(max-width:600px){.fab .lbl{display:none}.fab button,.fab a{width:48px;padding:0;justify-content:center}}
 .moods{position:fixed;z-index:36;left:16px;bottom:76px;width:min(330px,calc(100% - 32px));background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 18px 50px rgba(var(--veil),.22);display:none}
 .moods.on{display:block}
-body.sticky-on .moods{bottom:148px}
+body.sticky-on .moods{bottom:100px}
 .moods h3{font-size:22px}
 .moods .mw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .moods .mw button{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px;display:grid;gap:6px;font-size:12px;font-weight:700;text-align:center}
@@ -497,6 +497,8 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 .dres .ok2{color:light-dark(#3f5a3a,#c9d8bc);font-weight:700}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--solid);flex:none}
+.addl summary{cursor:pointer;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:flex;align-items:center;list-style:none}.addl summary::-webkit-details-marker{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .gift{display:none;gap:10px}.gift.on{display:grid}
 .gift textarea{min-height:80px;border:1px solid var(--field);border-radius:6px;background:var(--bg);padding:10px 12px;font-size:16px;resize:vertical;width:100%}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:st}
@@ -588,7 +590,6 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <!-- HOME -->
 <main class="pg" id="pg-home">
   <section class="hero" id="hero" aria-label="Featured"></section>
-  <div class="mq" aria-label="Our promises"><div class="tr" id="mq"></div></div>
 
   <section class="rail">
     <h2 class="ttl">HOUSE OF VARJO_PRIVÉ</h2>
@@ -635,28 +636,12 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     </div>
   </section>
 
-  <div class="band b2 rv"><section class="wrap sect">
-    <div class="ba">
-      <div>
-        <h2 class="left">Matching sets, for two or the whole family</h2>
-        <p class="lede" style="margin-top:0">Choose a piece for each person, add their name and size, and see the set together. Two pieces save 10%, three or more save 15%.</p>
-        <p style="margin-top:20px"><a class="btn solid" href="#matching-sets">Build a matching set</a></p>
-      </div>
-      <div class="baw" id="msPromo" style="aspect-ratio:1.4;display:grid;grid-template-columns:1fr 1fr;padding:6%;gap:4%"></div>
-    </div>
-  </section></div>
-
   <div class="band b3 rv"><section class="wrap sect">
     <h2 class="ttl" style="letter-spacing:0;font-size:clamp(30px,3vw,38px)">Made &amp; Loved</h2>
     <p class="sub">Pieces from our studio table, each one stitched for someone</p>
     <div class="car" id="lovedT" style="margin-top:30px"></div>
     <div class="cdots" id="lovedD"></div>
   </section></div>
-
-  <section class="wrap sect" id="recentS" hidden>
-    <h2 class="left">Recently viewed</h2>
-    <div class="car" id="recentT"></div>
-  </section>
 
   <section class="wrap sect">
     <h2 class="ttl">THE STORY BEHIND VARJO_PRIVÉ</h2>
@@ -884,7 +869,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     <div><h4>Shop</h4><ul><li><a href="#hoodies">Hoodies</a></li><li><a href="#kurtis">Kurtis</a></li><li><a href="#tees-and-shirts">Tees and shirts</a></li><li><a href="#brand-store">Brand hoodie store</a></li></ul></div>
     <div><h4>Letters from the studio</h4><p style="font-size:15px;margin-bottom:12px">New pieces and limited drops, rarely.</p><form class="news" id="news"><input type="text" id="newsIn" placeholder="Email address" aria-label="Email address"><button>Join</button></form></div>
   </div>
-  <div class="bot"><span>© VARJO_PRIVÉ</span><span>Wear what matters.</span></div>
+  <div class="bot"><span>© VARJO_PRIVÉ</span><button class="lnk" id="moodBtn" aria-expanded="false" aria-controls="moods" style="color:inherit">Backdrop colour</button><span>Wear what matters.</span></div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -919,7 +904,6 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 
 <div class="stk" id="stk" aria-hidden="true"><div class="in"><div class="th" id="stkTh"></div><div><b id="stkN"></b><small id="stkP"></small></div><button class="btn solid" id="stkBtn" tabindex="-1">Add to bag</button></div></div>
 
-<div class="fab l"><button id="moodBtn" aria-expanded="false" aria-controls="moods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 005-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg><span class="lbl">Colours</span></button></div>
 <div class="fab r"><a class="talk2" href="#contact" aria-label="Talk to the studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="lbl">Talk to the studio</span></a></div>
 <div class="moods" id="moods" role="dialog" aria-labelledby="moodH">
   <h3 id="moodH">Choose the backdrop</h3>
@@ -1404,8 +1388,8 @@ function renderProduct(x){
  <p class="small">Tax included. ${per?'Personalised pieces dispatch 7 to 10 days after you approve your proof.':'Ready to ship in 2 to 3 working days.'}</p>
  <div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><span class="small" style="color:var(--ink);font-weight:700">Size</span><button class="lnk" id="pdSG">Size guide and fit finder</button></div><div class="sz" id="pdSz">${SIZES.map(s=>`<button aria-pressed="${s===pdSize}" data-sz="${s}">${s}</button>`).join('')}</div></div>
  ${per?`<label class="fld">Name or words to embroider<input type="text" id="pdName" maxlength="30" value="${esc(firstText.text)}"></label><p class="small" style="margin-top:-10px">We send a digital proof with your exact spelling before we stitch.</p>
- <label class="fld">Add a date or a second line (optional, +₹350)<input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label>`:''}
- ${x.brand?'':'<label class="fld">Notes for the studio (optional)<input type="text" id="pdNote" placeholder="Thread colour, placement"></label>'}
+ <details class="addl"><summary>Add a date or a second line, +₹350</summary><label class="fld" style="margin-top:10px"><span class="sr">Date or second line</span><input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label></details>`:''}
+ ${x.brand||per?'':'<label class="fld">Notes for the studio (optional)<input type="text" id="pdNote" placeholder="Thread colour, placement"></label>'}
  <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b><br><span class="small">Add a note, leave the price off, wrap it.</span></span></label>
   <div class="gift" id="pdGiftB"><label class="fld">Gift note<textarea id="pdGN" maxlength="150" placeholder="Happy birthday, Maa. Love, Rohan"></textarea></label><span class="small" id="pdGC">150 characters left</span>
   <label class="chk"><input type="checkbox" id="pdHide" checked><span>Leave the price off the packing slip</span></label>
@@ -1415,14 +1399,13 @@ function renderProduct(x){
  <div class="box"><h3>Delivery date and payment</h3>
   <div class="row2"><select id="dlC" aria-label="Country"><option value="in">India</option><option value="ae">UAE</option></select><input type="text" id="dlPin" inputmode="numeric" maxlength="6" placeholder="Pin code" aria-label="Pin code"><select id="dlEm" aria-label="Emirate" hidden>${EMS.map(e=>`<option>${e}</option>`).join('')}</select><button class="btn" id="dlGo" style="min-height:46px;padding:0 16px">Check</button></div>
   <div class="dres" id="dlRes" aria-live="polite"><span class="small">Enter your pin code to see when it arrives.</span></div></div>
- ${per?'<div><div class="small" style="color:var(--ink);font-weight:700;margin-bottom:10px">How your piece is made</div><div class="steps"><div><b>Order</b>Today</div><div><b>Proof</b>On WhatsApp within 24 hours</div><div><b>Stitching</b>7 working days by hand</div><div><b>Dispatch</b>Tracked to your door</div></div></div>':''}
  <p>${esc(x.d)}</p>
  <div class="acc"><details open><summary>Hand embroidery</summary><p>${x.brand?'Embroidery is optional and added by hand in our studio after you approve a proof.':'Stitched by hand in our studio. Every piece varies slightly from the photo; that is part of its charm.'}</p></details>
  <details><summary>Fabric and care</summary><p>${GAR[x.ty].d}. Turn inside out, wash cold and gently, dry flat. Iron on the reverse, never on the stitches.</p></details>
- <details><summary>Shipping and dispatch</summary><p>Ready pieces ship in 2 to 3 days. Personalised pieces dispatch 7 to 10 days after proof approval. Free shipping on orders over ${inr(FREE)}. Delivering across India and the UAE.</p></details>
+ <details><summary>Making and delivery</summary>${per?'<div class="steps" style="margin-top:12px"><div><b>Order</b>Today</div><div><b>Proof</b>On WhatsApp within 24 hours</div><div><b>Stitching</b>7 working days by hand</div><div><b>Dispatch</b>Tracked to your door</div></div>':''}<p>Free shipping on orders over ${inr(FREE)}. Delivering across India and the UAE.</p></details>
  <details><summary>Returns</summary><p>Personalised pieces are made for you and cannot be returned or exchanged once your design is confirmed, unless they arrive faulty or differ from your approved proof.</p></details></div>
  <p class="small">Sample prices, timings, stitch counts and delivery estimates. Confirm before launch.</p></div></div>
- ${rel.length?`<h2 class="left" style="font-size:28px;margin:70px 0 22px">You may also like</h2><div class="cg">${rel.map(card).join('')}</div>`:''}
+ ${rel.length?`<h2 class="left" style="font-size:28px;margin:70px 0 22px">You may also like</h2><div class="car">${rel.map(card).join('')}</div>`:''}
  ${rec.length?`<h2 class="left" style="font-size:28px;margin:60px 0 22px">Recently viewed</h2><div class="car">${rec.map(card).join('')}</div>`:''}`;
  const show=i=>{const m=media[i];$('#gMain').innerHTML=m.sv?`<div class="sv">${svgOf(x)}</div>`:`<img src="img/${m.im}.jpg" alt="${esc(x.n)}">`;document.querySelectorAll('#gThumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
  show(0);
@@ -1451,7 +1434,7 @@ function renderProduct(x){
  const sv=store.get('vp-pin',null);if(sv){$('#dlC').value=sv.c;$('#dlPin').value=sv.pin||'';$('#dlEm').value=sv.em||EMS[0];$('#dlC').onchange();runDL(x)}
  $('#stkTh').innerHTML=thumb(x);$('#stkN').textContent=x.n;
  setStk(false);if(stkIO)stkIO.disconnect();
- if('IntersectionObserver' in window){stkIO=new IntersectionObserver(([e])=>setStk(!e.isIntersecting&&e.boundingClientRect.top<0));stkIO.observe($('#pdAdd'))}
+ if('IntersectionObserver' in window){stkIO=new IntersectionObserver(([e])=>setStk(!e.isIntersecting&&(e.boundingClientRect.top<0||innerWidth<=860)));stkIO.observe($('#pdAdd'))}
  upd();
 }
 
@@ -1589,11 +1572,7 @@ function bagExtras(){const sub=BAG.reduce((a,b)=>a+b.p,0),left=FREE-sub;
  $('#wishCount').textContent=WISH.length}
 
 /* ---- recently viewed ---- */
-function renderRecent(){const L=RV.filter(id=>PBY[id]).slice(0,8);$('#recentS').hidden=!L.length;$('#recentT').innerHTML=L.map(id=>card(PBY[id])).join('')}
 
-/* ---- marquee ---- */
-const MQ=['Hand-embroidered in our studio','A free digital proof before we stitch','Made for one person','Delivering across India and the UAE','Matching sets for couples and families','Gift notes and wrapping'];
-$('#mq').innerHTML=[...MQ,...MQ].map((t,i)=>`<span${i>=MQ.length?' aria-hidden="true"':''}>${t}</span>`).join('');
 
 /* ---- gift finder ---- */
 const GW=[['her','For her'],['him','For him'],['two','For two'],['me','For me']];
@@ -1621,7 +1600,6 @@ renderGF();
  const r=$('#baw input'),set=()=>$('#baw').style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set()}
 const TIERS=[['Satin stitch','Smooth, bold letters in one colour','Included',4],['Handwriting','Your own handwriting, redrawn for thread','+ ₹400',5],['French knots','Raised, textured letters, knot by knot','+ ₹600',9],['Floral fill','Every letter filled with tiny flowers','+ ₹1,200',14]];
 $('#tiers').innerHTML=$('#tiers2').innerHTML=TIERS.map(([n,d,p,h])=>`<div><b>${n}</b><span>${d}</span><em>${p} · about ${h} hours</em></div>`).join('');
-$('#msPromo').innerHTML=['love-note-sweatshirt','classic-monogram-hoodie'].map(id=>`<div style="display:grid;place-items:center">${svgOf(PBY[id])}</div>`).join('');
 
 /* ---- matching sets ---- */
 const MSP=PRODUCTS.filter(x=>x.c!=='brand-store');
@@ -1665,7 +1643,6 @@ else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 
 function routeHook(page,h){
  if(page==='product'){RV=[h,...RV.filter(i=>i!==h)].slice(0,10);store.set('vp-recent',RV)}else{setStk(false);if(stkIO){stkIO.disconnect();stkIO=null}}
- if(page==='home')renderRecent();
  if(page==='wishlist')renderWish();
  if(page==='matching-sets')renderMS();
  showMoods(false)}
