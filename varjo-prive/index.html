@@ -42,7 +42,6 @@ button{cursor:pointer}
 .pg{display:none}.pg.on{display:block}
 /* until the router shows a page, keep the footer out so it does not jump down on first paint */
 body:not([data-pg])>.ft{display:none}
-.todo{background:light-dark(#fdf0e6,#3a2a22);border-radius:3px;padding:0 4px}
 
 /* announcement */
 .ann{background:var(--tan);color:var(--tanink);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:42px;font-size:14px;font-weight:700;font-family:var(--serif)}
@@ -359,7 +358,6 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .sum .btn.solid:disabled{opacity:.45;cursor:not-allowed}
 
 /* templates */
-.tpls{background:var(--paper);border-block:1px solid var(--line)}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 @media(max-width:600px){#tFilter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:4px 20px}#tFilter .chip{flex:none;white-space:nowrap}.tg{grid-template-columns:1fr 1fr;gap:10px}.tg .tcard .t span{display:none}.tg .tcard .t b{font-size:15px}}
 .tmore{display:flex;justify-content:center;margin-top:18px}
@@ -375,8 +373,6 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 
 /* talk */
-.talk{background:var(--band2);color:var(--ink)}
-.talk .lede{color:var(--mute)}
 .tk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:36px}
 @media(max-width:900px){.tk{grid-template-columns:1fr}}
 .chat{background:var(--paper);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;height:560px}
@@ -446,14 +442,8 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 
 /* colour bands between sections */
 .band{background:var(--band1);margin-top:clamp(32px,4vw,48px);padding:6px 0 clamp(28px,3vw,44px)}
-.band.b2{background:var(--band2)}.band.b3{background:var(--band3)}
+.band.b3{background:var(--band3)}
 .band .sect{padding-top:clamp(30px,3vw,42px)}
-.mq{background:var(--band3);overflow:hidden;border-bottom:1px solid var(--line)}
-.mq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
-.mq:hover .tr{animation-play-state:paused}
-.mq span{white-space:nowrap;padding:13px 26px;font-family:var(--serif);font-size:16px;display:flex;align-items:center;gap:26px}
-.mq span::after{content:"✦";color:var(--peachd);font-size:12px}
-@keyframes mq{to{transform:translateX(-50%)}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 
@@ -579,7 +569,6 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 
 /* before / after */
 .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-@media(max-width:600px){#tiers{gap:8px;margin-top:14px}#tiers div{padding:10px 12px;gap:2px}#tiers b{font-size:18px}#tiers span{display:none}}
 .baw{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--paper),var(--tile) 70%)}
 .baw .l{position:absolute;inset:0;padding:6%;display:grid;place-items:center}
 .baw .l svg{width:100%;height:100%}
@@ -736,7 +725,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
       <h2>Please note</h2>
       <p>Customised orders are made especially for you, so they cannot be returned, exchanged or cancelled once the design is confirmed.</p>
       <h2>Prefer to reach out directly?</h2>
-      <p>Message us on <span class="todo">WhatsApp number to be added</span> or write to <span class="todo">studio email to be added</span>, or use the <a href="#contact">studio chat</a>.</p>
+      <p>Message us through the <a href="#contact">studio chat</a>, or book a short video call there.</p>
     </div>
     <section class="tp" style="max-width:900px;padding-top:10px" aria-labelledby="stH">
       <h2 id="stH" style="font-size:30px">Choose your stitch</h2>
@@ -807,7 +796,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
           <div class="proof"><h4>Your proof</h4><ol id="proofText"></ol></div>
           <label class="chk"><input type="checkbox" id="agree"> I have checked the spelling, placement, size and thread colours on this proof. I understand personalised pieces are made for me.</label>
           <div class="acts"><button class="btn solid" id="addBag" disabled>Add to bag</button><button class="btn" id="toStudio">Send to studio</button></div>
-          <p class="small" style="margin-top:10px">Sample prices and timings. Ship dates assume you approve your proof within a day. Sizes and stitch limits are our studio's guide, and we confirm them with you before stitching.</p>
+          <p class="small" style="margin-top:10px">Sample prices and timings. We confirm sizes and stitch limits with you before stitching.</p>
         </div>
       </div>
     </div>
@@ -824,7 +813,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <!-- CONTACT -->
 <main class="pg" id="pg-contact">
   <div class="wrap">
-    <div class="tp" style="max-width:760px;text-align:center"><h1>Contact us</h1><p>Questions about a design, a size or an order? Message a designer below, send a reference photo, or book a short video call. You can also reach us on <span class="todo">WhatsApp number to be added</span> or <span class="todo">studio email to be added</span>.</p></div>
+    <div class="tp" style="max-width:760px;text-align:center"><h1>Contact us</h1><p>Questions about a design, a size or an order? Message a designer below, send a reference photo, or book a short video call.</p></div>
     <div class="talkwrap">
     <div class="tk">
       <div class="chat">
@@ -851,7 +840,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
         <div class="ok" id="bOk"></div>
       </form>
     </div>
-    <p class="demo">Demo: chat replies are automatic examples and requests stay on this page. Connect WhatsApp Business or a help desk before launch.</p>
+    <p class="demo">Demo: replies here are automatic examples.</p>
     </div>
   </div>
 </main>
@@ -896,7 +885,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
   <div class="ms" id="msRows"></div>
   <p style="margin-top:12px"><button class="btn" id="msAdd">Add another person</button></p>
   <div class="mst"><div><span class="small" id="msNote"></span><div><b class="price" id="msTot"></b><s id="msWas"></s></div></div><button class="btn solid" id="msBag">Add the set to bag</button></div>
-  <p class="small" style="margin-top:10px">The set discount is a sample offer. Set your own before launch.</p>
+  <p class="small" style="margin-top:10px">Sample set offer.</p>
 </div></main>
 
 <!-- SIMPLE POLICY PAGES -->
@@ -1377,7 +1366,7 @@ const TI=n=>TPL.findIndex(t=>t.n===n);
 const PRODUCTS=[
  {id:'floral-surname-hoodie',n:'Dhillon floral surname hoodie',c:'hoodies',ty:'hoodie',p:4490,img:['dhillon'],t:0,per:1,tg:['her','him'],best:1,d:'Your surname, every letter filled by hand with tiny roses, daisies and leaves in the Rose garden palette, with a signature on the cuff.'},
  {id:'rosebud-surname-hoodie',n:'Dhaliwal rosebud surname hoodie',c:'hoodies',ty:'hoodie',p:4990,img:['dhaliwal'],t:1,per:1,tg:['him','her'],best:1,d:'Burgundy French-knot letters scattered with pink roses, green leaves and tiny pearls on heavy black fleece.'},
- {id:'wildflower-name-hoodie',n:'Toor wildflower name hoodie',c:'hoodies',ty:'hoodie',p:3990,cp:4490,img:['toor'],t:2,per:1,tg:['her','him'],best:1,d:'A short name in autumn florals: maroon, peach and cream knots on soft sand fleece.'},
+ {id:'wildflower-name-hoodie',n:'Toor wildflower name hoodie',c:'hoodies',ty:'hoodie',p:3990,img:['toor'],t:2,per:1,tg:['her','him'],best:1,d:'A short name in autumn florals: maroon, peach and cream knots on soft sand fleece.'},
  {id:'tulip-pair-hoodie',n:'Tulip pair hoodie',c:'hoodies',ty:'hoodie',p:3290,img:['tulip-chest'],t:3,tg:['her'],best:1,d:'A white and a fuchsia tulip in raised French knots, stitched on the left chest.'},
  {id:'coming-home-hoodie',n:'Coming home quote hoodie',c:'hoodies',ty:'hoodie',p:3690,img:['quote','tulip-quote'],t:4,per:1,tg:['her','him'],best:1,d:'“Heimkehr ist immer erlaubt”, coming home is always allowed, in a soft handwritten stitch with a pink heart, and tulips on the sleeve. Send us your own words.'},
  {id:'rose-garland-tee',n:'Rose garland tee',c:'tees-and-shirts',ty:'tee',p:2490,img:['garland-tee'],t:5,tg:['her'],best:1,d:'Roses, berries and leaves following the neckline of a soft white tee.'},
@@ -1454,7 +1443,7 @@ function carousel(track,dots,arrows){
 $('#bestT').innerHTML=PRODUCTS.filter(x=>x.best).map(card).join('');
 carousel('#bestT','#bestD');
 const LOVED=[['dhaliwal','Dhaliwal in burgundy French knots, pink roses and tiny pearls.','rosebud-surname-hoodie'],['dhillon','Dhillon in rose-filled letters, with a signature stitched on the cuff.','floral-surname-hoodie'],['tulip-chest','A tulip pair in raised French knots on white fleece.','tulip-pair-hoodie'],['quote','“Heimkehr ist immer erlaubt”, with a tiny pink heart.','coming-home-hoodie'],['garland-tee','A rose garland that follows the neckline.','rose-garland-tee'],['daisy-shirt','Daisies in every colour, down to the cuffs.','daisy-scatter-shirt'],['toor','Toor in autumn florals on sand.','wildflower-name-hoodie']];
-$('#lovedT').innerHTML=LOVED.map(([im,c,id])=>{const x=PBY[id];return `<div class="lc"><div class="im"><img ${pic(im,'(max-width:600px) 90vw, 420px')} alt="" loading="lazy"></div><p>${esc(c)}</p><a class="pr" href="#${id}"><span class="th"><img ${pic(x.img[0])} alt="" loading="lazy"></span><span><span>${esc(x.n)}</span><small>${inr(x.p)}</small></span></a></div>`}).join('');
+$('#lovedT').innerHTML=LOVED.map(([im,c,id])=>{const x=PBY[id];return `<div class="lc"><div class="im"><img ${pic(im,'(max-width:600px) 90vw, 420px')} alt="" loading="lazy"></div><p>${esc(c)}</p><a class="pr" href="#${id}"><span class="th"><img ${pic(x.img[0])} alt="" loading="lazy"></span><span><span>${esc(x.n)}</span></span></a></div>`}).join('');
 carousel('#lovedT','#lovedD',1);
 $('#ocT').innerHTML=[['dhaliwal','A family surname in rosebud knots'],['dhillon','Floral surname with a cuff signature'],['quote','A line from home, handwritten'],['daisy-shirt','A summer shirt full of daisies'],['garland-tee','A rose garland tee for a birthday'],['tulip-quote','Tulips on the sleeve'],['toor','A short name in autumn florals'],['tulip-chest','Tulips on white fleece']].map(([im,c])=>`<div class="oc"><div class="im"><img ${pic(im)} alt="${esc(c)}" loading="lazy"></div><p>${esc(c)}</p></div>`).join('');
 carousel('#ocT','#ocD',1);
@@ -1525,7 +1514,7 @@ function renderProduct(x){
  const line=()=>{const i=$('#pdLine');return i?i.value.trim():''};
  const extra=()=>(line()?350:0)+($('#pdGift').checked&&$('#pdBox').checked?199:0);
  const upd=()=>{const tot=x.p+extra();$('#pdAdd').textContent='Add to bag · '+inr(tot);$('#stkP').textContent=inr(tot)+' · Size '+pdSize;
-  if(T){const st=stitches(T.L,nm());$('#pdMeta').innerHTML=`<span>About <b>${st.toLocaleString('en-IN')}</b> stitches</span><span>Roughly <b>${hrs(st)} hours</b> by hand</span>`}};
+  if(T){const st=stitches(T.L,nm());$('#pdMeta').innerHTML=`<span>About <b>${st.toLocaleString('en-IN')}</b> stitches</span><span>About <b>${hrs(st)} hours</b> by hand</span>`}};
  pdUpd=upd;
  $('#pdSz').onclick=e=>{const b=e.target.closest('[data-sz]');if(!b)return;pdSize=b.dataset.sz;store.set('vp-size',pdSize);document.querySelectorAll('#pdSz button').forEach(c=>c.setAttribute('aria-pressed',c===b));upd()};
  ['#pdName','#pdLine'].forEach(s=>{const e=$(s);if(e)e.addEventListener('input',upd)});if($('#pdName')){$('#pdName').addEventListener('input',live);if(firstText.style==='mono')$('#pdName').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase()})}
@@ -1607,7 +1596,7 @@ function route(fresh){
  let page='home';
  if(COLL[h]){page='collection';if(curColl!==h){curColl=h;$('#fType').value='';$('#fPrice').value='';$('#fSort').value='feat'}renderColl()}
  else if(PBY[h]){page='product';renderProduct(PBY[h])}
- else if(POL[h]){page='policy';$('#polBody').innerHTML=`<h1>${POL[h][0]}</h1><p>${POL[h][1]}</p><p class="small">Sample policy text. Replace it with your own before launch.</p>`}
+ else if(POL[h]){page='policy';$('#polBody').innerHTML=`<h1>${POL[h][0]}</h1><p>${POL[h][1]}</p><p class="small">Sample policy text.</p>`}
  else if(['custom-order','design','contact','our-story','wishlist','matching-sets'].includes(h))page=h;
  routeHook(page,h);
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());openS(false);openM(false);if($('#drawer').classList.contains('on'))openBag(false);
