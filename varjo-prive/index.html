@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VARJO_PRIVÉ embroidery studio</title>
-<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider with stitch price tiers, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar and add-ons, recently viewed pieces, collection filters, a custom order form, a design studio for embroidering hoodies and kurtis, and a studio chat with call booking. Prices and timings are samples.">
+<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider with stitch price tiers, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar and add-ons, recently viewed pieces, collection filters, a custom order form, a design studio for embroidering hoodies and kurtis that shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=Great+Vibes&family=Oswald:wght@500;600&family=Graduate&family=Playfair+Display:wght@900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -311,8 +311,14 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .sum dt{color:var(--mute)}.sum dd{margin:0;text-align:right}
 .sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 .sum .tot b{font-family:var(--serif);font-size:34px;font-weight:600}
-.proof{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:6px;font-size:14px}
+.proof{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:6px;font-size:14px;background:var(--paper)}
+.proof h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 6px}
+.proof ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.proof li{display:grid;gap:2px;padding-top:10px;border-top:1px solid var(--line)}
+.proof li:first-child{border-top:0}
 .proof code{font-family:var(--sans);font-weight:700;letter-spacing:.12em;color:var(--peachd);overflow-wrap:anywhere}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.hint.bad{color:light-dark(#7a3d20,#f2c4aa);font-weight:600}
 .sum .chk{margin-top:12px}
 .sum .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .sum .btn{border-color:var(--ink)}
@@ -755,14 +761,12 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
           <h3 style="font-size:26px">Your piece</h3>
           <dl id="sumList"></dl>
           <div class="tot"><span>Total</span><b id="sumTotal"></b></div>
-          <div class="proof"><span class="small">Spelling check, letter by letter</span><div id="proofText" style="margin-top:6px"></div></div>
-          <label class="chk"><input type="checkbox" id="agree"> I have checked spelling, placement and thread colours. I understand personalised pieces are made for me.</label>
+          <div class="proof"><h4>Your proof</h4><ol id="proofText"></ol></div>
+          <label class="chk"><input type="checkbox" id="agree"> I have checked the spelling, placement, size and thread colours on this proof. I understand personalised pieces are made for me.</label>
           <div class="acts"><button class="btn solid" id="addBag" disabled>Add to bag</button><button class="btn" id="toStudio">Send to studio</button></div>
-          <button class="btn" id="copyDesign" style="width:100%;margin-top:8px">Copy design summary</button>
-          <p class="small" style="color:#8a8379;margin-top:10px">Sample prices. Hand techniques cost more because they take hours: floral letters ₹1,499, French-knot letters ₹999, handwritten ₹599, motifs from ₹299, garlands and scatters ₹1,299.</p>
+          <p class="small" style="margin-top:10px">Sample prices and timings. Ship dates assume you approve your proof within a day. Hand techniques cost more because they take hours: floral letters ₹1,499, French-knot letters ₹999, handwritten ₹599, motifs from ₹299, garlands and scatters ₹1,299. Sizes and stitch limits are our studio's guide, and we confirm them with you before stitching.</p>
         </div>
       </div>
-    </div>
     </div>
     <div class="band2">
       <div class="head" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:40px 0 24px">
@@ -971,6 +975,15 @@ PALS.map(([n,[base,rose,leaf,dot]],i)=>`<pattern id="fl${i}" width="13" height="
 <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
 <radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
 const tname=c=>c==='mix'?'Mixed':(THREADS.find(t=>t[1]===c)||['Custom'])[0];
+/* closest stranded-cotton shade, shown as a reference for the studio */
+const DMC={'#eadfca':'Ecru','#f7f3ea':'3865','#1b1a19':'310','#e8a888':'353','#d6336c':'3804','#c62a3a':'321','#7a2436':'902','#e7a0ae':'3326','#5f8a4e':'987','#9fae92':'523','#c9a14a':'729','#26355c':'336','#9cbcd6':'3325','#b9bcc0':'415'};
+const tfull=c=>tname(c)+(DMC[c]?' (DMC '+DMC[c]+')':'');
+const lum=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+/* studio guide: real width of each placement in cm (along the words), and the smallest letter height each stitch holds cleanly */
+const REAL={lchest:10,chest:26,sleeve:24,cuff:8,hood:18,back:30,nape:12,yoke:20,hem:40,bhem:40};
+const MINH={floral:2.5,knot:2,hand:1,sig:1.2,serif:.8,block:.8,varsity:1,mono:1.2};
+const cm=v=>(v<10?v.toFixed(1):Math.round(v))+' cm';
 
 /* ---------- garments ---------- */
 const P={
@@ -1059,6 +1072,14 @@ const snap=()=>JSON.stringify(S);
 function commit(fn){hist.push(snap());if(hist.length>60)hist.shift();fut=[];fn();render()}
 const lay=()=>S.layers[S.sel]||S.layers[0];
 const plOf=l=>PL[S.g].find(p=>p[0]===l.place)||PL[S.g][0];
+const shown=l=>{let t=(l.text||'').trim();if(STY[l.style][3])t=t.toUpperCase();if(l.style==='mono')t=t.replace(/[^A-Za-z]/g,'').slice(0,3);return t};
+/* real size on the garment, matching how piece() draws it */
+function meas(l){const p=plOf(l),A=p[7]?(p[7]<=40&&p[0]==='sleeve'?8:S.g==='kurti'&&p[0]==='yoke'?14:REAL[p[0]]||p[7]/5):0,k=p[7]?A/p[7]:.2;
+ if(l.type==='text'){const St=STY[l.style],t=shown(l),n=Math.max(t.length,1),fs=Math.min(p[5],(p[7]||150)/(St[5]*n))*l.scale,min=MINH[l.style]||1;
+  const h=fs*.7*k,w=St[5]*n*fs*k;return {t,h,w,A,min,fit:l.style==='mono'?3:Math.max(1,Math.floor(A/(St[5]*min/.7))),small:!!t&&h<min-.05,wide:!!t&&w>A*1.04}}
+ const n=spots(p[8],p[3],p[4]).length;return {n,w:p[5]*1.3*l.scale*k*({arc:.9,row:.95}[p[8]]||1),A}}
+const sizeTxt=(l,m)=>l.type==='text'?`Letters about ${cm(m.h)} tall, ${cm(m.w)} across`:m.n>1?`${m.n} motifs, each about ${cm(m.w)} across`:`About ${cm(m.w)} across`;
+const issue=(l,m)=>l.type!=='text'?'':m.small?'small':m.wide?'wide':'';
 
 /* ---------- templates ---------- */
 const TPL=[
@@ -1087,13 +1108,13 @@ $('#tFilter').addEventListener('click',e=>{const b=e.target.closest('[data-k]');
 $('#tGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)loadT(+b.dataset.t)});
 
 /* ---------- customiser ---------- */
-function fixPlaces(){S.layers.forEach(l=>{const ok=PL[S.g].find(p=>p[0]===l.place&&(l.type==='motif'||!p[8]));if(!ok)l.place=PL[S.g][0][0]});
+function fixPlaces(){const used=[];S.layers.forEach(l=>{const can=PL[S.g].filter(p=>l.type==='motif'||!p[8]);if(!can.find(p=>p[0]===l.place))l.place=(can.find(p=>!used.includes(p[0]))||can[0])[0];used.push(l.place)});
  const cs=COLS[GAR[S.g].cols];if(!cs.find(c=>c[1]===S.color)) S.color=cs[0][1]}
 function cost(l){const p=plOf(l);
  if(l.type==='text'){if(!l.text.trim())return 0;const c={floral:1499,knot:999,hand:599,sig:499}[l.style]||349;return p[0]==='back'?Math.round(c*1.4):c}
  if(p[8])return 1299;return {tulips:699,rose:699,daisy:399}[l.motif]||299}
 function price(){let p=S.base||GAR[S.g].p;const lines=S.layers.map(l=>[(l.type==='text'?'"'+l.text+'" · '+STY[l.style][0]:MOT[l.motif][0])+' · '+plOf(l)[1],cost(l)]).filter(x=>x[1]);lines.forEach(x=>p+=x[1]);return {p,lines}}
-let skipEdit=false;
+let skipEdit=false,proofSig='';
 function render(){
  const v=S.view,cs=COLS[GAR[S.g].cols];
  $('#canvas').innerHTML=svg(S,v);
@@ -1109,15 +1130,25 @@ function render(){
  $('#addText').disabled=$('#addMotif').disabled=S.layers.length>=3;
  if(!skipEdit) renderEdit();
  const pr=price();
- $('#sumList').innerHTML=`<dt>Base</dt><dd>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)}, ${esc(cn)}, ${S.size}, ${S.fit.toLowerCase()} · ${inr(S.base||GAR[S.g].p)}</dd>`+pr.lines.map(([nm,c])=>`<dt>Stitch</dt><dd>${esc(nm)} · ${inr(c)}</dd>`).join('');
+ const live=S.layers.filter(l=>l.type==='motif'||l.text.trim()),M=live.map(meas);
+ let st=0;live.forEach((l,i)=>{st+=(l.type==='text'?stitches([l]):2600*(M[i].n>1?M[i].n*.4:1))*l.scale*l.scale});
+ const hr=hrs(st),out=addWork(new Date(),1+Math.min(10,7+Math.floor(hr/6)));
+ $('#sumList').innerHTML=`<dt>Base</dt><dd>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)}, ${esc(cn)}, ${S.size}, ${S.fit.toLowerCase()} · ${inr(S.base||GAR[S.g].p)}</dd>`+pr.lines.map(([nm,c])=>`<dt>Stitch</dt><dd>${esc(nm)} · ${inr(c)}</dd>`).join('')+
+  (live.length?`<dt>By hand</dt><dd>About ${hr} hours · ships around ${fmtD(out)}</dd>`:'');
  $('#sumTotal').textContent=inr(pr.p);
- const words=S.layers.filter(l=>l.type==='text'&&l.text.trim());
- $('#proofText').innerHTML=words.length?words.map(l=>{let t=l.text.trim();if(STY[l.style][3])t=t.toUpperCase();if(l.style==='mono')t=t.replace(/[^A-Za-z]/g,'').slice(0,3);return `<code>${esc(t.split('').join(' '))}</code>`}).join('<br>'):'<span class="small">No lettering, motifs only.</span>';
+ const words=live.filter(l=>l.type==='text');
+ $('#proofText').innerHTML=live.length?live.map((l,i)=>{const p=plOf(l),m=M[i],bad=issue(l,m);
+  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc(w.split('').join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(MOT[l.motif][0])}</b>`}<span>${p[1]}${p[2]==='b'?', back':''} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.heart||l.quote?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
- const small=words.find(l=>{const p=plOf(l),St=STY[l.style],fs=Math.min(p[5],(p[7]||150)/(St[5]*l.text.trim().length))*l.scale;return fs<(St[6]?13:7)});
- $('#warn').className='warn'+(small?' on':'');
- $('#warn').textContent=small?`"${small.text}" is too small for ${STY[small.style][0].toLowerCase()} at this placement. Shorten it, make it larger or move it somewhere wider${STY[small.style][6]?', or pick a cleaner stitch like Serif':''}.`:'';
- $('#addBag').disabled=!$('#agree').checked;
+ const off=live.map((l,i)=>[l,issue(l,M[i])]).filter(([l,b])=>b&&l!==lay());
+ $('#warn').className='warn'+(off.length?' on':'');
+ $('#warn').textContent=off.map(([l,b])=>`"${l.text.trim()}" on the ${plOf(l)[1].toLowerCase()} ${b==='small'?'needs bigger letters':'runs past its spot'}.`).join(' ')+(off.length?' Select it to see why.':'');
+ const cur=lay(),cm2=cur&&(cur.type==='motif'||cur.text.trim())?meas(cur):null,fn=$('#fitNote');
+ if(fn&&cur){const b=cm2&&issue(cur,cm2),St=STY[cur.style];fn.className='hint'+(b?' bad':'');
+  fn.textContent=!cm2?'':b==='small'?`Letters would be ${cm(cm2.h)} tall. As a guide, we stitch ${St[0].toLowerCase()} at ${cm(cm2.min)} or taller. Try fewer letters, a wider spot or a finer stitch.`:b==='wide'?`${cm(cm2.w)} across, wider than this ${cm(cm2.A)} spot. Bring the size down a little.`:sizeTxt(cur,cm2)+'.';
+  const tc=$('#tCount');if(tc&&cm2)tc.textContent=`${cm2.t.length} of about ${cm2.fit} characters fit here`;else if(tc)tc.textContent='';}
+ const sig=JSON.stringify([S.g,S.color,S.size,S.fit,S.layers]);if(sig!==proofSig){proofSig=sig;$('#agree').checked=false}
+ $('#addBag').disabled=!$('#agree').checked||!live.length;
  store.set('vp-design2',S);
 }
 function renderEdit(){
@@ -1128,23 +1159,26 @@ function renderEdit(){
  const places=PL[S.g].filter(p=>l.type==='motif'||!p[8]).map(p=>`<button class="opt" aria-pressed="${p[0]===l.place}" data-pl="${p[0]}">${p[1]}${p[2]==='b'?' (back)':''}</button>`).join('');
  const threads=THREADS.map(([n,c])=>`<button class="sw" style="background:${c}" aria-label="${n} thread" aria-pressed="${c===l.thread}" data-th="${c}"></button>`).join('')+(l.type==='motif'?`<button class="sw" style="background:conic-gradient(${MIX.join(',')})" aria-label="Mixed colours" aria-pressed="${l.thread==='mix'}" data-th="mix"></button>`:'');
  const floral=l.type==='text'&&l.style==='floral';
- E.innerHTML=(l.type==='text'?`<label class="f">Your words<input type="text" id="tIn" maxlength="30" value="${esc(l.text)}" autocomplete="off"></label>
+ const tone=l.thread!=='mix'&&contrast(l.thread,S.color)<1.5;
+ E.innerHTML=(l.type==='text'?`<div><label class="f">Your words<input type="text" id="tIn" maxlength="30" value="${esc(l.text)}" autocomplete="off" aria-describedby="tCount"></label><p class="hint" id="tCount"></p></div>
   <div><div class="lbl">Hand stitch</div><div class="opts">${Object.entries(STY).filter(s=>s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]};font-size:${k==='sig'?22:k==='hand'?18:15}px">${s[0]}</button>`).join('')}</div>
   <div class="lbl" style="margin-top:12px">Clean stitch</div><div class="opts">${Object.entries(STY).filter(s=>!s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]}">${s[0]}</button>`).join('')}</div></div>
+  ${l.style==='hand'||l.style==='sig'?'<p class="hint">Want it in their own handwriting? <a href="#contact">Send the studio a photo</a> of it on white paper and we will redraw it in thread.</p>':''}
   <div class="two"><label class="chk"><input type="checkbox" id="heart" ${l.heart?'checked':''}> Small pink heart after</label><label class="chk"><input type="checkbox" id="quote" ${l.quote?'checked':''}> Pink opening quote mark</label></div>`
  :`<div><div class="lbl">Motif</div><div class="opts">${Object.entries(MOT).map(([k,m])=>`<button class="opt mot" aria-pressed="${k===l.motif}" data-mo="${k}" aria-label="${m[0]}" title="${m[0]}"><svg viewBox="-55 -55 110 110">${motif(k,l.thread==='mix'?MIX[0]:l.thread,1)}</svg></button>`).join('')}</div></div>`)+
  `<div><div class="lbl">Placement</div><div class="opts">${places}</div></div>`+
  (floral?`<div><div class="lbl">Flower palette · ${PALS[l.pal][0]}</div><div class="opts">${PALS.map(([n,c],i)=>`<button class="sw pal" aria-pressed="${i===l.pal}" data-pal="${i}"><i style="background:radial-gradient(circle at 35% 40%,${c[1]} 0 22%,transparent 23%),radial-gradient(circle at 68% 62%,${c[2]} 0 16%,transparent 17%),${c[0]}"></i>${n}</button>`).join('')}</div></div>`
- :`<div><div class="lbl">Thread · ${tname(l.thread)}</div><div class="swrow">${threads}</div></div>`)+
- `<label class="f">Size <span class="small" id="scV">${Math.round(l.scale*100)}%</span><input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}"></label>`;
+ :`<div><div class="lbl">Thread · ${tfull(l.thread)}</div><div class="swrow">${threads}</div>${tone?'<p class="hint">Close to the fabric colour, so it will read as quiet tone on tone. Pick a lighter or darker thread to make it stand out.</p>':''}</div>`)+
+ `<div><label class="f">Size<input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}" aria-describedby="fitNote"></label><p class="hint" id="fitNote" aria-live="polite"></p></div>`;
  const tIn=$('#tIn');
  if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{l.text=tIn.value;skipEdit=true;render();skipEdit=false;
   const b=$('#layers [aria-current=true] .pick span');if(b)b.textContent=l.text||'Empty'})}
  const h=$('#heart');if(h)h.onchange=()=>commit(()=>{l.heart=h.checked});
  const q=$('#quote');if(q)q.onchange=()=>commit(()=>{l.quote=q.checked});
  const sc=$('#sc');
- sc.addEventListener('pointerdown',()=>{hist.push(snap());fut=[]});
- sc.addEventListener('input',()=>{l.scale=+sc.value;$('#scV').textContent=Math.round(l.scale*100)+'%';skipEdit=true;render();skipEdit=false});
+ let moved=false;
+ sc.addEventListener('input',()=>{if(!moved){hist.push(snap());fut=[];moved=true}l.scale=+sc.value;skipEdit=true;render();skipEdit=false});
+ sc.addEventListener('change',()=>{moved=false});
 }
 $('#gOpts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&b.dataset.g!==S.g)commit(()=>{S.g=b.dataset.g;S.brand='';S.base=0;fixPlaces();S.view='f'})});
 $('#cOpts').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)commit(()=>{S.color=b.dataset.c})});
@@ -1170,9 +1204,8 @@ $('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentT
  const l=lay(),p=l&&plOf(l);$('#canvas svg').style.transformOrigin=p?`${p[3]/4}% ${p[4]/(S.g==='kurti'?4.7:4.5)}%`:'50% 40%'};
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
-function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.map(l=>`- ${l.type==='text'?`"${l.text}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tname(l.thread)+' thread, '}${Math.round(l.scale*100)}%`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
+function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(l=>l.type==='motif'||l.text.trim()).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
 $('#addBag').onclick=()=>{const pr=price();addBag({t:(S.brand?S.brand+' ':'VARJO ')+GAR[S.g].n+' · custom',d:S.layers.map(l=>l.type==='text'?l.text:MOT[l.motif][0]).join(', ')+' · '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true};
-$('#copyDesign').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Design summary copied')}catch(e){toast('Copy is blocked here. Use Send to studio instead.')}};
 $('#toStudio').onclick=()=>{go('contact');sendDesign()};
 
 /* ---------- bag ---------- */
