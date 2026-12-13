@@ -47,7 +47,7 @@ button{cursor:pointer}
 .hd{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;padding-inline:max(20px,3vw)}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:27px;letter-spacing:.02em;white-space:nowrap;justify-self:start}
-.logo svg{width:18px;height:18px}
+.logo svg{width:18px;height:18px;flex:none}
 .nav{display:flex;gap:22px}
 .nav a{text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--mute);white-space:nowrap;padding:6px 0}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
@@ -57,8 +57,9 @@ button{cursor:pointer}
 .ic b{position:absolute;top:4px;right:2px;background:var(--solid);color:var(--onsolid);font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}
 .only-m{display:none}
 .lft{display:flex;align-items:center;gap:2px}
-@media(max-width:1100px){.nav{display:none}.only-m{display:grid}.hd .in{grid-template-columns:minmax(0,1fr) auto;padding-inline:8px}.logo{font-size:21px;margin-left:6px}.icons .hide-m{display:none}}
-@media(max-width:600px){.bctl{bottom:14px;right:14px;gap:10px}.bs .c{bottom:78px}}
+@media(max-width:1279px){.nav{display:none}.only-m{display:grid}.hd .in{grid-template-columns:minmax(0,1fr) auto;padding-inline:8px}.logo{font-size:21px;margin-left:6px}.icons .hide-m{display:none}}
+@media(min-width:601px) and (max-width:1279px){.hd .in{position:relative;padding-inline:max(12px,2vw)}.logo{position:absolute;left:50%;transform:translateX(-50%);font-size:25px;margin:0}.icons{gap:10px}}
+@media(max-width:600px){.bctl{bottom:14px;right:14px;gap:10px}.bs .c{bottom:78px}#acct{display:none}}
 .mnav{position:fixed;inset:0 auto 0 0;width:min(340px,88%);background:var(--bg);z-index:42;transform:translateX(-100%);transition:transform .35s,visibility .35s;visibility:hidden;padding:20px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
 .mnav.on{transform:none;visibility:visible}
 .mnav a{text-decoration:none;font-size:15px;font-weight:700;text-transform:uppercase;padding:14px 4px;border-bottom:1px solid var(--line)}
@@ -73,7 +74,7 @@ button{cursor:pointer}
 .sres img,.sres svg{width:100%;height:100%;object-fit:cover}
 
 /* hero slideshow */
-.hero{position:relative;height:clamp(440px,41vw,600px);overflow:hidden;background:var(--tan)}
+.hero{position:relative;height:clamp(400px,41vw,600px);overflow:hidden;background:var(--tan)}
 .hs{position:absolute;inset:0;opacity:0;transition:opacity 1s}
 .hs.on{opacity:1}
 .hs:not(.on) a,.bs:not(.on) a{visibility:hidden}
@@ -90,8 +91,8 @@ button{cursor:pointer}
 .hdots button[aria-current=true]::after{background:#fff}
 
 /* hanger rail */
-.rail{padding:44px 0 70px}
-.rail .ttl{color:var(--ink);margin-bottom:34px}
+.rail{padding:clamp(30px,4vw,44px) 0 clamp(40px,6vw,70px)}
+.rail .ttl{color:var(--ink);margin-bottom:clamp(22px,3vw,34px)}
 .rscroll{overflow-x:auto;padding:0 max(20px,7vw);scrollbar-width:none}
 .rstage{position:relative;min-width:max-content;margin:auto;width:fit-content;padding:0 30px}
 .rod{position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px;background:linear-gradient(var(--rod),#8a6747);box-shadow:0 2px 3px rgba(0,0,0,.18)}
@@ -102,7 +103,7 @@ button{cursor:pointer}
 .hook{display:block;width:14px;height:22px;margin:0 auto;border:2px solid var(--rod);border-bottom:0;border-radius:8px 8px 0 0;position:relative;top:-6px}
 .hanger{height:14px;margin:-6px 8px 0;border-top:2px solid var(--rod);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(var(--rod),var(--rod)) 50% 0/2px 100% no-repeat}
 .ri a{display:block;text-decoration:none;position:relative}
-.ri svg{height:150px;width:100%;margin-top:-4px;filter:drop-shadow(0 7px 7px rgba(51,40,25,.16));transition:transform .25s}
+.ri svg{height:clamp(130px,12vw,150px);width:100%;margin-top:-4px;filter:drop-shadow(0 7px 7px rgba(51,40,25,.16));transition:transform .25s}
 .ri a:hover svg,.ri a:focus-visible svg{transform:scale(1.04)}
 .lab{position:absolute;top:calc(100% - 4px);left:50%;z-index:3;min-width:160px;padding:8px 12px;background:var(--paper);border:1px solid var(--line);box-shadow:0 5px 14px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translate(-50%,-4px);transition:.2s;text-align:center;pointer-events:none}
 .ri a:hover .lab,.ri a:focus-visible .lab{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -110,7 +111,7 @@ button{cursor:pointer}
 .lab span{font-size:12px}
 
 /* banner slideshow */
-.ban{position:relative;margin:0 max(20px,3vw);height:clamp(420px,46vw,640px);overflow:hidden;border-radius:2px;background:var(--tan)}
+.ban{position:relative;margin:0 max(20px,3vw);height:clamp(360px,46vw,640px);overflow:hidden;border-radius:2px;background:var(--tan)}
 .bs{position:absolute;inset:0;opacity:0;transition:opacity .9s}
 .bs.on{opacity:1}
 .bs img{width:100%;height:100%;object-fit:cover}
@@ -126,14 +127,14 @@ button{cursor:pointer}
 .car{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*16px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
 .car>*{scroll-snap-align:start}
 @media(max-width:900px){.car{grid-auto-columns:calc((100% - 16px)/2.2)}}
-@media(max-width:520px){.car{grid-auto-columns:72%}}
-.cdots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:22px}
+@media(max-width:520px){.car{grid-auto-columns:64%}}
+.cdots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:clamp(12px,2vw,22px)}
 .cdots .d{width:22px;height:22px;border:0;background:none;display:grid;place-items:center;padding:0}
 .cdots .d::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
 .cdots .d[aria-current=true]::after{background:var(--solid)}
 .cdots .ar{width:42px;height:42px;border-radius:50%;border:0;background:var(--tan);color:var(--tanink);font-size:20px;margin:0 14px}
-.sect{padding-top:48px;padding-bottom:20px}
-.sect h2.left{font-size:clamp(28px,3vw,34px);margin-bottom:22px}
+.sect{padding-top:clamp(34px,4vw,48px);padding-bottom:20px}
+.sect h2.left{font-size:clamp(28px,3vw,34px);margin-bottom:clamp(16px,2vw,22px)}
 
 /* product card */
 .pc{display:flex;flex-direction:column;gap:6px;text-decoration:none}
@@ -152,18 +153,18 @@ button{cursor:pointer}
 
 /* discover */
 .disc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:640px){.disc{grid-template-columns:1fr}}
 .dt{position:relative;aspect-ratio:1.55;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;background:var(--tan)}
 .dt img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .dt:hover img{transform:scale(1.04)}
 .dt::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(var(--veil),.6))}
 .dt b{position:absolute;left:30px;bottom:26px;z-index:1;font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);font-weight:700}
+@media(max-width:640px){.disc{gap:10px}.dt{aspect-ratio:4/5}.dt b{left:16px;bottom:14px;font-size:22px}}
 
 /* loved */
-.lc{background:var(--paper);border-radius:6px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:14px}
+.lc{background:var(--paper);border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:14px}
 .lc .im{aspect-ratio:6/5;border-radius:4px;overflow:hidden}
 .lc .im img{width:100%;height:100%;object-fit:cover}
-.lc p{font-size:16px;line-height:1.5}
+.lc p{font-size:clamp(15px,1.4vw,16px);line-height:1.5}
 .lc .pr{display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:14px;text-decoration:none;margin-top:auto}
 .lc .pr .th{width:50px;height:50px;border-radius:3px;overflow:hidden;background:var(--tile)}
 .lc .pr img{width:100%;height:100%;object-fit:cover}
@@ -172,14 +173,14 @@ button{cursor:pointer}
 
 /* story */
 .story{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:20px;align-items:center;margin-top:28px}
-@media(max-width:820px){.story{grid-template-columns:1fr}}
 .story .im{border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--tile)}
 .story .im img{width:100%;height:100%;object-fit:cover}
 .story .tx{display:grid;gap:16px;font-size:16px;line-height:1.65;padding:10px 0}
 .story .tx .btn{border-radius:4px;width:100%}
+@media(max-width:820px){.story{grid-template-columns:1fr;margin-top:20px}.story .im{aspect-ratio:4/3}.story .tx{gap:12px}}
 
 /* footer */
-.ft{margin:70px max(20px,3vw) 0;background:var(--tan);color:var(--tanink);padding:56px max(24px,3vw) 40px}
+.ft{margin:clamp(44px,5vw,70px) max(20px,3vw) 0;background:var(--tan);color:var(--tanink);padding:56px max(24px,3vw) 40px}
 .ft .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px}
 .ft h4{font-family:var(--serif);font-weight:700;font-size:19px;margin:0 0 22px}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:16px;font-size:15px}
@@ -209,7 +210,7 @@ button{cursor:pointer}
 /* product page */
 .crumb{font-size:13px;color:var(--mute);padding:22px 0}
 .crumb a{text-decoration:none}
-.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,64px);align-items:start}
 @media(max-width:860px){.pd{grid-template-columns:1fr}}
 .gal .main{aspect-ratio:4/5;background:var(--tile);border-radius:6px;overflow:hidden;display:grid;place-items:center}
 .gal .main img{width:100%;height:100%;object-fit:cover}
@@ -220,6 +221,8 @@ button{cursor:pointer}
 .thumbs img,.thumbs svg{width:100%;height:100%;object-fit:cover}
 .info{display:grid;gap:18px}
 @media(min-width:861px){.gal{position:sticky;top:96px}}
+@media(max-width:860px){.gal .main{aspect-ratio:1;max-height:60vh}.thumbs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;margin-top:8px}.thumbs button{flex:none;scroll-snap-align:start}}
+@media(max-width:600px){.crumb{padding:12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thumbs button{width:52px}.info{gap:13px}.info .box{padding:12px 14px}}
 .info h1{font-size:clamp(28px,3vw,38px)}
 .info .pp{font-size:20px;font-weight:700}
 .info .pp s{font-weight:400;color:var(--mute);font-size:16px;margin-left:8px}
@@ -420,9 +423,9 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 :root[data-bgc=cocoa]{color-scheme:dark}
 
 /* colour bands between sections */
-.band{background:var(--band1);margin-top:48px;padding:6px 0 44px}
+.band{background:var(--band1);margin-top:clamp(32px,4vw,48px);padding:6px 0 clamp(28px,3vw,44px)}
 .band.b2{background:var(--band2)}.band.b3{background:var(--band3)}
-.band .sect{padding-top:42px}
+.band .sect{padding-top:clamp(30px,3vw,42px)}
 .mq{background:var(--band3);overflow:hidden;border-bottom:1px solid var(--line)}
 .mq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
 .mq:hover .tr{animation-play-state:paused}
@@ -529,6 +532,17 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 .ups .th{width:48px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--tile);display:grid;place-items:center}
 .ups .th img{width:100%;height:100%;object-fit:cover}
 .ups em{font-style:normal;font-weight:700;color:var(--peachd)}
+.tl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;padding:2px 0}
+.tl.sv{color:var(--peachd);font-weight:700}
+.tl.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.drawer.co .ship,.drawer.co .items,.drawer.co .ups,.drawer.co .dfoot{display:none}
+.cosum{flex:1;overflow-y:auto;padding:18px 20px 24px;display:grid;gap:14px;align-content:start}
+.cosum[hidden]{display:none}
+.cosum h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:0}
+.cosum ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cosum li{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cosum li small{display:block;color:var(--mute);font-size:13px}
+.cosum .note{background:var(--band1);border-radius:10px;padding:14px;font-size:15px;line-height:1.5}
 
 /* gift finder */
 .gf{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -539,16 +553,18 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 .gfr .cg{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
 @media(max-width:600px){.gfr .cg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gfr .cg>*{scroll-snap-align:start}}
 .gfr .why{font-size:14px;color:var(--mute);margin-bottom:14px}
+@media(max-width:600px){.gf{gap:18px}.gf .q{gap:12px}.gf .q p{margin-bottom:6px}.gf .q .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.gf .q .chip{flex:none;min-height:38px;padding:0 14px}.gfr .cg{grid-auto-columns:44%}.gfr .tag{font-size:12px;padding:3px 9px}}
 
 /* before / after */
 .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-@media(max-width:820px){.ba{grid-template-columns:1fr}}
+@media(max-width:600px){#tiers{gap:8px;margin-top:14px}#tiers div{padding:10px 12px;gap:2px}#tiers b{font-size:18px}#tiers span{display:none}}
 .baw{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--paper),var(--tile) 70%)}
 .baw .l{position:absolute;inset:0;padding:6%;display:grid;place-items:center}
 .baw .l svg{width:100%;height:100%}
 .baw .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .baw .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--solid);pointer-events:none}
 .baw .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--solid);color:var(--onsolid);display:grid;place-items:center;font-size:18px}
+@media(max-width:820px){.ba{grid-template-columns:1fr;gap:18px}.baw{aspect-ratio:4/3}.baw .l{padding:3%}}
 .baw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .baw .cap{position:absolute;bottom:12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);padding:4px 10px;border-radius:999px;z-index:1;pointer-events:none}
 .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
@@ -875,16 +891,18 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Your bag">
-  <header><h3>Your bag</h3><button class="tbtn" id="bagClose">Close</button></header>
+  <header><h3 id="bagH">Your bag</h3><button class="tbtn" id="bagClose">Close</button></header>
   <div class="ship" id="ship"></div>
   <div class="items" id="items"></div>
   <div class="ups" id="ups" style="padding:0 20px 12px"></div>
   <div class="dfoot">
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><span>Subtotal</span><b class="price" id="bagTotal"></b></div>
-    <p class="small" style="margin:8px 0 4px">Pay online and save ₹50. Cash on delivery is available on ready pieces.</p>
-    <p class="small" style="margin:0 0 12px">Personalised pieces go to the studio for a proof before payment is taken.</p>
+    <div class="tl"><span>Subtotal</span><span id="bagTotal"></span></div>
+    <div class="tl sv"><span>Pay online and save</span><span>−₹50</span></div>
+    <div class="tl tot"><span>Total paid online</span><b class="price" id="bagPay"></b></div>
+    <p class="small" style="margin:8px 0 12px">Cash on delivery is available on ready pieces, without the saving. Personalised pieces go to the studio for a proof before payment is taken.</p>
     <button class="btn solid" style="width:100%" id="checkout">Checkout</button>
   </div>
+  <div class="cosum" id="coSum" hidden></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1220,14 +1238,24 @@ function renderBag(){
   if(it.img) th=`<img src="img/${esc(it.img)}.jpg" alt="">`;
   else if(it.st){const st={g:it.st.g,color:it.st.color,layers:it.st.layers||[]};th=svg(st,bestView(st))}
   return `<div class="it"><div class="th">${th}</div><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small><small style="color:var(--ink);font-weight:700;margin-top:4px">${inr(it.p)}</small></div><button class="tbtn" data-rm="${i}">Remove</button></div>`}).join(''):'<div class="bempty"><p>Your bag is empty. Start with a piece from the shop or design your own.</p><a class="btn solid" href="#all">Browse the shop</a></div>';$('#drawer').classList.toggle('empty',!BAG.length);
- $('#bagTotal').textContent=inr(BAG.reduce((a,b)=>a+b.p,0));
+ const sub=BAG.reduce((a,b)=>a+b.p,0);$('#bagTotal').textContent=inr(sub);$('#bagPay').textContent=inr(Math.max(0,sub-PAYSAVE));showCO(false);
  bagExtras();
 }
 let bagRet=null;const openBag=o=>{const d=$('#drawer'),was=d.classList.contains('on');d.classList.toggle('on',o);$('#scrim').classList.toggle('on',o);
- if(o&&!was){bagRet=document.activeElement;setTimeout(()=>$('#bagClose').focus(),60)}else if(!o&&was&&bagRet&&d.contains(document.activeElement)){bagRet.focus();bagRet=null}};
+ if(o&&!was){bagRet=document.activeElement;setTimeout(()=>$('#bagClose').focus(),60)}else if(!o&&was&&bagRet&&d.contains(document.activeElement)){bagRet.focus();bagRet=null}if(!o)showCO(false)};
 $('#bagOpen').onclick=()=>openBag(true);$('#bagClose').onclick=()=>openBag(false);$('#scrim').onclick=()=>openBag(false);
 $('#items').addEventListener('click',e=>{if(e.target.closest('a'))openBag(false);const b=e.target.closest('[data-rm]');if(b){BAG.splice(+b.dataset.rm,1);if(typeof repriceSets==='function')repriceSets();store.set('vp-bag2',BAG);renderBag()}});
-$('#checkout').onclick=()=>toast(BAG.length?'Checkout connects to your payment provider at launch':'Your bag is empty');
+/* checkout: an honest end state, no payment form in the demo */
+const PAYSAVE=50;
+const isPer=it=>it.id?!!(PBY[it.id]&&PBY[it.id].per):!!(it.st&&it.st.layers&&it.st.layers.length);
+function showCO(o){const d=$('#drawer'),c=$('#coSum');if(!o){if(d.classList.contains('co')){d.classList.remove('co');c.hidden=true;$('#bagH').textContent='Your bag'}return}
+ const sub=BAG.reduce((a,b)=>a+b.p,0);
+ c.innerHTML=`<h4 tabindex="-1" id="coH">Order summary</h4><ul>${BAG.map(it=>`<li><span>${esc(it.t)}<small>${esc(it.d)}</small></span><b>${inr(it.p)}</b></li>`).join('')}</ul>
+ <div><div class="tl"><span>Subtotal</span><span>${inr(sub)}</span></div><div class="tl sv"><span>Pay online and save</span><span>−₹50</span></div><div class="tl"><span>Shipping</span><span>${sub>=FREE?'Free':'Shown at payment'}</span></div><div class="tl tot"><span>Total paid online</span><b class="price">${inr(Math.max(0,sub-PAYSAVE))}</b></div></div>
+ <p class="note">On the live site, payment happens here (Razorpay or Stripe).${BAG.some(isPer)?' Personalised pieces go to the studio for a proof first.':''}</p>
+ <button class="btn" id="coBack">Back to bag</button>`;
+ d.classList.add('co');c.hidden=false;$('#bagH').textContent='Checkout';$('#coBack').onclick=()=>{showCO(false);$('#checkout').focus()};setTimeout(()=>$('#coH').focus(),30)}
+$('#checkout').onclick=()=>{if(BAG.length)showCO(true);else toast('Your bag is empty')};
 
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
@@ -1272,22 +1300,22 @@ const TI=n=>TPL.findIndex(t=>t.n===n);
 
 /* products: id, name, collection, garment type, price, compare, photos, template, personalised, tags */
 const PRODUCTS=[
- {id:'floral-surname-hoodie',n:'DHILLON- Floral surname hoodie',c:'hoodies',ty:'hoodie',p:4490,img:['dhillon'],t:0,per:1,tg:['her','him'],best:1,d:'Your surname, every letter filled by hand with tiny roses, daisies and leaves in the Rose garden palette, with a signature on the cuff.'},
- {id:'rosebud-surname-hoodie',n:'DHALIWAL- Rosebud surname hoodie',c:'hoodies',ty:'hoodie',p:4990,img:['dhaliwal'],t:1,per:1,tg:['him','her'],best:1,d:'Burgundy French-knot letters scattered with pink roses, green leaves and tiny pearls on heavy black fleece.'},
- {id:'wildflower-name-hoodie',n:'TOOR- Wildflower name hoodie',c:'hoodies',ty:'hoodie',p:3990,cp:4490,img:['toor'],t:2,per:1,tg:['her','him'],best:1,d:'A short name in autumn florals: maroon, peach and cream knots on soft sand fleece.'},
- {id:'tulip-pair-hoodie',n:'Tulip Pair hoodie',c:'hoodies',ty:'hoodie',p:3290,img:['tulip-chest'],t:3,tg:['her'],best:1,d:'A white and a fuchsia tulip in raised French knots, stitched on the left chest.'},
- {id:'coming-home-hoodie',n:'COMING HOME- Quote hoodie',c:'hoodies',ty:'hoodie',p:3690,img:['quote','tulip-quote'],t:4,per:1,tg:['her','him'],best:1,d:'“Heimkehr ist immer erlaubt”, coming home is always allowed, in a soft handwritten stitch with a pink heart, and tulips on the sleeve. Send us your own words.'},
- {id:'rose-garland-tee',n:'Rose Garland tee',c:'tees-and-shirts',ty:'tee',p:2490,img:['garland-tee'],t:5,tg:['her'],best:1,d:'Roses, berries and leaves following the neckline of a soft white tee.'},
- {id:'daisy-scatter-shirt',n:'Daisy Scatter shirt',c:'tees-and-shirts',ty:'shirt',p:3790,img:['daisy-shirt'],t:6,tg:['him'],best:1,d:'Little daisies in every colour scattered over a crisp white cotton shirt, down to the cuffs.'},
- {id:'french-knot-initial-sweatshirt',n:'French Knot Initial sweatshirt',c:'hoodies',ty:'sweat',p:2990,t:7,per:1,tg:['her','him'],d:'One bold initial in textured ivory knots on sage.'},
- {id:'love-note-sweatshirt',n:'LOVE NOTE- sweatshirt',c:'hoodies',ty:'sweat',p:2590,t:8,per:1,tg:['her'],d:'Their words in a handwritten stitch with a small heart.'},
- {id:'classic-monogram-hoodie',n:'Classic Monogram hoodie',c:'hoodies',ty:'hoodie',p:2990,t:9,per:1,tg:['him'],d:'Three initials in gold thread, the middle one larger.'},
- {id:'varsity-back-hoodie',n:'Varsity Back hoodie',c:'hoodies',ty:'hoodie',p:3290,t:10,per:1,tg:['him'],d:'A bold name across the back, the initial on the chest.'},
+ {id:'floral-surname-hoodie',n:'Dhillon floral surname hoodie',c:'hoodies',ty:'hoodie',p:4490,img:['dhillon'],t:0,per:1,tg:['her','him'],best:1,d:'Your surname, every letter filled by hand with tiny roses, daisies and leaves in the Rose garden palette, with a signature on the cuff.'},
+ {id:'rosebud-surname-hoodie',n:'Dhaliwal rosebud surname hoodie',c:'hoodies',ty:'hoodie',p:4990,img:['dhaliwal'],t:1,per:1,tg:['him','her'],best:1,d:'Burgundy French-knot letters scattered with pink roses, green leaves and tiny pearls on heavy black fleece.'},
+ {id:'wildflower-name-hoodie',n:'Toor wildflower name hoodie',c:'hoodies',ty:'hoodie',p:3990,cp:4490,img:['toor'],t:2,per:1,tg:['her','him'],best:1,d:'A short name in autumn florals: maroon, peach and cream knots on soft sand fleece.'},
+ {id:'tulip-pair-hoodie',n:'Tulip pair hoodie',c:'hoodies',ty:'hoodie',p:3290,img:['tulip-chest'],t:3,tg:['her'],best:1,d:'A white and a fuchsia tulip in raised French knots, stitched on the left chest.'},
+ {id:'coming-home-hoodie',n:'Coming home quote hoodie',c:'hoodies',ty:'hoodie',p:3690,img:['quote','tulip-quote'],t:4,per:1,tg:['her','him'],best:1,d:'“Heimkehr ist immer erlaubt”, coming home is always allowed, in a soft handwritten stitch with a pink heart, and tulips on the sleeve. Send us your own words.'},
+ {id:'rose-garland-tee',n:'Rose garland tee',c:'tees-and-shirts',ty:'tee',p:2490,img:['garland-tee'],t:5,tg:['her'],best:1,d:'Roses, berries and leaves following the neckline of a soft white tee.'},
+ {id:'daisy-scatter-shirt',n:'Daisy scatter shirt',c:'tees-and-shirts',ty:'shirt',p:3790,img:['daisy-shirt'],t:6,tg:['him'],best:1,d:'Little daisies in every colour scattered over a crisp white cotton shirt, down to the cuffs.'},
+ {id:'french-knot-initial-sweatshirt',n:'French knot initial sweatshirt',c:'hoodies',ty:'sweat',p:2990,t:7,per:1,tg:['her','him'],d:'One bold initial in textured ivory knots on sage.'},
+ {id:'love-note-sweatshirt',n:'Love note sweatshirt',c:'hoodies',ty:'sweat',p:2590,t:8,per:1,tg:['her'],d:'Their words in a handwritten stitch with a small heart.'},
+ {id:'classic-monogram-hoodie',n:'Classic monogram hoodie',c:'hoodies',ty:'hoodie',p:2990,t:9,per:1,tg:['him'],d:'Three initials in gold thread, the middle one larger.'},
+ {id:'varsity-back-hoodie',n:'Varsity back hoodie',c:'hoodies',ty:'hoodie',p:3290,t:10,per:1,tg:['him'],d:'A bold name across the back, the initial on the chest.'},
  {id:'essentials-star-hoodie',n:'VARJO Essentials hoodie',c:'hoodies',ty:'hoodie',p:2490,t:TI('Essentials star'),tg:['him','her'],d:'Our everyday oversized hoodie with the VARJO star in peach.'},
- {id:'paisley-hem-kurti',n:'Paisley Hem kurti',c:'kurtis',ty:'kurti',p:3490,t:11,per:1,tg:['her'],best:1,d:'Gold paisley along the hem of an indigo kurti, a name stitched at the yoke.'},
- {id:'festive-rose-kurti',n:'Festive Rose kurti',c:'kurtis',ty:'kurti',p:3790,t:12,per:1,tg:['her'],d:'A rose garland around the neckline and a hidden name at the back neck.'},
- {id:'bloom-yoke-kurti',n:'Bloom Yoke kurti',c:'kurtis',ty:'kurti',p:3290,t:TI('Bloom yoke kurti'),per:1,tg:['her'],d:'A signature name at the yoke and pink blooms at the hem.'},
- {id:'tulip-hem-kurti',n:'Tulip Hem kurti',c:'kurtis',ty:'kurti',p:3590,t:TI('Tulip hem kurti'),tg:['her'],d:'Tulip pairs in French knots along the hem, an ivory rose garland at the neck.'}];
+ {id:'paisley-hem-kurti',n:'Paisley hem kurti',c:'kurtis',ty:'kurti',p:3490,t:11,per:1,tg:['her'],best:1,d:'Gold paisley along the hem of an indigo kurti, a name stitched at the yoke.'},
+ {id:'festive-rose-kurti',n:'Festive rose kurti',c:'kurtis',ty:'kurti',p:3790,t:12,per:1,tg:['her'],d:'A rose garland around the neckline and a hidden name at the back neck.'},
+ {id:'bloom-yoke-kurti',n:'Bloom yoke kurti',c:'kurtis',ty:'kurti',p:3290,t:TI('Bloom yoke kurti'),per:1,tg:['her'],d:'A signature name at the yoke and pink blooms at the hem.'},
+ {id:'tulip-hem-kurti',n:'Tulip hem kurti',c:'kurtis',ty:'kurti',p:3590,t:TI('Tulip hem kurti'),tg:['her'],d:'Tulip pairs in French knots along the hem, an ivory rose garland at the neck.'}];
 const BR=[['Nike','Club fleece hoodie',3295,'#3b3a38'],['Adidas Originals','Trefoil essentials hoodie',4599,'#1a1918'],['Puma','Essentials hoodie',2999,'#1f2a44'],['H&M','Relaxed fit hoodie',1999,'#bdb3a4'],['Jack & Jones','Star basic hoodie',2799,'#5b2129'],['Fear of God Essentials','Heavyweight hoodie',14999,'#cdb79a']];
 BR.forEach(([b,n,p,col])=>PRODUCTS.push({id:'brand-'+b.toLowerCase().replace(/[^a-z]+/g,'-'),n:b+' '+n,c:'brand-store',ty:'hoodie',p,brand:b,st:{g:'hoodie',color:col,layers:[]},tg:['him','her'],d:`A plain ${b} hoodie from our brand store. Buy it as it is, or add hand embroidery from the design studio.`}));
 const PBY=Object.fromEntries(PRODUCTS.map(x=>[x.id,x]));
@@ -1350,7 +1378,7 @@ function carousel(track,dots,arrows){
 }
 $('#bestT').innerHTML=PRODUCTS.filter(x=>x.best).map(card).join('');
 carousel('#bestT','#bestD');
-const LOVED=[['dhaliwal','DHALIWAL in burgundy French knots, pink roses and tiny pearls.','rosebud-surname-hoodie'],['dhillon','DHILLON in rose-filled letters, with a signature stitched on the cuff.','floral-surname-hoodie'],['tulip-chest','A tulip pair in raised French knots on white fleece.','tulip-pair-hoodie'],['quote','“Heimkehr ist immer erlaubt”, with a tiny pink heart.','coming-home-hoodie'],['garland-tee','A rose garland that follows the neckline.','rose-garland-tee'],['daisy-shirt','Daisies in every colour, down to the cuffs.','daisy-scatter-shirt'],['toor','TOOR in autumn florals on sand.','wildflower-name-hoodie']];
+const LOVED=[['dhaliwal','Dhaliwal in burgundy French knots, pink roses and tiny pearls.','rosebud-surname-hoodie'],['dhillon','Dhillon in rose-filled letters, with a signature stitched on the cuff.','floral-surname-hoodie'],['tulip-chest','A tulip pair in raised French knots on white fleece.','tulip-pair-hoodie'],['quote','“Heimkehr ist immer erlaubt”, with a tiny pink heart.','coming-home-hoodie'],['garland-tee','A rose garland that follows the neckline.','rose-garland-tee'],['daisy-shirt','Daisies in every colour, down to the cuffs.','daisy-scatter-shirt'],['toor','Toor in autumn florals on sand.','wildflower-name-hoodie']];
 $('#lovedT').innerHTML=LOVED.map(([im,c,id])=>{const x=PBY[id];return `<div class="lc"><div class="im"><img src="img/${im}.jpg" alt="" loading="lazy"></div><p>${esc(c)}</p><a class="pr" href="#${id}"><span class="th"><img src="img/${x.img[0]}.jpg" alt="" loading="lazy"></span><span><span>${esc(x.n)}</span><small>${inr(x.p)}</small></span></a></div>`}).join('');
 carousel('#lovedT','#lovedD',1);
 $('#ocT').innerHTML=[['dhaliwal','A family surname in rosebud knots'],['dhillon','Floral surname with a cuff signature'],['quote','A line from home, handwritten'],['daisy-shirt','A summer shirt full of daisies'],['garland-tee','A rose garland tee for a birthday'],['tulip-quote','Tulips on the sleeve'],['toor','A short name in autumn florals'],['tulip-chest','Tulips on white fleece']].map(([im,c])=>`<div class="oc"><div class="im"><img src="img/${im}.jpg" alt="${esc(c)}" loading="lazy"></div><p>${esc(c)}</p></div>`).join('');
@@ -1384,11 +1412,11 @@ function renderProduct(x){
  const rec=RV.filter(id=>id!==x.id&&PBY[id]).slice(0,8).map(id=>PBY[id]);
  $('#pdWrap').innerHTML=`<div class="crumb"><a href="#home">Home</a> / <a href="#${x.c}">${esc(COLL[x.c][0])}</a> / ${esc(x.n)}</div>
  <div class="pd"><div class="gal"><div class="main" id="gMain"></div><div class="thumbs" id="gThumbs">${media.map((m,i)=>`<button data-m="${i}" aria-label="${m.sv?'Design preview':'Photo '+(i+1)}" aria-current="${!i}">${m.sv?svgOf(x):`<img src="img/${m.im}.jpg" alt="">`}</button>`).join('')}</div></div>
- <div class="info"><h1>${esc(x.n)}</h1><div class="pp">${priceHTML(x)}</div>
+ <div class="info"><h1>${esc(x.n)}</h1><div class="pp">${priceHTML(x)}<span class="small" style="font-weight:400;margin-left:10px">Tax included</span></div>
  ${T?'<div class="meta" id="pdMeta"></div>':''}
- <p class="small">Tax included. ${per?'Personalised pieces dispatch 7 to 10 days after you approve your proof.':'Ready to ship in 2 to 3 working days.'}</p>
+ ${per?'':'<p class="small">Ready to ship in 2 to 3 working days.</p>'}
  <div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><span class="small" style="color:var(--ink);font-weight:700">Size</span><button class="lnk" id="pdSG">Size guide and fit finder</button></div><div class="sz" id="pdSz">${SIZES.map(s=>`<button aria-pressed="${s===pdSize}" data-sz="${s}">${s}</button>`).join('')}</div></div>
- ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="${esc(firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-10px">We send a digital proof with your exact spelling before we stitch.</p>
+ ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="${esc(firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-8px">We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.</p>
  <details class="addl"><summary>Add a date or a second line, +₹350</summary><label class="fld" style="margin-top:10px"><span class="sr">Date or second line</span><input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label></details>`:''}
  ${x.brand||per?'':'<label class="fld">Notes for the studio (optional)<input type="text" id="pdNote" placeholder="Thread colour, placement"></label>'}
  <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b><br><span class="small">Add a note, leave the price off, wrap it.</span></span></label>
@@ -1412,7 +1440,7 @@ function renderProduct(x){
  show(0);
  $('#gThumbs').onclick=e=>{const b=e.target.closest('[data-m]');if(b)show(+b.dataset.m)};
  const nm=()=>{const i=$('#pdName');return i?i.value.trim():''};
- const PROOF='We send a digital proof with your exact spelling before we stitch.';
+ const PROOF='We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.';
  const nameIssue=v=>{if(!T||!firstText||!v)return '';if(/\p{Extended_Pictographic}/u.test(v))return 'Emoji cannot be stitched. Ask us in the studio chat about a small stitched heart instead.';
   if(firstText.style==='mono'&&!/^[A-Za-z]{3}$/.test(v))return 'Monograms need exactly three letters, like APK.';
   const g=S.g;S.g=T.g;try{const l=mk({...firstText,text:v}),m=meas(l),b=issue(l,m);return b==='small'?`That is a lot of letters for this spot: they would be ${cm(m.h)} tall, too small to stitch well. Try a shorter name, or design it in the studio.`:b==='wide'?'That runs wider than this spot. Try a shorter name, or design it in the studio.':''}catch(e){return ''}finally{S.g=g}};
@@ -1474,6 +1502,13 @@ const openM=o=>{const m=$('#mnav'),was=m.classList.contains('on');if(o===was)ret
 $('#menuBtn').onclick=()=>openM(true);
 $('#mnav').addEventListener('click',e=>{if(e.target.closest('a'))openM(false)});
 $('#scrim').addEventListener('click',()=>{openM(false);openS(false)});
+/* keep Tab inside the bag, menu or search while one is open */
+const FOC='a[href],button:not([disabled]),input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector('dialog[open]'))return;
+ const box=['#drawer','#mnav','#srch'].map(q=>$(q)).find(el=>el.classList.contains('on'));if(!box)return;
+ const f=[...box.querySelectorAll(FOC)].filter(n=>n.getClientRects().length&&!n.closest('[hidden]'));if(!f.length)return;
+ const a=document.activeElement,i=f.indexOf(a);
+ if(!box.contains(a)||(e.shiftKey&&i<=0)||(!e.shiftKey&&i===f.length-1)){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);if(!document.querySelector('dialog[open]'))openBag(false);openM(false)}});
 
 /* policy pages */
@@ -1483,8 +1518,15 @@ const POL={shipping:['Shipping info','Ready pieces ship within 2 to 3 working da
  privacy:['Privacy','Names, photos and stories you share for custom work are used only to make your piece, and are never shared or used in marketing without your permission.']};
 
 /* router */
-function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
-function route(){
+function go(h){if(location.hash.slice(1)===h)route(true);else location.hash=h}
+/* scroll memory: each history entry gets a key; back and forward return to where you were */
+const POS={};let posKey=null,posN=0;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('scroll',()=>{if(posKey)POS[posKey]=scrollY},{passive:true});
+function route(fresh){
+ if(posKey)POS[posKey]=scrollY;
+ const hs=history.state&&history.state.vpk;const back=fresh!==true&&hs&&POS[hs]!=null;
+ if(!hs){posKey='k'+Date.now().toString(36)+(posN++);try{history.replaceState({...(history.state||{}),vpk:posKey},'')}catch(e){}}else posKey=hs;
  const h=decodeURIComponent(location.hash.slice(1))||'home';
  let page='home';
  if(COLL[h]){page='collection';if(curColl!==h){curColl=h;$('#fType').value='';$('#fPrice').value='';$('#fSort').value='feat'}renderColl()}
@@ -1496,7 +1538,7 @@ function route(){
  document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='pg-'+page));document.body.dataset.pg=page;
  const navKey=page==='product'?PBY[h].c:h;
  document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===navKey)),document.querySelectorAll('[data-nav][aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
- window.scrollTo(0,0);
+ const y=back?POS[posKey]:0;window.scrollTo(0,y);if(y)requestAnimationFrame(()=>window.scrollTo(0,y));
 }
 
 /* ================= v4: deeper shopping features ================= */
