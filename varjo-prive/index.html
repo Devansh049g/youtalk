@@ -299,8 +299,8 @@ body:not([data-pg])>.ft{display:none}
 .warn.on{display:block}
 .panel{display:grid;gap:14px}
 .step{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px}
-.step>h3{font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.step>h3 small{font-family:var(--sans);font-size:13px;color:var(--mute);font-weight:500}
+.step>h2,.step>h3{font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.step>h2 small,.step>h3 small{font-family:var(--sans);font-size:13px;color:var(--mute);font-weight:500}
 .lbl{font-size:13px;color:var(--mute);margin-bottom:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opt{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
@@ -787,18 +787,18 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
       </div>
       <button class="mini" id="mini" aria-label="Back to the full preview"></button>
       <div class="panel">
-        <div class="step"><h3>Garment <small id="gPrice"></small></h3><div class="opts" id="gOpts"></div>
+        <div class="step"><h2>Garment <small id="gPrice"></small></h2><div class="opts" id="gOpts"></div>
           <div class="two" style="margin-top:12px">
             <label class="f">Size<select id="size"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
             <label class="f">Fit<select id="fit"><option>Regular</option><option selected>Oversized</option></select></label>
           </div>
         </div>
-        <div class="step"><h3>Fabric colour <small id="cName"></small></h3><div class="swrow" id="cOpts"></div></div>
-        <div class="step"><h3>Embroidery <small>up to 3 pieces</small></h3>
+        <div class="step"><h2>Fabric colour <small id="cName"></small></h2><div class="swrow" id="cOpts"></div></div>
+        <div class="step"><h2>Embroidery <small>up to 3 pieces</small></h2>
           <div class="layers" id="layers"></div>
           <div class="opts"><button class="opt" id="addText">Add words</button><button class="opt" id="addMotif">Add a motif</button></div>
         </div>
-        <div class="step" id="edit"><h3>Edit piece <small id="editWhich"></small></h3><div id="editBody" style="display:grid;gap:16px"></div></div>
+        <div class="step" id="edit"><h2>Edit piece <small id="editWhich"></small></h2><div id="editBody" style="display:grid;gap:16px"></div></div>
         <div class="sum" aria-live="polite">
           <h3 style="font-size:26px">Your piece</h3>
           <dl id="sumList"></dl>
