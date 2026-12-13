@@ -1220,7 +1220,7 @@ function renderEdit(){
  sc.addEventListener('change',()=>{moved=false});
 }
 $('#gOpts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&b.dataset.g!==S.g)commit(()=>{S.g=b.dataset.g;S.brand='';S.base=0;if(S.g==='kurti'||S.g==='shirt')S.fit='Regular';fixPlaces();S.view='f'})});
-$('#cOpts').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)commit(()=>{S.color=b.dataset.c})});
+$('#cOpts').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;if(S.brand){toast(`This ${S.brand} hoodie comes in one colour. Choose Hoodie above for our own colours.`);return}commit(()=>{S.color=b.dataset.c})});
 $('#size').addEventListener('change',e=>commit(()=>{S.size=e.target.value}));
 $('#fit').addEventListener('change',e=>commit(()=>{S.fit=e.target.value}));
 $('#vFront').onclick=()=>{S.view='f';render()};$('#vBack').onclick=()=>{S.view='b';render()};
@@ -1251,9 +1251,9 @@ const PAIRS={std:[['Gold on black','#1a1918','#c9a14a',1],['Bordeaux on off-whit
  shirt:[['Poppy on white','#f7f5f0','#c62a3a',0],['Leaf on ecru','#ece2cf','#5f8a4e',1],['Navy on sky','#c4d5e8','#26355c',0],['Ecru on black','#1a1918','#eadfca',1]],
  kurti:[['Gold on indigo','#2b3a67','#c9a14a',3],['Fuchsia on ivory','#efe7d6','#d6336c',0],['Bordeaux on mustard','#c99a2e','#7a2436',2],['Ecru on teal','#1f5a5a','#eadfca',3]]};
 const isFlo=l=>l.type==='text'&&l.style==='floral';
-const pairOn=([,f,t,p])=>S.color===f&&S.layers.every(l=>isFlo(l)?l.pal===p:l.thread===t);
+const pairOn=([,f,t,p])=>(S.brand||S.color===f)&&S.layers.every(l=>isFlo(l)?l.pal===p:l.thread===t);
 $('#pairs').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b)return;const [,f,t,p]=PAIRS[GAR[S.g].cols][+b.dataset.pair];
- commit(()=>{S.color=f;S.layers.forEach(l=>{if(isFlo(l))l.pal=p;else l.thread=t})})});
+ commit(()=>{if(!S.brand)S.color=f;S.layers.forEach(l=>{if(isFlo(l))l.pal=p;else l.thread=t})})});
 /* mini preview on phones, while the full preview is scrolled away */
 let miniOn=false,cvIn=true;const stepIn=new Map();
 /* the garment cropped around one piece, so small letters stay readable */
