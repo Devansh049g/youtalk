@@ -1108,7 +1108,8 @@ let S=store.get('vp-design2',null);
 if(!S||!S.layers||!GAR[S.g]) S=DEF();
 let hist=[],fut=[];
 const snap=()=>JSON.stringify(S);
-function commit(fn){hist.push(snap());if(hist.length>60)hist.shift();fut=[];fn();render()}
+function fkey(el){if(!el||el===document.body||!$('#pg-design').contains(el))return null;if(el.id)return '#'+el.id;const a=[...el.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return a?el.tagName.toLowerCase()+a:null}
+function commit(fn){hist.push(snap());if(hist.length>60)hist.shift();fut=[];const k=fkey(document.activeElement);fn();render();if(k){let el=document.querySelector('#pg-design '+k);if(!el||el.disabled)el=$('#tIn')||$('#layers [aria-current=true] .pick')||$('#addText');if(el&&el!==document.activeElement)el.focus({preventScroll:true})}}
 const lay=()=>S.layers[S.sel]||S.layers[0];
 const plOf=l=>PL[S.g].find(p=>p[0]===l.place)||PL[S.g][0];
 const shown=l=>{let t=(l.text||'').trim();if(STY[l.style][3])t=t.toUpperCase();if(l.style==='mono')t=t.replace(/[^A-Za-z]/g,'').slice(0,3);return t};
@@ -1166,7 +1167,7 @@ function render(){
  $('#stageLabel').textContent=(S.brand?S.brand+' ':'')+GAR[S.g].n+' · '+(v==='f'?'front':'back')+`, ${n} piece${n===1?'':'s'}`;
  $('#gOpts').innerHTML=Object.entries(GAR).map(([k,g])=>`<button class="opt" aria-pressed="${k===S.g}" data-g="${k}">${g.n}</button>`).join('');
  $('#gPrice').textContent=(S.brand?S.brand+' · ':'')+inr(S.base||GAR[S.g].p)+' · '+GAR[S.g].d;
- $('#cOpts').innerHTML=cs.map(([nm,c])=>`<button class="sw" style="background:${c}" aria-label="${nm}" aria-pressed="${c===S.color}" data-c="${c}"></button>`).join('');
+ $('#cOpts').innerHTML=(S.brand?cs.filter(c=>c[1]===S.color).concat(cs.some(c=>c[1]===S.color)?[]:[['Brand colour',S.color]]):cs).map(([nm,c])=>`<button class="sw" style="background:${c}" aria-label="${nm}" aria-pressed="${c===S.color}" data-c="${c}"></button>`).join('');
  const cn=(cs.find(c=>c[1]===S.color)||cs[0])[0];$('#cName').textContent=cn;
  if($('#pairs'))$('#pairs').innerHTML=PAIRS[GAR[S.g].cols].map(([n,f,t],i)=>`<button class="opt pair" aria-pressed="${pairOn(PAIRS[GAR[S.g].cols][i])}" data-pair="${i}"><i style="background:radial-gradient(circle,${t} 0 34%,${f} 37%)"></i>${n}</button>`).join('');
  $('#size').value=S.size;$('#fit').value=S.fit;
@@ -1185,8 +1186,9 @@ function render(){
   return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(MOT[l.motif][0])}</b>`}<span>${inr(cost(l))} · ${p[1]}${p[2]==='b'?', back':''} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.heart||l.quote?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
  const off=live.map((l,i)=>[l,issue(l,M[i])]).filter(([l,b])=>b&&l!==lay());
- $('#warn').className='warn'+(off.length?' on':'');
- $('#warn').textContent=off.map(([l,b])=>`"${l.text.trim()}" on the ${plOf(l)[1].toLowerCase()} ${b==='small'?'needs bigger letters':'runs past its spot'}.`).join(' ')+(off.length?' Select it to see why.':'');
+ const dup=S.layers.filter((l,i)=>S.layers.findIndex(x=>x.place===l.place)!==i);
+ $('#warn').className='warn'+(off.length||dup.length?' on':'');
+ $('#warn').textContent=(dup.length?`Two pieces share the ${plOf(dup[0])[1].toLowerCase()}. Choose another spot for one of them. `:'')+off.map(([l,b])=>`"${l.text.trim()}" on the ${plOf(l)[1].toLowerCase()} ${b==='small'?'needs bigger letters':'runs past its spot'}.`).join(' ')+(off.length?' Select it to see why.':'');
  const cur=lay(),cm2=cur&&(cur.type==='motif'||cur.text.trim())?meas(cur):null,fn=$('#fitNote');
  if(fn&&cur){const b=cm2&&issue(cur,cm2),St=STY[cur.style];fn.className='hint'+(b?' bad':'');
   fn.textContent=!cm2?'':b==='small'?`Letters would be ${cm(cm2.h)} tall. As a guide, we stitch ${St[0].toLowerCase()} at ${cm(cm2.min)} or taller. Try fewer letters, a wider spot or a finer stitch.`:b==='wide'?`${cm(cm2.w)} across, wider than this ${cm(cm2.A)} spot. Bring the size down a little.`:sizeTxt(cur,cm2)+'.';
@@ -1215,7 +1217,7 @@ function renderEdit(){
  :`<div><div class="lbl">Thread · ${tfull(l.thread)}</div><div class="swrow">${threads}</div>${tone?'<p class="hint">Close to the fabric colour, so it will read as quiet tone on tone. Pick a lighter or darker thread to make it stand out.</p>':''}</div>`)+
  `<div><label class="f">Size<input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}" aria-describedby="fitNote"></label><p class="hint" id="fitNote" aria-live="polite"></p></div>`;
  const tIn=$('#tIn');
- if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{l.text=tIn.value;skipEdit=true;render();skipEdit=false;
+ if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{const cl=tIn.value.replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu,'');if(cl!==tIn.value){tIn.value=cl;toast('Emoji cannot be stitched. Ask the studio about a small stitched heart.')}l.text=tIn.value;skipEdit=true;render();skipEdit=false;
   const b=$('#layers [aria-current=true] .pick span');if(b)b.textContent=l.text||'Empty'})}
  const h=$('#heart');if(h)h.onchange=()=>commit(()=>{l.heart=h.checked});
  const q=$('#quote');if(q)q.onchange=()=>commit(()=>{l.quote=q.checked});
@@ -1238,7 +1240,7 @@ $('#addMotif').onclick=()=>commit(()=>{const p=freeSpot('motif');S.layers.push(m
 $('#editBody').addEventListener('click',e=>{const l=lay(),t=e.target.closest('button');if(!t||!l)return;
  if(t.dataset.sty)commit(()=>{l.style=t.dataset.sty});
  if(t.dataset.mo)commit(()=>{l.motif=t.dataset.mo});
- if(t.dataset.pl)commit(()=>{l.place=t.dataset.pl;S.view=pview(S.g,l)});
+ if(t.dataset.pl)commit(()=>{const o=S.layers.find(x=>x!==l&&x.place===t.dataset.pl);if(o)o.place=l.place;l.place=t.dataset.pl;S.view=pview(S.g,l)});
  if(t.dataset.th)commit(()=>{l.thread=t.dataset.th});
  if(t.dataset.pal)commit(()=>{l.pal=+t.dataset.pal})});
 const restore=j=>{S=JSON.parse(j);render()};
@@ -1249,7 +1251,7 @@ $('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentT
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
 function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(l=>l.type==='motif'||l.text.trim()).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
-$('#addBag').onclick=()=>{const pr=price();addBag({t:(S.brand?S.brand+' ':'VARJO ')+GAR[S.g].n+' · custom',d:S.layers.map(l=>l.type==='text'?l.text:MOT[l.motif][0]).join(', ')+' · '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true};
+$('#addBag').onclick=()=>{const pr=price(),cn=(COLS[GAR[S.g].cols].find(c=>c[1]===S.color)||[''])[0];addBag({t:(S.brand?S.brand+' ':'Custom ')+GAR[S.g].n.toLowerCase()+(cn?', '+cn.toLowerCase():''),d:S.layers.map(l=>(l.type==='text'?l.text:MOT[l.motif][0])+' on '+plOf(l)[1].toLowerCase()).join(', ')+' · Size '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true};
 $('#toStudio').onclick=()=>{go('contact');sendDesign()};
 /* fabric and thread pairings: label, fabric, thread, floral palette */
 const PAIRS={std:[['Gold on black','#1a1918','#c9a14a',1],['Bordeaux on off-white','#ece6db','#7a2436',0],['Bordeaux on sand','#cdb79a','#7a2436',2],['Ecru on navy','#1f2a44','#eadfca',3]],
@@ -1266,7 +1268,7 @@ const cropSvg=(st,l,w)=>{const p=(PL[st.g].find(x=>x[0]===l.place)||PL[st.g][0])
  return svg(st,v).replace(/viewBox="[^"]+"/,`viewBox="${p[8]?`0 0 400 ${H}`:`${Math.min(400-w,Math.max(0,p[3]-w/2))} ${Math.min(H-w,Math.max(0,p[4]-w/2))} ${w} ${w}`}"`)};
 function drawMini(){if(!miniOn)return;const l=lay();$('#mini').innerHTML=l?cropSvg(S,l,230)+(pview(S.g,l)==='b'?'<span>Back</span>':''):svg(S,S.view)}
 function setMini(){const on=!cvIn&&[...stepIn.values()].some(Boolean)&&$('#pg-design').classList.contains('on');if(on===miniOn)return;miniOn=on;
- if(on){$('#mini').style.top=Math.max(0,$('.hd').getBoundingClientRect().bottom)+10+'px';drawMini()}$('#mini').classList.toggle('on',on)}
+ if(on){drawMini()}$('#mini').classList.toggle('on',on)}
 if('IntersectionObserver' in window){
  new IntersectionObserver(es=>{es.forEach(e=>{cvIn=e.isIntersecting&&e.intersectionRatio>=.3});setMini()},{threshold:[0,.3,.6]}).observe($('#canvas'));
  const io=new IntersectionObserver(es=>{es.forEach(e=>stepIn.set(e.target,e.isIntersecting));setMini()},{rootMargin:'-60px 0px -45% 0px'});
@@ -1292,7 +1294,7 @@ $('#qsRes').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if
 
 /* ---------- bag ---------- */
 let BAG=store.get('vp-bag2',[]);
-function addBag(it){BAG.push(it);store.set('vp-bag2',BAG);renderBag();openBag(true)}
+let lastAdd=[0,''];function addBag(it){const k=JSON.stringify([it.t,it.d,it.p]),now=Date.now();if(now-lastAdd[0]<800&&lastAdd[1]===k)return;lastAdd=[now,k];BAG.push(it);store.set('vp-bag2',BAG);renderBag();openBag(true)}
 function renderBag(){
  $('#bagCount').textContent=BAG.length;
  $('#items').innerHTML=BAG.length?BAG.map((it,i)=>{let th='';
@@ -1305,7 +1307,7 @@ function renderBag(){
 let bagRet=null;const openBag=o=>{const d=$('#drawer'),was=d.classList.contains('on');d.classList.toggle('on',o);$('#scrim').classList.toggle('on',o);
  if(o&&!was){bagRet=document.activeElement;setTimeout(()=>$('#bagClose').focus(),60)}else if(!o&&was&&bagRet&&d.contains(document.activeElement)){bagRet.focus();bagRet=null}if(!o)showCO(false)};
 $('#bagOpen').onclick=()=>openBag(true);$('#bagClose').onclick=()=>openBag(false);$('#scrim').onclick=()=>openBag(false);
-$('#items').addEventListener('click',e=>{if(e.target.closest('a'))openBag(false);const b=e.target.closest('[data-rm]');if(b){BAG.splice(+b.dataset.rm,1);if(typeof repriceSets==='function')repriceSets();store.set('vp-bag2',BAG);renderBag()}});
+$('#items').addEventListener('click',e=>{if(e.target.closest('a'))openBag(false);const b=e.target.closest('[data-rm]');if(b){const i=+b.dataset.rm;BAG.splice(i,1);if(typeof repriceSets==='function')repriceSets();store.set('vp-bag2',BAG);renderBag();const n=document.querySelector(`#items [data-rm="${Math.min(i,BAG.length-1)}"]`)||$('#bagClose');n.focus()}});
 /* checkout: an honest end state, no payment form in the demo */
 const PAYSAVE=50;
 const isPer=it=>it.id?!!(PBY[it.id]&&PBY[it.id].per):!!(it.st&&it.st.layers&&it.st.layers.length);
@@ -1520,7 +1522,8 @@ function renderProduct(x){
  $('#pdAdd').onclick=()=>{if($('#pdName')&&!nm()){toast('Add the name or words to embroider');$('#pdName').focus();return}
   if($('#pdName')&&nameIssue(nm())){live();$('#pdName').focus();toast('Check the name before adding');return}
   const note=$('#pdNote')?$('#pdNote').value.trim():'',g=$('#pdGift').checked,gn=$('#pdGN').value.trim();
-  addBag({id:x.id,t:x.n,d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note,g&&('Gift'+($('#pdBox').checked?', wrapped':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:x.p+extra(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
+  const sn=firstText&&firstText.text.toLowerCase(),tt=per&&nm()&&sn&&x.n.toLowerCase().startsWith(sn+' ')?x.n.slice(sn.length+1).replace(/^./,c=>c.toUpperCase()):x.n;
+  addBag({id:x.id,t:tt,d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note,g&&('Gift'+($('#pdBox').checked?', wrapped':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:x.p+extra(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
  $('#pdEdit').onclick=()=>{
   if(x.brand){commit(()=>{S.g='hoodie';S.color=x.st.color;S.brand=x.brand;S.base=x.p;S.view='f';S.size=pdSize;S.layers=[];S.sel=0;fixPlaces()});go('design');toast(x.brand+' hoodie loaded. Add your text or a motif.');return}
   commit(()=>{const T=TPL[x.t];S.g=T.g;S.color=T.c;S.brand='';S.base=0;S.layers=T.L.map(mk);S.sel=0;S.size=pdSize;S.view=pview(T.g,S.layers[0]);
@@ -1544,7 +1547,7 @@ $('#coFile').onchange=e=>setRef(e.target.files[0]);
 $('#coForm').addEventListener('submit',e=>{e.preventDefault();const req=['#coName','#coPhone','#coEmail','#coOcc','#coQty','#coProd','#coSize','#coCol','#coDet'];
  const miss=req.filter(s=>!$(s).value.trim());const out=$('#coSent');out.classList.add('on');out.setAttribute('role','alert');
  if(miss.length){out.textContent='Please fill in every field marked with a star.';$(miss[0]).focus();return}
- const bad=[[!/^[+\d][\d\s-]{6,15}$/.test($('#coPhone').value.trim()),'#coPhone','Enter a phone number with country code, like +91 98765 43210.'],[!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#coEmail').value.trim()),'#coEmail','Enter an email address like name@example.com.'],[!/^[1-9]\d{0,3}$/.test($('#coQty').value.trim()),'#coQty','Enter the number of pieces as a number, like 2.']].find(b=>b[0]);
+ const bad=[[!/^[+\d][\d\s-]{6,15}$/.test($('#coPhone').value.trim())||!/[1-9]/.test($('#coPhone').value),'#coPhone','Enter a phone number with country code, like +91 98765 43210.'],[!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#coEmail').value.trim()),'#coEmail','Enter an email address like name@example.com.'],[!/^[1-9]\d{0,3}$/.test($('#coQty').value.trim()),'#coQty','Enter the number of pieces as a number, like 2.']].find(b=>b[0]);
  if(bad){out.textContent=bad[2];$(bad[1]).focus();return}
  out.textContent=`Thank you, ${$('#coName').value.trim()}. Your request for ${$('#coQty').value.trim()} ${$('#coProd').value.toLowerCase()} piece(s) is ready. On the live site it goes to the studio, which replies on WhatsApp or email to discuss your design.`});
 
@@ -1555,7 +1558,7 @@ const SYN={kurta:'kurti',kurtas:'kurti',kurtis:'kurti',hoody:'hoodie',hoodies:'h
 function drawS(){const q0=$('#sIn').value.trim().toLowerCase();const ws=q0.split(/\s+/).filter(Boolean).map(w=>SYN[w]||w);const L=PRODUCTS.filter(x=>{const h=(x.n+' '+x.d+' '+x.c+' '+x.ty).toLowerCase();return ws.every(w=>h.includes(w))}).slice(0,8);
  $('#sRes').innerHTML=L.map(x=>`<a href="#${x.id}"><span class="th">${thumb(x)}</span><span>${esc(x.n)}</span><b>${inr(x.p)}</b></a>`).join('')||'<p class="small">No pieces found.</p>'}
 document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>openS(true));
-$('#sClose').onclick=()=>openS(false);$('#sIn').addEventListener('input',drawS);$('#sIn').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=$('#sRes a');if(a){openS(false);location.hash=a.getAttribute('href').slice(1)}}});
+$('#sClose').onclick=()=>openS(false);$('#sIn').addEventListener('input',drawS);$('#sIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const a=$('#sRes a');if(a){openS(false);location.hash=a.getAttribute('href').slice(1)}}});
 $('#sRes').addEventListener('click',()=>openS(false));
 $('#acct').onclick=()=>toast('Customer accounts open at launch');
 const openM=o=>{const m=$('#mnav'),was=m.classList.contains('on');if(o===was)return;m.classList.toggle('on',o);$('#menuBtn').setAttribute('aria-expanded',o);$('#scrim').classList.toggle('on',o);
@@ -1595,7 +1598,7 @@ function route(fresh){
  else if(POL[h]){page='policy';$('#polBody').innerHTML=`<h1>${POL[h][0]}</h1><p>${POL[h][1]}</p><p class="small">Sample policy text. Replace it with your own before launch.</p>`}
  else if(['custom-order','design','contact','our-story','wishlist','matching-sets'].includes(h))page=h;
  routeHook(page,h);
- document.querySelectorAll('dialog[open]').forEach(d=>d.close());if($('#drawer').classList.contains('on'))openBag(false);
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());openS(false);openM(false);if($('#drawer').classList.contains('on'))openBag(false);
  document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='pg-'+page));document.body.dataset.pg=page;
  const navKey=page==='product'?PBY[h].c:h;
  document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===navKey)),document.querySelectorAll('[data-nav][aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
