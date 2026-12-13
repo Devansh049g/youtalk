@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VARJO_PRIVÉ embroidery studio</title>
-<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider with stitch price tiers, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar and add-ons, recently viewed pieces, collection filters, a custom order form, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, offers fabric and thread pairings, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
+<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar, add-ons and an order summary, recently viewed pieces, collection filters, a custom order form with stitch prices, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=Great+Vibes&family=Oswald:wght@500;600&family=Graduate&family=Playfair+Display:wght@900&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -337,13 +337,14 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .sum .chk{margin-top:12px}
 .sum .eta{margin-top:6px;text-align:right}
 .qs{display:grid;gap:8px;max-width:520px;margin-top:18px}
+.xtra summary{cursor:pointer;font-size:14px;font-weight:700;min-height:36px;display:flex;align-items:center}
 .qsr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .qsr:empty{display:none}
 .qc{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 0 8px;display:grid;gap:6px;font-size:13px;font-weight:600;overflow:hidden}
 .qc .pic{background:var(--tile);padding:4px}
 .qc svg{width:100%;height:auto;display:block}
 .mini{display:none}
-@media(max-width:900px){.mini{display:block;position:fixed;right:12px;top:80px;z-index:29;width:112px;height:112px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 38%,light-dark(#fffaf3,#55402f),light-dark(#eadccb,#3a2a20) 70%);box-shadow:0 8px 24px rgba(var(--veil),.18);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+@media(max-width:900px){.mini{display:block;position:fixed;right:12px;bottom:16px;z-index:29;width:76px;height:76px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 38%,light-dark(#fffaf3,#55402f),light-dark(#eadccb,#3a2a20) 70%);box-shadow:0 8px 24px rgba(var(--veil),.18);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .mini.on{opacity:1;visibility:visible}
 .mini svg{width:100%;height:100%;display:block}
 .mini span{position:absolute;left:6px;bottom:5px;font-size:11px;font-weight:700;color:var(--ink);background:var(--paper);border-radius:999px;padding:0 6px}}
@@ -355,6 +356,8 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 /* templates */
 .tpls{background:var(--paper);border-block:1px solid var(--line)}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+@media(max-width:600px){.tg{grid-template-columns:1fr 1fr;gap:10px}.tg .tcard .t span{display:none}.tg .tcard .t b{font-size:15px}}
+.tmore{display:flex;justify-content:center;margin-top:18px}
 .tcard{border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
 .tcard .pic{background:var(--tile);padding:8px}
 .tcard .pic svg{width:100%;height:auto}
@@ -653,8 +656,6 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
       <div>
         <h2 class="left" id="baH">From plain to personal</h2>
         <p class="lede" style="margin-top:0">Drag across the hoodie. The same fleece, before and after about 14 hours at our studio table. Every letter is filled by hand, one stitch at a time.</p>
-        <div class="tiers" id="tiers"></div>
-        <p class="small" style="margin-top:10px">Sample prices and hours. Confirm before launch.</p>
       </div>
     </div>
   </section>
@@ -734,9 +735,9 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     </div>
     <section class="tp" style="max-width:900px;padding-top:10px" aria-labelledby="stH">
       <h2 id="stH" style="font-size:30px">Choose your stitch</h2>
-      <p>Every technique is done by hand. The hours below are for a five-letter name across the chest.</p>
+      <p>Every technique is done by hand. Prices are added to the garment, and the hours are for a five-letter name across the chest.</p>
       <div class="tiers" id="tiers2"></div>
-      <p class="small">Sample prices and hours. Confirm before launch.</p>
+      <p class="small">Sample prices and hours.</p>
     </section>
     <form class="form" id="coForm" novalidate>
       <h2>Place your custom order</h2>
@@ -787,7 +788,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
             <label class="f">Fit<select id="fit"><option>Regular</option><option selected>Oversized</option></select></label>
           </div>
         </div>
-        <div class="step"><h3>Fabric colour <small id="cName"></small></h3><div class="swrow" id="cOpts"></div><div class="lbl" style="margin-top:14px">Our pairings, fabric and thread</div><div class="opts" id="pairs"></div></div>
+        <div class="step"><h3>Fabric colour <small id="cName"></small></h3><div class="swrow" id="cOpts"></div></div>
         <div class="step"><h3>Embroidery <small>up to 3 pieces</small></h3>
           <div class="layers" id="layers"></div>
           <div class="opts"><button class="opt" id="addText">Add words</button><button class="opt" id="addMotif">Add a motif</button></div>
@@ -916,7 +917,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     <div class="tl"><span>Subtotal</span><span id="bagTotal"></span></div>
     <div class="tl sv"><span>Pay online and save</span><span>−₹50</span></div>
     <div class="tl tot"><span>Total paid online</span><b class="price" id="bagPay"></b></div>
-    <p class="small" style="margin:8px 0 12px">Cash on delivery is available on ready pieces, without the saving. Personalised pieces go to the studio for a proof before payment is taken.</p>
+    <p class="small" style="margin:8px 0 12px">Cash on delivery is available on ready pieces, without the saving. Personalised pieces are paid online, and we stitch once you approve your proof.</p>
     <button class="btn solid" style="width:100%" id="checkout">Checkout</button>
   </div>
   <div class="cosum" id="coSum" hidden></div>
@@ -1139,10 +1140,14 @@ let tF='all';
 const TF=[['all','All'],['floral','Floral letters'],['knot','French knots'],['words','Handwritten'],['garland','Garlands'],['classic','Classic'],['kurti','Kurtis']];
 function renderT(){
  $('#tFilter').innerHTML=TF.map(([k,n])=>`<button class="chip" aria-pressed="${k===tF}" data-k="${k}">${n}</button>`).join('');
- $('#tGrid').innerHTML=TPL.map((t,i)=>({...t,i})).filter(t=>tF==='all'||t.f===tF).map(t=>{const st={g:t.g,color:t.c,layers:t.L.map(mk)};
+ const TL=TPL.map((t,i)=>({...t,i})).filter(t=>tF==='all'||t.f===tF);
+ let mb=$('#tMore');if(!mb){mb=document.createElement('div');mb.className='tmore';mb.innerHTML='<button class="btn" id="tMoreB"></button>';$('#tGrid').after(mb);mb.firstChild.onclick=()=>{tAll=true;renderT()}}
+ mb.hidden=tAll||TL.length<=6;mb.id='tMore';mb.firstChild.textContent=`Show all ${TL.length} designs`;
+ $('#tGrid').innerHTML=TL.slice(0,tAll?99:6).map(t=>{const st={g:t.g,color:t.c,layers:t.L.map(mk)};
   return `<button class="tcard" data-t="${t.i}"><div class="pic">${svg(st,bestView(st))}</div><div class="t"><b>${esc(t.n)}</b><span>${esc(t.d)} · ${GAR[t.g].n}</span></div></button>`}).join('');
 }
-$('#tFilter').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){tF=b.dataset.k;renderT()}});
+let tAll=false;
+$('#tFilter').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){tF=b.dataset.k;tAll=false;renderT()}});
 $('#tGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)loadT(+b.dataset.t)});
 
 /* ---------- customiser ---------- */
@@ -1163,7 +1168,7 @@ function render(){
  $('#gPrice').textContent=(S.brand?S.brand+' · ':'')+inr(S.base||GAR[S.g].p)+' · '+GAR[S.g].d;
  $('#cOpts').innerHTML=cs.map(([nm,c])=>`<button class="sw" style="background:${c}" aria-label="${nm}" aria-pressed="${c===S.color}" data-c="${c}"></button>`).join('');
  const cn=(cs.find(c=>c[1]===S.color)||cs[0])[0];$('#cName').textContent=cn;
- $('#pairs').innerHTML=PAIRS[GAR[S.g].cols].map(([n,f,t],i)=>`<button class="opt pair" aria-pressed="${pairOn(PAIRS[GAR[S.g].cols][i])}" data-pair="${i}"><i style="background:radial-gradient(circle,${t} 0 34%,${f} 37%)"></i>${n}</button>`).join('');
+ if($('#pairs'))$('#pairs').innerHTML=PAIRS[GAR[S.g].cols].map(([n,f,t],i)=>`<button class="opt pair" aria-pressed="${pairOn(PAIRS[GAR[S.g].cols][i])}" data-pair="${i}"><i style="background:radial-gradient(circle,${t} 0 34%,${f} 37%)"></i>${n}</button>`).join('');
  $('#size').value=S.size;$('#fit').value=S.fit;
  $('#layers').innerHTML=S.layers.map((l,i)=>`<div class="layer" aria-current="${i===S.sel}"><button class="pick" data-sel="${i}"><span>${l.type==='text'?esc(l.text||'Empty'):MOT[l.motif][0]}</span><small>${l.type==='text'?STY[l.style][0]:'Motif'} · ${plOf(l)[1]} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]:tname(l.thread)}</small></button><button class="x" data-del="${i}" aria-label="Remove piece">×</button></div>`).join('')||'<p class="small">No embroidery yet. Add words or a motif.</p>';
  $('#addText').disabled=$('#addMotif').disabled=S.layers.length>=3;
@@ -1172,12 +1177,12 @@ function render(){
  const live=S.layers.filter(l=>l.type==='motif'||l.text.trim()),M=live.map(meas);
  let st=0;live.forEach((l,i)=>{st+=(l.type==='text'?stitches([l]):2600*(M[i].n>1?M[i].n*.4:1))*l.scale*l.scale});
  const hr=hrs(st),out=addWork(new Date(),1+Math.min(10,7+Math.floor(hr/6)));
- $('#sumList').innerHTML=`<dt>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)} · ${esc(cn)} · ${S.size}, ${S.fit.toLowerCase()}</dt><dd>${inr(S.base||GAR[S.g].p)}</dd>`+pr.lines.map(([nm,c])=>`<dt>${esc(nm)}</dt><dd>${inr(c)}</dd>`).join('');
+ $('#sumList').innerHTML=`<dt>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)} · ${esc(cn)} · ${S.size}, ${S.fit.toLowerCase()}</dt><dd>${inr(S.base||GAR[S.g].p)}</dd>`+(pr.lines.length?`<dt>Embroidery, ${pr.lines.length} piece${pr.lines.length>1?'s':''}</dt><dd>${inr(pr.lines.reduce((a,x)=>a+x[1],0))}</dd>`:'');
  $('#sumEta').textContent=live.length?`About ${hr} hours by hand. Ships around ${fmtD(out)}.`:'';
  $('#sumTotal').textContent=inr(pr.p);
  const words=live.filter(l=>l.type==='text');
  $('#proofText').innerHTML=live.length?live.map((l,i)=>{const p=plOf(l),m=M[i],bad=issue(l,m);
-  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(MOT[l.motif][0])}</b>`}<span>${p[1]}${p[2]==='b'?', back':''} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.heart||l.quote?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
+  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(MOT[l.motif][0])}</b>`}<span>${inr(cost(l))} · ${p[1]}${p[2]==='b'?', back':''} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.heart||l.quote?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
  const off=live.map((l,i)=>[l,issue(l,M[i])]).filter(([l,b])=>b&&l!==lay());
  $('#warn').className='warn'+(off.length?' on':'');
@@ -1203,7 +1208,7 @@ function renderEdit(){
   <div><div class="lbl">Hand stitch</div><div class="opts">${Object.entries(STY).filter(s=>s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]};font-size:${k==='sig'?22:k==='hand'?18:15}px">${s[0]}<small>${inr(cost({...l,style:k,text:'x'}))}</small></button>`).join('')}</div>
   <div class="lbl" style="margin-top:12px">Clean stitch · ${inr(cost({...l,style:'serif',text:'x'}))}</div><div class="opts">${Object.entries(STY).filter(s=>!s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]}">${s[0]}</button>`).join('')}</div></div>
   ${l.style==='hand'||l.style==='sig'?'<p class="hint">Want it in their own handwriting? <a href="#contact">Send the studio a photo</a> of it on white paper and we will redraw it in thread.</p>':''}
-  <div class="two"><label class="chk"><input type="checkbox" id="heart" ${l.heart?'checked':''}> Small pink heart after</label><label class="chk"><input type="checkbox" id="quote" ${l.quote?'checked':''}> Pink opening quote mark</label></div>`
+  <details class="xtra"${l.heart||l.quote?' open':''}><summary>Little extras</summary><div class="two" style="margin-top:10px"><label class="chk"><input type="checkbox" id="heart" ${l.heart?'checked':''}> Small pink heart after</label><label class="chk"><input type="checkbox" id="quote" ${l.quote?'checked':''}> Pink opening quote mark</label></div></details>`
  :`<div><div class="lbl">Motif · ${MOT[l.motif][0]} · ${inr(cost(l))}</div><div class="opts">${Object.entries(MOT).map(([k,m])=>`<button class="opt mot" aria-pressed="${k===l.motif}" data-mo="${k}" aria-label="${m[0]}" title="${m[0]}"><svg viewBox="-55 -55 110 110">${motif(k,l.thread==='mix'?MIX[0]:l.thread,1)}</svg></button>`).join('')}</div></div>`)+
  `<div><div class="lbl">Placement</div><div class="opts">${places}</div></div>`+
  (floral?`<div><div class="lbl">Flower palette · ${PALS[l.pal][0]}</div><div class="opts">${PALS.map(([n,c],i)=>`<button class="sw pal" aria-pressed="${i===l.pal}" data-pal="${i}"><i style="background:radial-gradient(circle at 35% 40%,${c[1]} 0 22%,transparent 23%),radial-gradient(circle at 68% 62%,${c[2]} 0 16%,transparent 17%),${c[0]}"></i>${n}</button>`).join('')}</div></div>`
@@ -1252,7 +1257,7 @@ const PAIRS={std:[['Gold on black','#1a1918','#c9a14a',1],['Bordeaux on off-whit
  kurti:[['Gold on indigo','#2b3a67','#c9a14a',3],['Fuchsia on ivory','#efe7d6','#d6336c',0],['Bordeaux on mustard','#c99a2e','#7a2436',2],['Ecru on teal','#1f5a5a','#eadfca',3]]};
 const isFlo=l=>l.type==='text'&&l.style==='floral';
 const pairOn=([,f,t,p])=>(S.brand||S.color===f)&&S.layers.every(l=>isFlo(l)?l.pal===p:l.thread===t);
-$('#pairs').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b)return;const [,f,t,p]=PAIRS[GAR[S.g].cols][+b.dataset.pair];
+if($('#pairs'))$('#pairs').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b)return;const [,f,t,p]=PAIRS[GAR[S.g].cols][+b.dataset.pair];
  commit(()=>{if(!S.brand)S.color=f;S.layers.forEach(l=>{if(isFlo(l))l.pal=p;else l.thread=t})})});
 /* mini preview on phones, while the full preview is scrolled away */
 let miniOn=false,cvIn=true;const stepIn=new Map();
@@ -1308,7 +1313,7 @@ function showCO(o){const d=$('#drawer'),c=$('#coSum');if(!o){if(d.classList.cont
  const sub=BAG.reduce((a,b)=>a+b.p,0);
  c.innerHTML=`<h4 tabindex="-1" id="coH">Order summary</h4><ul>${BAG.map(it=>`<li><span>${esc(it.t)}<small>${esc(it.d)}</small></span><b>${inr(it.p)}</b></li>`).join('')}</ul>
  <div><div class="tl"><span>Subtotal</span><span>${inr(sub)}</span></div><div class="tl sv"><span>Pay online and save</span><span>−₹50</span></div><div class="tl"><span>Shipping</span><span>${sub>=FREE?'Free':'Shown at payment'}</span></div><div class="tl tot"><span>Total paid online</span><b class="price">${inr(Math.max(0,sub-PAYSAVE))}</b></div></div>
- <p class="note">On the live site, payment happens here (Razorpay or Stripe).${BAG.some(isPer)?' Personalised pieces go to the studio for a proof first.':''}</p>
+ <p class="note">On the live site, payment happens here (Razorpay or Stripe).${BAG.some(isPer)?' We stitch personalised pieces once you approve your proof.':''}</p>
  <button class="btn" id="coBack">Back to bag</button>`;
  d.classList.add('co');c.hidden=false;$('#bagH').textContent='Checkout';$('#coBack').onclick=()=>{showCO(false);$('#checkout').focus()};setTimeout(()=>$('#coH').focus(),30)}
 $('#checkout').onclick=()=>{if(BAG.length)showCO(true);else toast('Your bag is empty')};
@@ -1489,14 +1494,14 @@ function renderProduct(x){
  <details><summary>Fabric and care</summary><p>${GAR[x.ty].d}. Turn inside out, wash cold and gently, dry flat. Iron on the reverse, never on the stitches.</p></details>
  <details><summary>Making and delivery</summary>${per?'<div class="steps" style="margin-top:12px"><div><b>Order</b>Today</div><div><b>Proof</b>On WhatsApp within 24 hours</div><div><b>Stitching</b>7 working days by hand</div><div><b>Dispatch</b>Tracked to your door</div></div>':''}<p>Free shipping on orders over ${inr(FREE)}. Delivering across India and the UAE.</p></details>
  <details><summary>Returns</summary><p>Personalised pieces are made for you and cannot be returned or exchanged once your design is confirmed, unless they arrive faulty or differ from your approved proof.</p></details></div>
- <p class="small">Sample prices, timings, stitch counts and delivery estimates. Confirm before launch.</p></div></div>
+ <p class="small">Sample prices, timings and delivery estimates.</p></div></div>
  ${rel.length?`<h2 class="left" style="font-size:28px;margin:70px 0 22px">You may also like</h2><div class="car">${rel.map(card).join('')}</div>`:''}
  ${rec.length?`<h2 class="left" style="font-size:28px;margin:60px 0 22px">Recently viewed</h2><div class="car">${rec.map(card).join('')}</div>`:''}`;
  const show=i=>{const m=media[i];$('#gMain').innerHTML=m.sv?`<div class="sv">${svgOf(x)}</div>`:`<img src="img/${m.im}.jpg" alt="${esc(x.n)}">`;document.querySelectorAll('#gThumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
  show(0);
  $('#gThumbs').onclick=e=>{const b=e.target.closest('[data-m]');if(b)show(+b.dataset.m)};
  const nm=()=>{const i=$('#pdName');return i?i.value.trim():''};
- const PROOF='We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.';
+ const PROOF='We send a digital proof of your exact spelling before we stitch.';
  const nameIssue=v=>{if(!T||!firstText||!v)return '';if(/\p{Extended_Pictographic}/u.test(v))return 'Emoji cannot be stitched. Ask us in the studio chat about a small stitched heart instead.';
   if(firstText.style==='mono'&&!/^[A-Za-z]{3}$/.test(v))return 'Monograms need exactly three letters, like APK.';
   const g=S.g;S.g=T.g;try{const l=mk({...firstText,text:v}),m=meas(l),b=issue(l,m);return b==='small'?`That is a lot of letters for this spot: they would be ${cm(m.h)} tall, too small to stitch well. Try a shorter name, or design it in the studio.`:b==='wide'?'That runs wider than this spot. Try a shorter name, or design it in the studio.':''}catch(e){return ''}finally{S.g=g}};
@@ -1568,7 +1573,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);if(!document.querySelector('dialog[open]'))openBag(false);openM(false)}});
 
 /* policy pages */
-const POL={shipping:['Shipping info','Ready pieces ship within 2 to 3 working days. Personalised pieces dispatch 7 to 10 days after you approve your design proof. We deliver across India and the UAE; delivery times and charges are shown at checkout.'],
+const POL={shipping:['Shipping info','Ready pieces ship within 2 to 3 working days. Personalised pieces dispatch 7 to 10 days after you approve your design proof. Shipping is free on orders over ₹4,999. We deliver across India and the UAE; delivery times and charges are shown at checkout.'],
  returns:['Returns','Ready pieces can be exchanged within 7 days of delivery if unworn, with tags. Personalised pieces are made for you and cannot be returned, exchanged or cancelled once the design is confirmed, unless they arrive faulty or differ from your approved proof.'],
  care:['Caring for embroidery','Turn the garment inside out and wash cold on a gentle cycle, or by hand. Do not bleach or tumble dry. Dry flat in the shade. Iron on the reverse, never directly on French knots or beads.'],
  privacy:['Privacy','Names, photos and stories you share for custom work are used only to make your piece, and are never shared or used in marketing without your permission.']};
@@ -1665,7 +1670,7 @@ function runDL(x){const c=$('#dlC').value,pin=$('#dlPin').value.trim(),em=$('#dl
  const per=!!x.per,make=per?8:2,need=make+transit,arr=addWork(new Date(),need),occ=nextOcc(new Date(),need);
  out.innerHTML=`<span class="ok2">Arrives by ${fmtD(arr)}</span>
  <span>${per?'Your proof comes within 24 hours. If you approve it that day, we stitch for 7 working days, then it takes':'Ships in 2 working days, then takes'} about ${transit} days to reach ${esc(zone)}.</span>
- <span>${c==='in'?(per?'Personalised pieces are paid online. Pay online and save ₹50.':'Cash on delivery available. Pay online and save ₹50.'):'Pay by card. Cash on delivery on ready pieces.'}</span>
+ <span>${c==='in'?(per?'Personalised pieces are paid online, with ₹50 off.':'Cash on delivery available, or pay online and save ₹50.'):'Pay by card. Cash on delivery on ready pieces.'}</span>
  ${occ?`<span>Order by <b>${fmtD(occ[1])}</b> to have it for ${occ[0]}.</span>`:''}`}
 
 /* ---- sticky add to bag ---- */
@@ -1709,8 +1714,8 @@ renderGF();
 {const st=tState(0),v=bestView(st),plain={g:st.g,color:st.color,layers:[]};
  $('#baw').innerHTML=`<div class="l">${svg(plain,v)}</div><div class="l top">${svg(st,v)}</div><div class="bar"></div><span class="cap" style="left:12px">Stitched</span><span class="cap" style="right:12px">Plain</span><input type="range" min="0" max="100" value="55" aria-label="Compare the plain hoodie with the embroidered one">`;
  const r=$('#baw input'),set=()=>$('#baw').style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set()}
-const TIERS=[['Satin stitch','Smooth, bold letters in one colour','Included',4],['Handwriting','Your own handwriting, redrawn for thread','+ ₹400',5],['French knots','Raised, textured letters, knot by knot','+ ₹600',9],['Floral fill','Every letter filled with tiny flowers','+ ₹1,200',14]];
-$('#tiers').innerHTML=$('#tiers2').innerHTML=TIERS.map(([n,d,p,h])=>`<div><b>${n}</b><span>${d}</span><em>${p} · about ${h} hours</em></div>`).join('');
+const TIERS=[['Satin stitch','serif','Smooth, bold letters in one colour'],['Handwriting','hand','Your own handwriting, redrawn for thread'],['French knots','knot','Raised, textured letters, knot by knot'],['Floral fill','floral','Every letter filled with tiny flowers']];
+$('#tiers2').innerHTML=TIERS.map(([n,k,d])=>{const c={floral:1499,knot:999,hand:599,sig:499}[k]||349;return `<div><b>${n}</b><span>${d}</span><em>${inr(c)} · about ${hrs(stitches([{text:'Meher',style:k}]))} hours</em></div>`}).join('');
 
 /* ---- matching sets ---- */
 const MSP=PRODUCTS.filter(x=>x.c!=='brand-store');
