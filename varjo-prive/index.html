@@ -339,6 +339,12 @@ body:has(.mnav.on){overflow:hidden}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.875rem;font-weight:500}
 .tbtn:disabled{opacity:.4;cursor:default}
+.tbtn[aria-pressed=true]{background:var(--solid);color:var(--onsolid);border-color:var(--solid)}
+/* touch screens: every studio control is at least 44px to tap; swatches keep their 36px circle inside a 44px target */
+@media(pointer:coarse){#pg-design .seg button,#pg-design .tbtn,#pg-design .xtra summary,#pg-design .lnk{min-height:44px}#pg-design .layer .x{width:44px;height:44px}
+ #pg-design .sw:not(.pal){width:44px;height:44px;border:4px solid transparent;background-clip:padding-box!important;box-shadow:inset 0 0 0 1px var(--line)}
+ #pg-design .sw:not(.pal)[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--line),0 0 0 2px var(--ink)}#pg-design .sw.pal{min-height:44px}
+ #pg-design input[type=range]{min-height:44px}#pg-design .chip{min-height:44px}#pg-design .chk{min-height:44px;align-items:center}}
 @media(max-width:420px){.tools{gap:6px}.tbtn{padding:0 12px}}
 .warn{margin-top:10px;font-size:.875rem;padding:10px 12px;border-radius:6px;background:light-dark(#f7e2d6,#3a2a22);color:light-dark(#7a3d20,#f2c4aa);display:none}
 .warn.on{display:block}
@@ -349,7 +355,7 @@ body:has(.mnav.on){overflow:hidden}
 .lbl{font-size:.8125rem;color:var(--mute);margin-bottom:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opt{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:.875rem;font-weight:500;display:inline-flex;align-items:center;gap:8px}
-.opts.arcs{gap:6px}.arcs .opt{padding:0 9px;gap:5px}
+.opts.arcs{gap:6px}.arcs .opt{padding:0 9px;gap:5px}@media(max-width:380px){.arcs svg{display:none}}
 .opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
 .opt small{font-size:.6875rem;color:var(--peachd);font-weight:700;font-family:var(--sans)}
 .sw{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);padding:0}
@@ -1241,7 +1247,7 @@ const dbox=(p,l)=>{const ar=l.ar||2,w=Math.min((p[7]||150)*.9,p[5]*2.4*ar)*l.sca
 const pview=(g,l)=>(PL[g].find(p=>p[0]===l.place)||PL[g][0])[2];
 function svg(st,v){
  const g=st.g,L=(st.layers||[]).filter(l=>pview(g,l)===v);
- return `<svg viewBox="${g==='kurti'?'0 0 400 470':'0 0 400 450'}" role="img" aria-label="${esc(GAR[g].n)} preview">${garment(g,st.color,v)}<path class="knit" d="${P[g]||P.body}" fill="url(#knit)"/>${L.map(l=>arch(piece(l,g),l,g)).join('')}</svg>`;
+ return `<svg viewBox="${g==='kurti'?'0 0 400 470':'0 0 400 450'}" role="img" aria-label="${esc(GAR[g].n)} preview">${garment(g,st.color,v)}<path class="knit" d="${P[g]||P.body}" fill="url(#knit)"/>${L.map(l=>`<g data-pc="${st.layers.indexOf(l)}">${arch(piece(l,g),l,g)}</g>`).join('')}</svg>`;
 }
 const bestView=st=>st.layers.length&&st.layers.every(l=>pview(st.g,l)==='b')?'b':'f';
 
@@ -1253,7 +1259,8 @@ if(!S||!S.layers||!GAR[S.g]) S=DEF();
 let hist=[],fut=[];
 const snap=()=>JSON.stringify(S);
 function fkey(el){if(!el||el===document.body||!$('#pg-design').contains(el))return null;if(el.id)return '#'+el.id;const a=[...el.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return a?el.tagName.toLowerCase()+a:null}
-function commit(fn){store.set('vp-edited',true);hist.push(snap());if(hist.length>60)hist.shift();fut=[];const k=fkey(document.activeElement);fn();render();if(k){let el=document.querySelector('#pg-design '+k);if(!el||el.disabled)el=$('#tIn')||$('#layers [aria-current=true] .pick')||$('#addText');if(el&&el!==document.activeElement)el.focus({preventScroll:true})}}
+/* an edit that changes nothing leaves no undo step */
+function commit(fn){const was=snap(),k=fkey(document.activeElement);fn();if(snap()!==was){store.set('vp-edited',true);hist.push(was);if(hist.length>60)hist.shift();fut=[]}render();if(k){let el=document.querySelector('#pg-design '+k);if(!el||el.disabled)el=$('#tIn')||$('#layers [aria-current=true] .pick')||$('#addText');if(el&&el!==document.activeElement)el.focus({preventScroll:true})}}
 const lay=()=>S.layers[S.sel]||S.layers[0];
 /* anything but letters, digits, spaces and everyday punctuation cannot be stitched (emoji, ★, ✿) */
 const NOSTITCH=/[^\p{L}\p{M}\p{N}\s.,!?'"‘’“”&@#()\-:;\/+]/gu;
@@ -1329,6 +1336,27 @@ function cost(l){const p=plOf(l);
  if(p[8])return 1300;return {tulips:700,rose:700,daisy:400}[l.motif]||300}
 function price(){let p=S.base||GAR[S.g].p;const lines=S.layers.map(l=>[(l.type==='text'?'"'+l.text.trim()+'" · '+STY[l.style][0]:pcName(l))+' · '+plOf(l)[1],cost(l)]).filter(x=>x[1]);lines.forEach(x=>p+=x[1]);return {p,lines}}
 let skipEdit=false,proofSig='',xOpen=false,csOpen=false;
+/* pieces that run into each other: compares each letter's box and each motif's box (trimmed a little, as boxes are fuller than the stitches)
+   on a drawn view; returns pairs of layer indexes. The canvas gives the view on show, a hidden copy gives the other view when it holds two pieces */
+function clashes(sv){if(!sv)return [];const B=[];
+ try{sv.querySelectorAll('[data-pc]').forEach(g=>{const R=[],add=(el,r,fx,fy)=>{const m=el.getCTM();if(!m||!r.width)return;const dx=r.width*fx,dy=r.height*fy,
+   pts=[[r.x+dx,r.y+dy],[r.x+r.width-dx,r.y+dy],[r.x+dx,r.y+r.height-dy],[r.x+r.width-dx,r.y+r.height-dy]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]),X=pts.map(q=>q[0]),Y=pts.map(q=>q[1]);
+   R.push([Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)])};
+  const t=g.querySelector('text');
+  if(t){const ch=[...t.textContent];for(let k=0,n=t.getNumberOfChars();k<n;k++)if(!/\s/.test(ch[k]||''))add(t,t.getExtentOfChar(k),.08,.2)}
+  else g.querySelectorAll('g[transform],image').forEach(e=>add(e,e.getBBox(),.14,.14));
+  B.push([+g.dataset.pc,R])})}catch(e){return []}
+ const hit=(a,b)=>a.some(r=>b.some(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])),out=[];
+ for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++)if(hit(B[i][1],B[j][1]))out.push([B[i][0],B[j][0]]);return out}
+let clashO=['',[]];
+function allClashes(){const o=S.view==='f'?'b':'f',c=clashes($('#canvas svg')),L=S.layers.filter(l=>isLive(l)&&pview(S.g,l)===o);
+ if(L.length>1){const key=JSON.stringify([S.g,S.layers.map(l=>L.includes(l)?l:0)]);
+  if(key!==clashO[0]){let h=$('#clashM');if(!h){h=document.createElement('div');h.id='clashM';h.setAttribute('aria-hidden','true');
+   h.style.cssText='position:absolute;left:-9999px;top:0;width:400px;visibility:hidden;pointer-events:none';document.body.append(h)}
+   h.innerHTML=svg(S,o);clashO=[key,clashes(h.firstChild)];h.innerHTML=''}
+  c.push(...clashO[1])}
+ return c}
+const pcRef=l=>l.type==='text'?'"'+pcName(l)+'"':l.type==='draw'?'your handwriting':'the '+MOT[l.motif][0].toLowerCase()+(plOf(l)[8]==='arc'?' garland':'');
 function render(){
  const v=S.view,cs=COLS[GAR[S.g].cols];
  $('#canvas').innerHTML=svg(S,v);zoomTo();
@@ -1346,6 +1374,7 @@ function render(){
  renderEdit()}
  const pr=price();
  const live=S.layers.filter(isLive),M=live.map(meas);
+ const CL=allClashes(),ovl=l=>{const i=S.layers.indexOf(l);return CL.filter(c=>c.includes(i)).map(c=>S.layers[c[0]===i?c[1]:c[0]])};
  let st=0;live.forEach((l,i)=>{st+=(l.type==='text'?stitches([l]):2600*(M[i].n>1?M[i].n*.4:1))*l.scale*l.scale});
  const hr=hrs(st),out=addWork(new Date(),1+Math.min(10,7+Math.floor(hr/6)));
  $('#sumList').innerHTML=`<dt>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)} · ${esc(cn)} · ${S.size}, ${S.fit.toLowerCase()}</dt><dd>${inr(S.base||GAR[S.g].p)}</dd>`+(pr.lines.length?`<dt>Embroidery, ${pr.lines.length} piece${pr.lines.length>1?'s':''}</dt><dd>${fmtM(cv(pr.p)-cv(S.base||GAR[S.g].p))}</dd>`:'');
@@ -1353,16 +1382,18 @@ function render(){
  $('#sumTotal').textContent=inr(pr.p);
  const words=live.filter(l=>l.type==='text');
  $('#proofText').innerHTML=live.length?live.map((l,i)=>{const p=plOf(l),m=M[i],bad=issue(l,m);
-  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(pcName(l))}</b>`}<span>${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='draw'?'We trace your handwriting for thread and send a proof. Satin stitch':l.type==='text'?STY[l.style][0]+(arcWord(l)?', '+arcWord(l):''):MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'+(contrast(l.thread,S.color)<1.5?' (almost the fabric colour, so it will barely show)':'')}${l.type==='text'&&(l.heart||l.quote)?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
+  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>[...w].map(esc).join('&nbsp;')).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(pcName(l))}</b>`}<span>${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='draw'?'We trace your handwriting for thread and send a proof. Satin stitch':l.type==='text'?STY[l.style][0]+(arcWord(l)?', '+arcWord(l):''):MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'+(contrast(l.thread,S.color)<1.5?' (almost the fabric colour, so it will barely show)':'')}${l.type==='text'&&(l.heart||l.quote)?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${ovl(l).length?`<span class="hint bad">Runs into ${ovl(l).map(pcRef).join(' and ')}.${bad?'':' We will suggest a fix before stitching.'}</span>`:''}${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
- const off=live.map((l,i)=>[l,issue(l,M[i])]).filter(([l,b])=>b&&l!==lay());
+ /* every problem shows next to the canvas, the selected piece's too (its note in the panel says why) */
+ const offAll=live.map((l,i)=>[l,issue(l,M[i])]).filter(([,b])=>b),off=offAll.filter(([l])=>l!==lay());
  const dup=S.layers.filter((l,i)=>S.layers.findIndex(x=>x.place===l.place)!==i);
- $('#warn').className='warn'+(off.length||dup.length?' on':'');
- $('#warn').textContent=(dup.length?`Two pieces share the ${plOf(dup[0])[1].toLowerCase()}. Choose another spot for one of them. `:'')+off.map(([l,b])=>`${l.type==='text'?'"'+pcName(l)+'"':pcName(l)} on the ${plOf(l)[1].toLowerCase()} ${b==='small'?'needs bigger letters':'runs past its spot'}.`).join(' ')+(off.length?' Select it to see why.':'')+S.layers.filter(isLive).filter(l=>l.thread&&l.thread!=='mix'&&l.style!=='floral'&&contrast(l.thread,S.color)<1.5).map(l=>` ${l.type==='text'?'"'+pcName(l)+'"':pcName(l)} will barely show: its thread is almost the fabric colour.`).join('');
+ const wt=((dup.length?`Two pieces share the ${plOf(dup[0])[1].toLowerCase()}. Choose another spot for one of them. `:'')+offAll.map(([l,b])=>`${l.type==='text'?'"'+pcName(l)+'"':pcName(l)} on the ${plOf(l)[1].toLowerCase()} ${b==='small'?'needs bigger letters':'runs past its spot'}.`).join(' ')+(off.length?' Select it to see why.':'')+
+  CL.map(([a,b])=>{const r=pcRef(S.layers[a]);return ` ${r[0].toUpperCase()+r.slice(1)} and ${pcRef(S.layers[b])} overlap. Try a smaller size or another spot.`}).join('')+S.layers.filter(isLive).filter(l=>l.thread&&l.thread!=='mix'&&l.style!=='floral'&&contrast(l.thread,S.color)<1.5).map(l=>` ${l.type==='text'?'"'+pcName(l)+'"':pcName(l)} will barely show: its thread is almost the fabric colour.`).join('')).trim();
+ $('#warn').className='warn'+(wt?' on':'');$('#warn').textContent=wt;
  const cur=lay(),cm2=cur&&isLive(cur)?meas(cur):null,fn=$('#fitNote');
  if(fn&&cur){const b=cm2&&issue(cur,cm2),St=STY[cur.style];fn.className='hint'+(b?' bad':'');
   fn.textContent=!cm2?'':b==='small'?`Letters would be ${cm(cm2.h)} tall. As a guide, we stitch ${St[0].toLowerCase()} at ${cm(cm2.min)} or taller. Try fewer letters, a wider spot or a finer stitch.`:b==='wide'?`${cm(cm2.w)} across, wider than this ${cm(cm2.A)} spot. Bring the size down a little.`:sizeTxt(cur,cm2)+'.';
-  const tc=$('#tCount');if(tc&&cm2)tc.textContent=`${cm2.t.length} of about ${cm2.fit} characters fit here`;else if(tc)tc.textContent='';}
+  const tc=$('#tCount'),n=cm2&&cm2.t?cm2.t.length:0;if(tc)tc.textContent=!n?'':n>cm2.fit?`${n} characters; about ${cm2.fit} fit here`:`${n} of about ${cm2.fit} characters fit here${b==='wide'?', at a smaller size':''}`;}
  const sig=JSON.stringify([S.g,S.color,S.size,S.fit,S.layers]);if(sig!==proofSig){proofSig=sig;$('#agree').checked=false}
  $('#addBag').disabled=!$('#agree').checked||!live.length;
  $('#shareOut').hidden=true;
@@ -1391,7 +1422,7 @@ function renderEdit(){
  :`<div><div class="lbl">Thread · ${tfull(l.thread)}</div><div class="swrow">${threads}</div>${tone?'<p class="hint">Close to the fabric colour, so it will read as quiet tone on tone. Pick a lighter or darker thread to make it stand out.</p>':''}</div>`)+
  `<div><label class="f">Size<input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}" aria-describedby="fitNote"></label><p class="hint" id="fitNote" aria-live="polite"></p></div>`;
  const tIn=$('#tIn');
- if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{const cl=tIn.value.replace(NOSTITCH,'');if(cl!==tIn.value){tIn.value=cl;toast('Emoji and symbols cannot be stitched. Try the small heart under Little extras.')}l.text=tIn.value;skipEdit=true;render();skipEdit=false;
+ if(tIn){let before=null;tIn.addEventListener('focus',()=>{before=snap()});tIn.addEventListener('input',()=>{if(before){hist.push(before);if(hist.length>60)hist.shift();fut=[];before=null}const cl=tIn.value.replace(NOSTITCH,'');if(cl!==tIn.value){tIn.value=cl;toast('Emoji and symbols cannot be stitched. Try the small heart under Little extras.')}l.text=tIn.value;skipEdit=true;render();skipEdit=false;
   const b=$('#layers [aria-current=true] .pick span');if(b)b.textContent=l.text||'Empty'})}
  const xd=$('#editBody .xtra:not(.cs)');if(xd)xd.ontoggle=()=>{xOpen=xd.open};const cd=$('#editBody .cs');if(cd)cd.ontoggle=()=>{csOpen=cd.open};
  const h=$('#heart');if(h)h.onchange=()=>commit(()=>{l.heart=h.checked});
@@ -1578,10 +1609,16 @@ $('#redo').onclick=()=>{if(!fut.length)return;hist.push(snap());restore(fut.pop(
 /* zoom centres on the selected piece (small spots get a closer look) and stays there as the design changes */
 /* the piece is moved towards the middle of the view, but never so far that the view runs past the garment's picture */
 function zoomTo(){const c=$('#canvas'),on=c.classList.contains('zoom');if(!on){['--zm','--zx','--zy'].forEach(k=>c.style.removeProperty(k));return}
- const l=lay(),p=l&&pview(S.g,l)===S.view&&plOf(l),z=p&&!p[8]&&p[7]<=90?3:2,px=p?p[3]/400:.5,py=p?p[4]/(S.g==='kurti'?470:450):.4,
+ const on1=l=>l&&isLive(l)&&pview(S.g,l)===S.view,l=on1(lay())?lay():S.layers.find(on1),p=l&&plOf(l),z=p&&!p[8]&&p[7]<=90?3:2,px=p?p[3]/400:.5,py=p?p[4]/(S.g==='kurti'?470:450):.4,
   t=v=>Math.min(0,Math.max(1-z,.5-v*z))*100+'%';
  c.style.setProperty('--zm',z);c.style.setProperty('--zx',t(px));c.style.setProperty('--zy',t(py))}
-$('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentTarget.setAttribute('aria-pressed',on);zoomTo()};
+$('#zoom').onclick=e=>{const b=e.currentTarget,on=$('#canvas').classList.toggle('zoom');b.setAttribute('aria-pressed',on);b.textContent=on?'Zoom out':'Zoom in';zoomTo()};
+/* letters change size when a web font arrives, so the overlap check runs again (the panel is left alone) */
+if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{clashO=['',[]];if($('#pg-design').classList.contains('on')){skipEdit=true;render();skipEdit=false}});
+/* Ctrl or Cmd+Z undoes, with Shift (or Ctrl+Y) redoes, in the studio but not while typing in a field */
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||!$('#pg-design').classList.contains('on')||document.querySelector('dialog[open]'))return;
+ const t=e.target,k=e.key.toLowerCase();if(t.closest&&t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]'))return;
+ const b=k==='z'&&!e.shiftKey?$('#undo'):(k==='z'&&e.shiftKey)||k==='y'?$('#redo'):null;if(b){e.preventDefault();if(!b.disabled)b.click()}});
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
 function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(isLive).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${arcWord(l)?', '+arcWord(l):''}${l.heart?' with heart':''}`:l.type==='draw'?'My handwriting (attached)':MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
@@ -2221,6 +2258,7 @@ function routeHook(page,h){
  if(page==='product'){RV=[h,...RV.filter(i=>i!==h)].slice(0,10);store.set('vp-recent',RV)}else{setStk(false);if(stkIO){stkIO.disconnect();stkIO=null}}
  if(page==='wishlist')renderWish();
  if(page==='matching-sets')renderMS();
+ if(page==='design')render();
  showMoods(false)}
 
 window.addEventListener('hashchange',route);
