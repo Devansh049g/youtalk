@@ -34,6 +34,9 @@ button{cursor:pointer}
 .wrap{max-width:1286px;margin-inline:auto;padding-inline:max(20px,3vw)}
 .small{font-size:13px;color:var(--mute)}
 .lede{color:var(--mute);max-width:62ch;margin-top:12px;font-size:16px}
+.skip{position:fixed;left:12px;top:12px;z-index:300;background:var(--solid);color:var(--onsolid);padding:12px 18px;border-radius:4px;font-weight:700;text-decoration:none;transform:translateY(-200%)}.skip:focus{transform:none}
+h1[tabindex="-1"]:focus{outline:none}
+.cset{margin-top:10px;font-size:15px}
 .ttl{font-family:var(--serif);font-size:clamp(26px,2.6vw,32px);text-align:center;letter-spacing:.04em}
 .sub{text-align:center;font-size:14px;color:var(--mute);margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:4px;border:1px solid currentColor;background:none;text-decoration:none;font-weight:700;font-size:15px;transition:background .25s,color .25s,border-color .25s}
@@ -628,6 +631,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 </style>
 </head>
 <body>
+<a class="skip" href="#content" id="skipA">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
 
 <div class="ann" role="region" aria-label="Announcements"><button id="annP" aria-label="Previous announcement">‹</button><div id="annT"></div><button id="annN" aria-label="Next announcement">›</button><label class="shipto hide-m">Ship to<select data-ship><option value="in">India</option><option value="ae">UAE</option></select></label></div>
@@ -661,7 +665,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
   <div class="band rv"><section class="wrap sect" aria-labelledby="gfH">
     <div class="gf">
       <div class="q">
-        <div><h2 class="left" id="gfH" style="font-size:clamp(28px,3vw,36px)">Find a gift they will keep</h2><p class="small" style="margin-top:8px;font-weight:400">Three taps and we suggest pieces that suit them.</p></div>
+        <div><h2 class="left" id="gfH" style="font-size:clamp(28px,3vw,36px)">Find a gift they will keep</h2><p class="small" style="margin-top:8px;font-weight:400">Three taps and we suggest pieces that suit them. Shopping for two or more? <a href="#matching-sets">Build a matching set</a>.</p></div>
         <div><p>Who is it for?</p><div class="filters" id="gfWho"></div></div>
         <div><p>What is the occasion?</p><div class="filters" id="gfOcc"></div></div>
         <div><p>Your budget</p><div class="filters" id="gfBud"></div></div>
@@ -715,7 +719,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <!-- COLLECTION -->
 <main class="pg" id="pg-collection">
   <div class="wrap">
-    <div class="ch"><h1 id="cTitle"></h1><p class="lede" id="cDesc"></p></div>
+    <div class="ch"><h1 id="cTitle"></h1><p class="lede" id="cDesc"></p><p class="cset" id="cSet">For two or more people? <a href="#matching-sets">Build a matching set</a> and save 10% or more.</p></div>
     <div class="tb">
       <div class="l">
         <select id="fType" aria-label="Type"><option value="">All types</option><option value="hoodie">Hoodies</option><option value="sweat">Sweatshirts</option><option value="tee">Tees</option><option value="shirt">Shirts</option><option value="kurti">Kurtis</option></select>
@@ -1458,7 +1462,7 @@ function renderBag(){
  $('#items').innerHTML=BAG.length?BAG.map((it,i)=>{let th='';
   if(it.img) th=`<img ${pic(it.img)} alt="">`;
   else if(it.st){const st={g:it.st.g,color:it.st.color,layers:it.st.layers||[]};th=svg(st,bestView(st))}
-  return `<div class="it"><div class="th">${th}</div><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small><small style="color:var(--ink);font-weight:700;margin-top:4px">${inr(it.p)}</small></div><button class="tbtn" data-rm="${i}">Remove</button></div>`}).join(''):'<div class="bempty"><p>Your bag is empty. Start with a piece from the shop or design your own.</p><a class="btn solid" href="#all">Browse the shop</a></div>';$('#drawer').classList.toggle('empty',!BAG.length);
+  return `<div class="it"><div class="th">${th}</div><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small><small style="color:var(--ink);font-weight:700;margin-top:4px">${fmtM(lineM(it))}</small></div><button class="tbtn" data-rm="${i}">Remove</button></div>`}).join(''):'<div class="bempty"><p>Your bag is empty. Start with a piece from the shop or design your own.</p><a class="btn solid" href="#all">Browse the shop</a></div>';$('#drawer').classList.toggle('empty',!BAG.length);
  const sub=subM();$('#bagTotal').textContent=fmtM(sub);const inS=SHIP==='in';$('#bagSvRow').hidden=!inS;$('#bagPayL').textContent=inS?'Total paid online':'Total';$('#bagSave').textContent='−'+inr(PAYSAVE);$('#bagPay').textContent=fmtM(Math.max(0,sub-(inS?cv(PAYSAVE):0)));$('#drawer .cod').textContent=inS?'Cash on delivery is available on ready pieces, without the saving. Personalised pieces are paid online, and we stitch once you approve your proof.':'Personalised pieces are paid by card, and we stitch once you approve your proof.';showCO(false);
  bagExtras();
 }
@@ -1469,11 +1473,14 @@ $('#items').addEventListener('click',e=>{if(e.target.closest('a'))openBag(false)
 /* checkout: an honest end state, no payment form in the demo */
 const PAYSAVE=50;
 /* bag subtotal in the shown currency: the sum of the shown line prices */
-const subM=()=>BAG.reduce((a,b)=>a+cv(b.p),0);
+const partsM=pp=>pp.reduce((a,n)=>a+cv(n),0);
+/* one bag line in the shown currency; items with add-ons convert each part, as the product page does */
+const lineM=it=>Array.isArray(it.pp)&&it.pp.length&&it.pp.every(Number.isFinite)?partsM(it.pp):cv(it.p);
+const subM=()=>BAG.reduce((a,b)=>a+lineM(b),0);
 const isPer=it=>it.id?!!(PBY[it.id]&&PBY[it.id].per):!!(it.st&&it.st.layers&&it.st.layers.length);
 function showCO(o){const d=$('#drawer'),c=$('#coSum');if(!o){if(d.classList.contains('co')){d.classList.remove('co');c.hidden=true;$('#bagH').textContent='Your bag'}return}
  const sub=subM();
- c.innerHTML=`<h4 tabindex="-1" id="coH">Order summary</h4><ul>${BAG.map(it=>`<li><span>${esc(it.t)}<small>${esc(it.d)}</small></span><b>${inr(it.p)}</b></li>`).join('')}</ul>
+ c.innerHTML=`<h4 tabindex="-1" id="coH">Order summary</h4><ul>${BAG.map(it=>`<li><span>${esc(it.t)}<small>${esc(it.d)}</small></span><b>${fmtM(lineM(it))}</b></li>`).join('')}</ul>
  <div><div class="tl"><span>Subtotal</span><span>${fmtM(sub)}</span></div>${SHIP==='in'?`<div class="tl sv"><span>Pay online and save</span><span>−${inr(PAYSAVE)}</span></div>`:''}<div class="tl"><span>Shipping${SHIP==='ae'?' to the UAE':''}</span><span>${sub>=freeM()?'Free':'Shown at payment'}</span></div><div class="tl tot"><span>${SHIP==='in'?'Total paid online':'Total'}</span><b class="price">${fmtM(Math.max(0,sub-(SHIP==='in'?cv(PAYSAVE):0)))}</b></div></div>
  ${SHIP==='ae'?`<p class="small">${AED_NOTE}</p>`:''}<p class="note">On the live site, payment happens here (Razorpay or Stripe).${BAG.some(isPer)?' We stitch personalised pieces once you approve your proof.':''}</p>
  <button class="btn" id="coBack">Back to bag</button>`;
@@ -1582,7 +1589,7 @@ const HERO=[['dhaliwal','WEAR WHAT MATTERS','Hand-embroidered pieces, made for o
 $('#hero').innerHTML=HERO.map(([im,h,s,b,l],i)=>`<div class="hs${i?'':' on'}"><img ${pic(im,'100vw')} alt="" ${i?'loading="lazy" fetchpriority="low"':'fetchpriority="high"'}><div class="c"><${i?'h2':'h1'}>${h}</${i?'h2':'h1'}><em><i>${s}</i></em><a href="#${l}">${b}</a></div></div>`).join('')+`<div class="hdots">${HERO.map((_,i)=>`<button data-h="${i}" aria-label="Slide ${i+1}" aria-current="${!i}"></button>`).join('')}</div>`;
 let hi=0;const showHero=i=>{hi=(i+HERO.length)%HERO.length;document.querySelectorAll('.hs').forEach((s,j)=>s.classList.toggle('on',j===hi));document.querySelectorAll('.hdots button').forEach((b,j)=>b.setAttribute('aria-current',j===hi))};
 $('#hero').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)showHero(+b.dataset.h)});
-const still=el=>document.hidden||!$('#pg-home').classList.contains('on')||matchMedia('(prefers-reduced-motion: reduce)').matches||el.matches(':hover,:focus-within');
+const still=el=>document.hidden||!$('#pg-home').classList.contains('on')||matchMedia('(prefers-reduced-motion: reduce)').matches||el.matches(':hover')||(el.matches(':focus-within')&&!document.activeElement.matches('h1'));/* a heading focused after a route change does not pause it */
 setInterval(()=>{if(!still($('#hero')))showHero(hi+1)},6500);
 
 /* hanger rail */
@@ -1627,7 +1634,7 @@ carousel('#ocT','#ocD',1);
 let curColl='all',dense=false;
 function renderColl(){
  const [title,desc,fn]=COLL[curColl];
- $('#cTitle').textContent=title;$('#cDesc').textContent=desc;
+ $('#cTitle').textContent=title;$('#cDesc').textContent=desc;$('#cSet').hidden=curColl==='brand-store';
  const ty=$('#fType').value,pr=$('#fPrice').value,so=$('#fSort').value;
  let L=PRODUCTS.filter(fn).filter(x=>!ty||x.ty===ty);
  if(pr){const [a,b]=BUD[SHIP];L=L.filter(x=>{const v=cv(x.p);return pr==='lo'?v<a:pr==='mid'?v>=a&&v<b:v>=b})}
@@ -1692,8 +1699,9 @@ function renderProduct(x){
  let pvT;const live=()=>{const h=$('#pdNameH'),bad=nameIssue(nm());if(h){h.textContent=bad||PROOF;h.style.color=bad?'#a12a2a':''}
   clearTimeout(pvT);pvT=setTimeout(()=>{if(!T)return;const last=media.length-1;$('#gMain').innerHTML=`<div class="sv">${prev()}</div>`;document.querySelectorAll('#gThumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===last));const tb=document.querySelector(`#gThumbs [data-m="${last}"]`);if(tb)tb.innerHTML=prev()},250)};
  const line=()=>{const i=$('#pdLine');return i?i.value.trim():''};
- const extra=()=>(line()?350:0)+($('#pdGift').checked&&$('#pdBox').checked?199:0);
- const upd=()=>{const tot=x.p+extra();$('#pdAdd').textContent='Add to bag · '+inr(tot);$('#stkP').textContent=inr(tot)+' · Size '+pdSize;
+ /* rupee parts: the base and each add-on. The shown total is the sum of the shown parts, so AED labels add up */
+ const parts=()=>[x.p,line()?350:0,$('#pdGift').checked&&$('#pdBox').checked?199:0].filter(Boolean);
+ const upd=()=>{const tot=fmtM(partsM(parts()));$('#pdAdd').textContent='Add to bag · '+tot;$('#stkP').textContent=tot+' · Size '+pdSize;
   if(T){const st=stitches(T.L,nm());$('#pdMeta').innerHTML=`<span>About <b>${st.toLocaleString('en-IN')}</b> stitches</span><span>About <b>${hrs(st)} hours</b> by hand</span>`}};
  pdUpd=upd;
  $('#pdSz').onclick=e=>{const b=e.target.closest('[data-sz]');if(!b)return;pdSize=b.dataset.sz;store.set('vp-size',pdSize);document.querySelectorAll('#pdSz button').forEach(c=>c.setAttribute('aria-pressed',c===b));upd()};
@@ -1703,7 +1711,7 @@ function renderProduct(x){
  $('#pdAdd').onclick=()=>{if($('#pdName')&&!nm()){toast('Add the name or words to embroider');$('#pdName').focus();return}
   if($('#pdName')&&nameIssue(nm())){live();$('#pdName').focus();toast('Check the name before adding');return}
   const note=$('#pdNote')?$('#pdNote').value.trim():'',g=$('#pdGift').checked,gn=$('#pdGN').value.trim();
-  addBag({id:x.id,t:bagT(x),d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note&&'Note: '+note,g&&('Gift'+($('#pdBox').checked?', wrapped':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:x.p+extra(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
+  addBag({id:x.id,t:bagT(x),d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note&&'Note: '+note,g&&('Gift'+($('#pdBox').checked?', wrapped':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:parts().reduce((a,n)=>a+n,0),pp:parts(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
  $('#pdEdit').onclick=()=>{
   if(x.brand){commit(()=>{S.g='hoodie';S.color=x.st.color;S.brand=x.brand;S.base=x.p;S.view='f';S.size=pdSize;S.layers=[];S.sel=0;fixPlaces()});go('design');toast(x.brand+' hoodie loaded. Add your text or a motif.');return}
   commit(()=>{const T=TPL[x.t];S.g=T.g;S.color=T.c;S.brand='';S.base=0;S.layers=T.L.map(mk);S.sel=0;S.size=pdSize;S.view=pview(T.g,S.layers[0]);
@@ -1766,8 +1774,13 @@ const POL={shipping:['Shipping info',()=>'Ready pieces ship within 2 to 3 workin
  privacy:['Privacy','Names, photos and stories you share for custom work are used only to make your piece, and are never shared or used in marketing without your permission.']};
 
 /* router */
-const polShow=h=>{const t=POL[h][1];$('#polBody').innerHTML=`<h1>${POL[h][0]}</h1><p>${typeof t==='function'?t():t}</p><p class="small">Sample policy text.</p>`};
+const polShow=h=>{const t=POL[h][1];$('#polBody').innerHTML=`<h1 tabindex="-1" id="h-policy">${POL[h][0]}</h1><p>${typeof t==='function'?t():t}</p><p class="small">Sample policy text.</p>`};
 function go(h){if(location.hash.slice(1)===h)route(true);else location.hash=h}
+/* the page's main heading: focus lands here after a route change, and it names the tab */
+const pageH=page=>{const pg=$('#pg-'+page);if(!pg)return null;const h=page==='home'?$('#hero h1'):pg.querySelector('h1');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');if(!h.id)h.id='h-'+page;$('#skipA').href='#'+h.id}return h};
+const setTitle=(page,h)=>{const t=page==='home'?'':(h&&h.textContent.trim())||'';document.title=t?t+' · VARJO_PRIVÉ':'VARJO_PRIVÉ · Wear what matters'};
+let routed=false;
+$('#skipA').onclick=e=>{e.preventDefault();const h=pageH(document.body.dataset.pg||'home');if(!h)return;if(document.body.dataset.pg==='home')showHero(0);h.focus()};
 /* scroll memory: each history entry gets a key; back and forward return to where you were */
 const POS={};let posKey=null,posN=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -1789,6 +1802,9 @@ function route(fresh){
  const navKey=page==='product'?PBY[h].c:h;
  document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===navKey)),document.querySelectorAll('[data-nav][aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
  const y=back?POS[posKey]:0;window.scrollTo(0,y);if(y)requestAnimationFrame(()=>window.scrollTo(0,y));
+ const hd=pageH(page);setTitle(page,hd);
+ if(routed&&hd){if(page==='home')showHero(0);hd.focus({preventScroll:true})}
+ routed=true;
 }
 
 /* ================= v4: deeper shopping features ================= */
