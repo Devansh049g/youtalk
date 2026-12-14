@@ -938,8 +938,8 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
   </div>
   <div class="dfoot">
     <div class="tl"><span>Subtotal</span><span id="bagTotal"></span></div>
-    <div class="tl sv"><span>Pay online and save</span><span id="bagSave"></span></div>
-    <div class="tl tot"><span>Total paid online</span><b class="price" id="bagPay"></b></div>
+    <div class="tl sv" id="bagSvRow"><span>Pay online and save</span><span id="bagSave"></span></div>
+    <div class="tl tot"><span id="bagPayL">Total paid online</span><b class="price" id="bagPay"></b></div>
     <p class="small cod">Cash on delivery is available on ready pieces, without the saving. Personalised pieces are paid online, and we stitch once you approve your proof.</p>
     <button class="btn solid" style="width:100%" id="checkout">Checkout</button>
   </div>
@@ -990,7 +990,7 @@ const freeTx=()=>SHIP==='ae'?`Free shipping to the UAE on orders over ${fmtM(FRE
 const AED_NOTE='Sample AED prices. We confirm the final amount before you pay.';
 /* budget edges in each currency; a piece falls in a bucket by the price the shopper sees */
 const BUD={in:[3000,4000],ae:[135,180]};
-const bud=x=>{const v=cv(x.p),[a,b]=BUD[SHIP];return v<a?'lo':v<=b?'mid':'hi'};
+const bud=x=>{const v=cv(x.p),[a,b]=BUD[SHIP];return v<a?'lo':v<b?'mid':'hi'};
 /* photos: each has a 600px copy (img/name-600.jpg). pic(name) gives the small copy for thumbs and cards;
    pic(name,sizes) lets the browser choose between the copy and the original. Width and height stop layout shift. */
 const IMW={'daisy-shirt':[1023,1103],dhaliwal:[1050,1400],dhillon:[1100,1349],'garland-tee':[911,954],quote:[787,1400],toor:[1400,1050],'tulip-chest':[787,1400],'tulip-quote':[787,1400]};
@@ -1214,9 +1214,11 @@ function fixPlaces(old){const G=PL[S.g],fits=(l,p)=>l.type==='motif'||!p[8],has=
  S.layers.forEach(l=>{if(has(l))return;const o=(old&&PL[old]||[]).find(p=>p[0]===l.place),can=G.filter(p=>fits(l,p)),free=can.filter(p=>!used.includes(p[0]));
   const sc=p=>o?(!!p[8]!==!!o[8])*1e3+(p[2]!==o[2])*100+Math.abs(wd(p,S.g)-wd(o,old)):0;l.place=(free.sort((a,b)=>sc(a)-sc(b))[0]||can[0])[0];used.push(l.place)});
  const cs=COLS[GAR[S.g].cols];if(!cs.find(c=>c[1]===S.color)) S.color=cs[0][1]}
+/* sample stitch prices per piece; garment bases end in 90, so totals do too */
+const STITCH={floral:1500,knot:1000,hand:600,sig:500},CLEAN=400;
 function cost(l){const p=plOf(l);
- if(l.type!=='motif'){if(!isLive(l))return 0;const c=l.type==='draw'?899:{floral:1499,knot:999,hand:599,sig:499}[l.style]||349;return p[0]==='back'?Math.round(c*1.4):c}
- if(p[8])return 1299;return {tulips:699,rose:699,daisy:399}[l.motif]||299}
+ if(l.type!=='motif'){if(!isLive(l))return 0;const c=l.type==='draw'?900:STITCH[l.style]||CLEAN;return p[0]==='back'?Math.round(c*1.4/100)*100:c}
+ if(p[8])return 1300;return {tulips:700,rose:700,daisy:400}[l.motif]||300}
 function price(){let p=S.base||GAR[S.g].p;const lines=S.layers.map(l=>[(l.type==='text'?'"'+l.text.trim()+'" · '+STY[l.style][0]:pcName(l))+' · '+plOf(l)[1],cost(l)]).filter(x=>x[1]);lines.forEach(x=>p+=x[1]);return {p,lines}}
 let skipEdit=false,proofSig='',xOpen=false,csOpen=false;
 function render(){
@@ -1243,7 +1245,7 @@ function render(){
  $('#sumTotal').textContent=inr(pr.p);
  const words=live.filter(l=>l.type==='text');
  $('#proofText').innerHTML=live.length?live.map((l,i)=>{const p=plOf(l),m=M[i],bad=issue(l,m);
-  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(pcName(l))}</b>`}<span>${inr(cost(l))} · ${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='draw'?'We trace your handwriting for thread and send a proof. Satin stitch':l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.type==='text'&&(l.heart||l.quote)?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
+  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(pcName(l))}</b>`}<span>${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='draw'?'We trace your handwriting for thread and send a proof. Satin stitch':l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.type==='text'&&(l.heart||l.quote)?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
  const off=live.map((l,i)=>[l,issue(l,M[i])]).filter(([l,b])=>b&&l!==lay());
  const dup=S.layers.filter((l,i)=>S.layers.findIndex(x=>x.place===l.place)!==i);
@@ -1370,7 +1372,7 @@ $('#toStudio').onclick=()=>{go('contact');sendDesign()};
 const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
-const packD=()=>b64e(JSON.stringify({g:S.g,c:S.color,z:S.size,f:S.fit,L:S.layers.filter(l=>l.type!=='draw').map(l=>l.type==='motif'?{t:'m',m:l.motif,p:l.place,h:l.thread,s:l.scale}:{t:'x',x:l.text,y:l.style,a:l.pal,k:l.heart?1:0,q:l.quote?1:0,p:l.place,h:l.thread,s:l.scale})}));
+const packD=()=>b64e(JSON.stringify({b:S.brand||undefined,g:S.g,c:S.color,z:S.size,f:S.fit,L:S.layers.filter(l=>l.type!=='draw').map(l=>l.type==='motif'?{t:'m',m:l.motif,p:l.place,h:l.thread,s:l.scale}:{t:'x',x:l.text,y:l.style,a:l.pal,k:l.heart?1:0,q:l.quote?1:0,p:l.place,h:l.thread,s:l.scale})}));
 /* every field is checked against the studio's own lists; anything unknown is dropped or set back to a default */
 function unpackD(t){let d;try{if(typeof t!=='string'||t.length>4000)return null;d=JSON.parse(b64d(t))}catch(e){return null}
  if(!d||typeof d!=='object'||!own(GAR,d.g))return null;
@@ -1384,6 +1386,7 @@ function unpackD(t){let d;try{if(typeof t!=='string'||t.length>4000)return null;
   const fits=p=>mo||!p[8],used=out.layers.map(o=>o.place);
   l.place=(PL[g].find(p=>p[0]===x.p&&fits(p))||PL[g].find(p=>fits(p)&&!used.includes(p[0]))||PL[g].find(fits))[0];
   out.layers.push(l)});
+ const bp=typeof d.b==='string'&&g==='hoodie'&&PRODUCTS.find(x=>x.brand===d.b);if(bp){out.brand=bp.brand;out.base=bp.p;out.color=bp.st.color}
  if(out.layers.length)out.view=pview(g,out.layers[0]);return out}
 function loadShared(t){const d=unpackD(t);try{history.replaceState(history.state,'','#design')}catch(e){}
  if(!d){toast('This design link could not be opened.');return}
@@ -1446,7 +1449,7 @@ function renderBag(){
   if(it.img) th=`<img ${pic(it.img)} alt="">`;
   else if(it.st){const st={g:it.st.g,color:it.st.color,layers:it.st.layers||[]};th=svg(st,bestView(st))}
   return `<div class="it"><div class="th">${th}</div><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small><small style="color:var(--ink);font-weight:700;margin-top:4px">${inr(it.p)}</small></div><button class="tbtn" data-rm="${i}">Remove</button></div>`}).join(''):'<div class="bempty"><p>Your bag is empty. Start with a piece from the shop or design your own.</p><a class="btn solid" href="#all">Browse the shop</a></div>';$('#drawer').classList.toggle('empty',!BAG.length);
- const sub=subM();$('#bagTotal').textContent=fmtM(sub);$('#bagSave').textContent='−'+inr(PAYSAVE);$('#bagPay').textContent=fmtM(Math.max(0,sub-cv(PAYSAVE)));showCO(false);
+ const sub=subM();$('#bagTotal').textContent=fmtM(sub);const inS=SHIP==='in';$('#bagSvRow').hidden=!inS;$('#bagPayL').textContent=inS?'Total paid online':'Total';$('#bagSave').textContent='−'+inr(PAYSAVE);$('#bagPay').textContent=fmtM(Math.max(0,sub-(inS?cv(PAYSAVE):0)));$('#drawer .cod').textContent=inS?'Cash on delivery is available on ready pieces, without the saving. Personalised pieces are paid online, and we stitch once you approve your proof.':'Personalised pieces are paid by card, and we stitch once you approve your proof.';showCO(false);
  bagExtras();
 }
 let bagRet=null,bagAt=0;const openBag=o=>{const d=$('#drawer'),was=d.classList.contains('on');if(o&&!was)bagAt=Date.now();d.classList.toggle('on',o);$('#scrim').classList.toggle('on',o);
@@ -1461,7 +1464,7 @@ const isPer=it=>it.id?!!(PBY[it.id]&&PBY[it.id].per):!!(it.st&&it.st.layers&&it.
 function showCO(o){const d=$('#drawer'),c=$('#coSum');if(!o){if(d.classList.contains('co')){d.classList.remove('co');c.hidden=true;$('#bagH').textContent='Your bag'}return}
  const sub=subM();
  c.innerHTML=`<h4 tabindex="-1" id="coH">Order summary</h4><ul>${BAG.map(it=>`<li><span>${esc(it.t)}<small>${esc(it.d)}</small></span><b>${inr(it.p)}</b></li>`).join('')}</ul>
- <div><div class="tl"><span>Subtotal</span><span>${fmtM(sub)}</span></div><div class="tl sv"><span>Pay online and save</span><span>−${inr(PAYSAVE)}</span></div><div class="tl"><span>Shipping${SHIP==='ae'?' to the UAE':''}</span><span>${sub>=freeM()?'Free':'Shown at payment'}</span></div><div class="tl tot"><span>Total paid online</span><b class="price">${fmtM(Math.max(0,sub-cv(PAYSAVE)))}</b></div></div>
+ <div><div class="tl"><span>Subtotal</span><span>${fmtM(sub)}</span></div>${SHIP==='in'?`<div class="tl sv"><span>Pay online and save</span><span>−${inr(PAYSAVE)}</span></div>`:''}<div class="tl"><span>Shipping${SHIP==='ae'?' to the UAE':''}</span><span>${sub>=freeM()?'Free':'Shown at payment'}</span></div><div class="tl tot"><span>${SHIP==='in'?'Total paid online':'Total'}</span><b class="price">${fmtM(Math.max(0,sub-(SHIP==='in'?cv(PAYSAVE):0)))}</b></div></div>
  ${SHIP==='ae'?`<p class="small">${AED_NOTE}</p>`:''}<p class="note">On the live site, payment happens here (Razorpay or Stripe).${BAG.some(isPer)?' We stitch personalised pieces once you approve your proof.':''}</p>
  <button class="btn" id="coBack">Back to bag</button>`;
  d.classList.add('co');c.hidden=false;$('#bagH').textContent='Checkout';$('#coBack').onclick=()=>{showCO(false);$('#checkout').focus()};setTimeout(()=>$('#coH').focus(),30)}
@@ -1515,6 +1518,7 @@ const tState=t=>{const T=TPL[t];return {g:T.g,color:T.c,layers:T.L.map(mk)}};
 const TI=n=>TPL.findIndex(t=>t.n===n);
 
 /* products: id, name, collection, garment type, price, compare, photos, template, personalised, tags */
+/* p: is a starting value; designs built from a template get the studio total below */
 const PRODUCTS=[
  {id:'floral-surname-hoodie',n:'Dhillon floral surname hoodie',c:'hoodies',ty:'hoodie',p:4490,img:['dhillon'],t:0,per:1,tg:['her','him'],best:1,d:'Your surname, every letter filled by hand with tiny roses, daisies and leaves in the Rose garden palette, with a signature on the cuff.'},
  {id:'rosebud-surname-hoodie',n:'Dhaliwal rosebud surname hoodie',c:'hoodies',ty:'hoodie',p:4990,img:['dhaliwal'],t:1,per:1,tg:['him','her'],best:1,d:'Burgundy French-knot letters scattered with pink roses, green leaves and tiny pearls on heavy black fleece.'},
@@ -1623,7 +1627,7 @@ function renderColl(){
  $('#cGrid').innerHTML=L.map(card).join('')||'<p class="empty">Nothing matches these filters.</p>';
 }
 /* price filter options in the shown currency; the chosen bucket stays chosen when the currency changes */
-const priceOpts=()=>{const [a,b]=BUD[SHIP],f=$('#fPrice'),v=f.value;f.innerHTML=`<option value="">Price</option><option value="lo">Under ${fmtM(a)}</option><option value="mid">${fmtM(a)} to ${fmtM(SHIP==='ae'?b:b-1)}</option><option value="hi">${fmtM(b)} and above</option>`;f.value=v};
+const priceOpts=()=>{const [a,b]=BUD[SHIP],f=$('#fPrice'),v=f.value;f.innerHTML=`<option value="">Price</option><option value="lo">Under ${fmtM(a)}</option><option value="mid">${fmtM(a)} to ${fmtM(SHIP==='ae'?b-5:b-1)}</option><option value="hi">${fmtM(b)} and above</option>`;f.value=v};
 priceOpts();
 ['#fType','#fPrice','#fSort'].forEach(s=>$(s).addEventListener('change',renderColl));
 $('#gBig').onclick=()=>{dense=false;$('#gBig').setAttribute('aria-pressed',true);$('#gSmall').setAttribute('aria-pressed',false);renderColl()};
@@ -1867,7 +1871,7 @@ function bagExtras(){const sub=subM(),fr=freeM(),left=fr-sub,to=SHIP==='ae'?' to
 /* ---- gift finder ---- */
 const GW=[['her','For her'],['him','For him'],['two','For two'],['me','For me']];
 const GO=[['bday','Birthday'],['wed','Wedding or anniversary'],['fest','Festive'],['any','Just because']];
-const GB=()=>{const [a,b]=BUD[SHIP];return [['all','Any budget'],['lo','Under '+fmtM(a)],['mid',fmtM(a)+' to '+fmtM(b)],['hi',fmtM(b)+' and up']]};
+const GB=()=>{const [a,b]=BUD[SHIP];return [['all','Any budget'],['lo','Under '+fmtM(a)],['mid',fmtM(a)+' to '+fmtM(SHIP==='ae'?b-5:b-1)],['hi',fmtM(b)+' and up']]};
 let gf={who:'her',occ:'bday',bud:'all'};
 const WHY={bday:'A name or a few words they love, stitched so it lasts longer than the cake.',wed:'Names, surnames and dates make keepsakes for weddings and anniversaries.',fest:'Kurtis and florals in festive colours, ready for the family photo.',any:'Small, quiet pieces for no reason at all.'};
 function renderGF(){
@@ -1888,14 +1892,14 @@ renderGF();
 {const st=tState(0),v=bestView(st),plain={g:st.g,color:st.color,layers:[]};
  $('#baw').innerHTML=`<div class="l">${svg(plain,v)}</div><div class="l top">${svg(st,v)}</div><div class="bar"></div><span class="cap" style="left:12px">Stitched</span><span class="cap" style="right:12px">Plain</span><input type="range" min="0" max="100" value="55" aria-label="Compare the plain hoodie with the embroidered one">`;
  const r=$('#baw input'),set=()=>$('#baw').style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set()}
-const TIERS=[['Satin stitch','serif','Smooth, bold letters in one colour'],['Handwriting','hand','Your own handwriting, redrawn for thread'],['French knots','knot','Raised, textured letters, knot by knot'],['Floral fill','floral','Every letter filled with tiny flowers']];
-$('#tiers2').innerHTML=TIERS.map(([n,k,d])=>{const c={floral:1499,knot:999,hand:599,sig:499}[k]||349;return `<div><b>${n}</b><span>${d}</span><em>${pm(c)} · about ${hrs(stitches([{text:'Meher',style:k}]))} hours</em></div>`}).join('');
+const TIERS=[['Satin stitch','serif','Smooth, bold letters in one colour'],['Handwriting','hand','Letters in a relaxed handwritten style'],['French knots','knot','Raised, textured letters, knot by knot'],['Floral fill','floral','Every letter filled with tiny flowers']];
+$('#tiers2').innerHTML=TIERS.map(([n,k,d])=>{const c=STITCH[k]||CLEAN;return `<div><b>${n}</b><span>${d}</span><em>${pm(c)} · about ${hrs(stitches([{text:'Meher',style:k}]))} hours</em></div>`}).join('');
 
 /* ---- matching sets ---- */
 const MSP=PRODUCTS.filter(x=>x.c!=='brand-store');
 let MSR=store.get('vp-set',null)||[{id:'floral-surname-hoodie',name:'',size:'M'},{id:'festive-rose-kurti',name:'',size:'S'}];
 const msOff=()=>MSR.length>=3?.15:.10;
-function msTot(){const sum=MSR.reduce((a,r)=>a+cv((PBY[r.id]||MSP[0]).p),0);$('#msTot').textContent=fmtM(MSR.reduce((a,r)=>a+cv(Math.round((PBY[r.id]||MSP[0]).p*(1-msOff()))),0));$('#msWas').textContent=fmtM(sum);
+function msTot(){const sum=MSR.reduce((a,r)=>a+cv((PBY[r.id]||MSP[0]).p),0);$('#msTot').textContent=fmtM(MSR.reduce((a,r)=>a+cv(Math.round((PBY[r.id]||MSP[0]).p*(1-msOff())/10)*10),0));$('#msWas').textContent=fmtM(sum);
  $('#msNote').textContent=`${MSR.length} pieces · ${Math.round(msOff()*100)}% set saving`;$('#msAdd').disabled=MSR.length>=4;store.set('vp-set',MSR)}
 function renderMS(){$('#msRows').innerHTML=MSR.map((r,i)=>{const x=PBY[r.id]||MSP[0];return `<div class="msr"><div class="th">${thumb(x)}</div>
  <label class="fld">Piece ${i+1}<select data-i="${i}" data-k="id">${MSP.map(y=>`<option value="${y.id}"${y.id===x.id?' selected':''}>${esc(y.n)} · ${inr(y.p)}</option>`).join('')}</select></label>
@@ -1908,10 +1912,10 @@ $('#msRows').addEventListener('click',e=>{const b=e.target.closest('[data-rmr]')
 $('#msAdd').onclick=()=>{if(MSR.length<4){MSR.push({id:'tulip-pair-hoodie',name:'',size:'M'});renderMS()}};
 $('#msBag').onclick=()=>{const miss=MSR.findIndex(r=>(PBY[r.id]||MSP[0]).per&&!r.name.trim());
  if(miss>=0){toast('Add a name for piece '+(miss+1));const f=document.querySelectorAll('#msRows input')[miss];if(f)f.focus();return}
- const off=msOff(),n=MSR.length,gid=Date.now();MSR.forEach(r=>{const x=PBY[r.id]||MSP[0],nt=r.name.trim(),dd=[x.per?'Embroider: '+nt:nt&&'Note: '+nt,'Size '+r.size].filter(Boolean).join(' · ');BAG.push({id:x.id,set:gid,base:x.p,dd,t:bagT(x),d:`Matching set of ${n} · `+dd,p:Math.round(x.p*(1-off)),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})});
+ const off=msOff(),n=MSR.length,gid=Date.now();MSR.forEach(r=>{const x=PBY[r.id]||MSP[0],nt=r.name.trim(),dd=[x.per?'Embroider: '+nt:nt&&'Note: '+nt,'Size '+r.size].filter(Boolean).join(' · ');BAG.push({id:x.id,set:gid,base:x.p,dd,t:bagT(x),d:`Matching set of ${n} · `+dd,p:Math.round(x.p*(1-off)/10)*10,img:x.img?x.img[0]:null,st:x.img?null:pst(x)})});
  store.set('vp-bag2',BAG);renderBag();openBag(true)};
 function repriceSets(){const G={};BAG.forEach(b=>{if(b.set)(G[b.set]=G[b.set]||[]).push(b)});
- Object.values(G).forEach(L=>{const n=L.length,off=n>=3?.15:n===2?.10:0;L.forEach(b=>{b.p=Math.round(b.base*(1-off));b.d=(n>1?`Matching set of ${n} · `:'')+b.dd;if(n<2){delete b.set}})})}
+ Object.values(G).forEach(L=>{const n=L.length,off=n>=3?.15:n===2?.10:0;L.forEach(b=>{b.p=Math.round(b.base*(1-off)/10)*10;b.d=(n>1?`Matching set of ${n} · `:'')+b.dd;if(n<2){delete b.set}})})}
 
 /* ---- backdrop moods ---- */
 const MOODS=[['white','White',['#ffffff','#fcf6f3','#6b2c3a']],['oat','Oat & linen',['#f7f1e8','#f2dcd5','#6b2c3a']],['blush','Blush clay',['#fbf0eb','#efd2c8','#7a3446']],['sage','Sage garden',['#f1f3e9','#d8e2c9','#3f5a3a']],['peach','Peach silk',['#fbeee3','#f8d9c6','#8a3d22']],['rose','Rose & wine',['#f8edee','#ecd0d6','#5b2333']],['cocoa','Cocoa night',['#3a2a20','#4d3029','#e3a98a']]];
