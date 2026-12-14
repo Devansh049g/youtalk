@@ -428,7 +428,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .bempty p{color:var(--mute)}
 .drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
 .drawer header h3{font-size:28px}
-.items{flex:1;overflow-y:auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
+.bscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}.items{padding:12px 20px;display:grid;gap:12px;align-content:start}
 .it{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
 .it .th{background:var(--tile);border-radius:4px;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center}
 .it .th img{width:100%;height:100%;object-fit:cover}
@@ -917,8 +917,10 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <aside class="drawer" id="drawer" aria-label="Your bag">
   <header><h3 id="bagH">Your bag</h3><button class="tbtn" id="bagClose">Close</button></header>
   <div class="ship" id="ship"></div>
+  <div class="bscroll">
   <div class="items" id="items"></div>
   <div class="ups" id="ups" style="padding:0 20px 12px"></div>
+  </div>
   <div class="dfoot">
     <div class="tl"><span>Subtotal</span><span id="bagTotal"></span></div>
     <div class="tl sv"><span>Pay online and save</span><span>−₹50</span></div>
@@ -1133,7 +1135,7 @@ function commit(fn){hist.push(snap());if(hist.length>60)hist.shift();fut=[];cons
 const lay=()=>S.layers[S.sel]||S.layers[0];
 /* anything but letters, digits, spaces and everyday punctuation cannot be stitched (emoji, ★, ✿) */
 const NOSTITCH=/[^\p{L}\p{M}\p{N}\s.,!?'"‘’“”&@#()\-:;\/+]/gu;
-const pcName=l=>l.type==='text'?l.text.trim():l.type==='draw'?'Your handwriting':MOT[l.motif][0];
+const pcName=l=>l.type==='text'?l.text.trim():l.type==='draw'?(D=>'Your handwriting'+(D.length>1?' '+(D.indexOf(l)+1):''))(S.layers.filter(x=>x.type==='draw')):MOT[l.motif][0];
 const isLive=l=>l.type!=='text'||l.text.trim();
 const plOf=l=>PL[S.g].find(p=>p[0]===l.place)||PL[S.g][0];
 const plName=p=>p[1]+(p[2]==='b'&&!/back/i.test(p[1])?' (back)':'');
@@ -1213,7 +1215,7 @@ function render(){
  $('#sumTotal').textContent=inr(pr.p);
  const words=live.filter(l=>l.type==='text');
  $('#proofText').innerHTML=live.length?live.map((l,i)=>{const p=plOf(l),m=M[i],bad=issue(l,m);
-  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(pcName(l))}</b>`}<span>${inr(cost(l))} · ${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='draw'?'We trace your handwriting for thread and send a proof. Satin stitch':l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.heart||l.quote?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
+  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(pcName(l))}</b>`}<span>${inr(cost(l))} · ${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='draw'?'We trace your handwriting for thread and send a proof. Satin stitch':l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.type==='text'&&(l.heart||l.quote)?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
  const off=live.map((l,i)=>[l,issue(l,M[i])]).filter(([l,b])=>b&&l!==lay());
  const dup=S.layers.filter((l,i)=>S.layers.findIndex(x=>x.place===l.place)!==i);
@@ -1304,7 +1306,7 @@ $('#drawIn').addEventListener('change',e=>{const f=e.target.files[0],to=drawTo;e
  im.onload=()=>{URL.revokeObjectURL(u);const r=inkImage(im);if(!r){toast('We could not find any lines. Try dark pen on white paper.');return}
   const th=contrast(S.color,'#1b1a19')>3?'#1b1a19':'#f7f3ea';
   commit(()=>{const l=to&&S.layers.includes(to)?to:null;
-   if(l){Object.assign(l,r,{type:'draw'});if(!THREADS.some(t=>t[1]===l.thread))l.thread=th}
+   if(l){Object.assign(l,r,{type:'draw',heart:false,quote:false});if(!THREADS.some(t=>t[1]===l.thread))l.thread=th}
    else if(S.layers.length<3){const p=freeSpot('draw');S.layers.push(mk({type:'draw',...r,thread:th,place:p[0]}));S.sel=S.layers.length-1;S.view=p[2]}
    S.view=pview(S.g,lay())});
   if(!(store.get('vp-design2',{}).layers||[]).some(l=>l.img===r.img))toast('This browser is out of space, so your handwriting stays only until you leave the page.')};
@@ -1318,7 +1320,7 @@ $('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentT
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
 function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(isLive).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:l.type==='draw'?'My handwriting (attached)':MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
-$('#addBag').onclick=()=>{const pr=price(),cn=(COLS[GAR[S.g].cols].find(c=>c[1]===S.color)||[''])[0];addBag({t:(S.brand?S.brand+' ':'Custom ')+GAR[S.g].n.toLowerCase()+(cn?', '+cn.toLowerCase():''),d:S.layers.filter(isLive).map(l=>pcName(l)+' on '+plOf(l)[1].toLowerCase()).join(', ')+' · Size '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true;bagRet=$('#agree')};
+$('#addBag').onclick=()=>{const pr=price(),cn=(COLS[GAR[S.g].cols].find(c=>c[1]===S.color)||[''])[0];addBag({t:(S.brand?S.brand+' ':'Custom ')+GAR[S.g].n.toLowerCase()+(cn?', '+cn.toLowerCase():''),d:S.layers.filter(isLive).map((l,i)=>(i&&l.type==='draw'?pcName(l).replace(/^Your/,'your'):pcName(l))+' on '+plOf(l)[1].toLowerCase()).join(', ')+' · Size '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true;bagRet=$('#agree')};
 $('#toStudio').onclick=()=>{go('contact');sendDesign()};
 /* mini preview on phones, while the full preview is scrolled away */
 let miniOn=false,cvIn=true,actIn=false;const stepIn=new Map();
@@ -1422,8 +1424,11 @@ const SL=['10:30','11:15','12:00','14:30','15:15','16:00','17:30','18:15'];
 $('#slots').innerHTML=SL.map((s,i)=>`<button type="button" aria-pressed="false" data-s="${i}">${s}</button>`).join('');
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;slot=+b.dataset.s;[...$('#slots').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===slot))});
 /* India +91 or no code: 10 digits; UAE +971: 9 digits; not all zeros */
-const phoneOK=v=>{v=v.trim();const d=v.replace(/\D/g,''),cc=v[0]!=='+'?'':d.startsWith('971')?'971':d.startsWith('91')?'91':'',loc=d.slice(cc.length);
- return /^[+\d][\d\s-]{6,15}$/.test(v)&&loc.length>=(cc==='971'?9:cc||v[0]!=='+'?10:7)&&/[1-9]/.test(loc)};
+/* India: 10 digits after +91 (or bare, a leading 0 allowed). UAE: 9 digits after +971, or 05x… locally. Other +codes: 7 to 13 digits. */
+const phoneOK=v=>{v=v.trim();if(!/^\+?[\d\s().-]{7,22}$/.test(v))return false;const d=v.replace(/\D/g,'');let loc,ok;
+ if(v[0]==='+'){if(d.startsWith('971')){loc=d.slice(3);ok=loc.length===9}else if(d.startsWith('91')){loc=d.slice(2);ok=loc.length===10}else{loc=d;ok=d.length>=7&&d.length<=13}}
+ else{loc=d.replace(/^0/,'');ok=loc.length===10||/^5\d{8}$/.test(loc)}
+ return ok&&/[1-9]/.test(loc)};
 $('#book').addEventListener('submit',e=>{e.preventDefault();const ok=$('#bOk');
  ok.textContent=slot<0?'Choose a time first.':!phoneOK($('#bPhone').value)?'Enter a WhatsApp number with country code, like +91 98765 43210.':`Held on this page: ${WHAT[what].toLowerCase()} call, ${dayTxt} at ${SL[slot]} for ${$('#bName').value.trim()}. On the live site this request goes to the studio, which confirms on WhatsApp.`;ok.classList.add('on')});
 $('#news').addEventListener('submit',e=>{e.preventDefault();toast($('#newsIn').value.includes('@')?'Thanks. Sign-up connects to your mailing list at launch.':'Enter an email address')});
