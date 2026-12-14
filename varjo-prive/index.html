@@ -75,6 +75,18 @@ body:not([data-pg])>.ft{display:none}
 @media(max-width:1279px){.nav{display:none}.only-m{display:grid}.hd .in{grid-template-columns:minmax(0,1fr) auto;padding-inline:8px}.logo{font-size:1.3125rem;margin-left:6px}.icons .hide-m{display:none}}
 @media(min-width:601px) and (max-width:1279px){.hd .in{position:relative;padding-inline:max(12px,2vw)}.logo{position:absolute;left:50%;transform:translateX(-50%);font-size:1.5625rem;margin:0}.icons{gap:10px}}
 @media(max-width:600px){.bctl{bottom:14px;right:14px;gap:10px}.bs .c{bottom:78px}#acct{display:none}}
+/* phones and large text: the logo shrinks to the room left beside the icons (6.5em of text plus a 26px star), so nothing sits on it.
+   Sizes are read from the header's own width (cqi), so they also hold under page zoom. Under about 380px the wishlist icon
+   leaves the bar (it stays in the menu); under about 300px the star goes too. */
+.hd .in{container-type:inline-size}
+@media(max-width:1279px){.logo{overflow:hidden}}
+@media(max-width:600px){.logo{font-size:clamp(.75rem,calc(15.4cqi - 26px),1.3125rem)}}
+@container (min-width:364px){@media(max-width:600px){.logo{font-size:clamp(.75rem,calc(15.4cqi - 33.5px),1.3125rem)}}}
+@container (max-width:363px){#wishA{display:none}}
+@container (max-width:283px){.logo svg{display:none}.logo{font-size:clamp(.75rem,calc(15.4cqi - 22px),1.3125rem)}}
+@media(min-width:601px) and (max-width:1279px){.logo{font-size:clamp(.875rem,calc(15.4cqi - 52px),1.5625rem)}}
+/* wide screens with large text: when the nav no longer fits beside the logo and icons, use the menu button layout */
+@container (max-width:75rem){@media(min-width:1280px){.nav{display:none}.only-m{display:grid}.icons{grid-column:3}.icons .hide-m{display:none}.logo{margin-left:6px}}}
 .mnav{position:fixed;inset:0 auto 0 0;width:min(340px,88%);background:var(--bg);z-index:42;transform:translateX(-100%);transition:transform .35s,visibility .35s;visibility:hidden;padding:20px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
 .mnav.on{transform:none;visibility:visible}
 .mnav a{text-decoration:none;font-size:.9375rem;font-weight:700;text-transform:uppercase;padding:14px 4px;border-bottom:1px solid var(--line)}
@@ -90,7 +102,7 @@ body:not([data-pg])>.ft{display:none}
 .sres img,.sres svg{width:100%;height:100%;object-fit:cover}
 
 /* hero slideshow */
-.hero{position:relative;height:clamp(400px,41vw,600px);overflow:hidden;background:var(--tan)}
+.hero{position:relative;height:clamp(25rem,41vw,600px);overflow:hidden;background:var(--tan)}
 .hs{position:absolute;inset:0;opacity:0;transition:opacity 1s}
 .hs.on{opacity:1}
 .hs:not(.on) a,.bs:not(.on) a{visibility:hidden}
@@ -128,7 +140,7 @@ body:not([data-pg])>.ft{display:none}
 .lab span{font-size:.75rem}
 
 /* banner slideshow */
-.ban{position:relative;margin:0 max(20px,3vw);height:clamp(360px,46vw,640px);overflow:hidden;border-radius:2px;background:var(--tan)}
+.ban{position:relative;margin:0 max(20px,3vw);height:clamp(22.5rem,46vw,640px);overflow:hidden;border-radius:2px;background:var(--tan)}
 .bs{position:absolute;inset:0;opacity:0;transition:opacity .9s}
 .bs.on{opacity:1}
 .bs img{width:100%;height:100%;object-fit:cover}
@@ -138,6 +150,8 @@ body:not([data-pg])>.ft{display:none}
 .bs p{margin:14px 0 24px;font-size:1.0625rem}
 .bs a{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:#fff;color:#3a2a20;text-decoration:none;font-weight:700;border-radius:4px}
 .bctl{position:absolute;right:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:20px;color:#fff;font-size:.875rem}
+/* phones: the slide text sits above the arrows (the rule near the header came before .bs .c, so it never applied) */
+@media(max-width:600px){.ban .bs .c{bottom:78px}}
 .bctl button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(var(--veil),.38);color:#fff;font-size:1.375rem;line-height:1}
 
 /* carousels */
@@ -205,7 +219,8 @@ body:not([data-pg])>.ft{display:none}
 .ft .samp{margin:12px 0 0;color:inherit;opacity:.85}
 .ft .bot{margin-top:40px;padding-top:20px;border-top:1px solid rgba(42,29,20,.2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8125rem}
 @media(max-width:600px){.ft{padding-bottom:88px}.ft .fg{grid-template-columns:1fr 1fr;gap:30px 16px}.ft .fg>div:last-child{grid-column:1/-1}.ft h2{margin-bottom:16px}.ft ul{gap:12px}}
-.news{display:flex;gap:8px;margin-top:4px}
+.news{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.news input{flex:1 1 9em}
 .news input{background:rgba(255,255,255,.55);border:1px solid rgba(42,29,20,.25);border-radius:4px;min-height:46px;padding:0 12px;font-size:1rem;width:100%;color:var(--tanink)}
 .news button{border:0;border-radius:4px;background:var(--solid);color:var(--onsolid);padding:0 18px;font-weight:700}
 
@@ -341,7 +356,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .layer button.pick{flex:1;text-align:left;border:0;background:none;min-height:40px;font-size:.875rem;display:flex;flex-direction:column;justify-content:center}
 .layer button.pick small{color:var(--mute);font-size:.8125rem}
 .layer .x{border:0;background:none;width:40px;height:40px;border-radius:50%;font-size:1.25rem;color:var(--mute)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:12px}
 .mot{width:58px;height:58px;padding:6px;justify-content:center}
 .mot svg{width:100%;height:100%}
 .sum{background:var(--band3);color:var(--ink);border-radius:8px;padding:20px}
@@ -454,6 +469,8 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--solid);color:var(--onsolid);padding:12px 18px;border-radius:999px;font-size:.875rem;font-weight:600;z-index:70;transition:transform .35s,opacity .35s,visibility .35s;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .drawer.on~.toast{bottom:auto;top:84px}
+/* on product pages the sticky add-to-bag bar owns the bottom edge, so the toast sits just above it */
+body.sticky-on .toast{bottom:calc(var(--stkh,86px) + 12px)}
 
 /* ===== backdrop moods (visitor can switch; never black) ===== */
 :root[data-bgc]{color-scheme:light}
@@ -505,6 +522,9 @@ body.sticky-on .moods{bottom:100px}
 .pcw .ov svg{width:19px;height:19px}
 .wh[aria-pressed=true] svg{fill:var(--solid);stroke:var(--solid)}
 .pc .tag:not(.l){top:auto;bottom:10px;right:auto;left:10px}
+/* large text on a narrow card: the Personalise tag drops below the heart instead of running under it */
+.pc .ph{container-type:inline-size}
+@container (width < calc(4.25rem + 86px)){.pcw .tag.l{top:58px}}
 
 /* dialogs */
 dialog.dl{border:0;border-radius:14px;padding:0;width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(var(--veil),.35)}
@@ -533,10 +553,10 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 .lnk{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:.875rem;color:var(--ink);min-height:32px}
 .box{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;background:var(--paper)}
 .box h2{font-family:var(--sans);font-size:.9375rem;font-weight:700}
-.row2{display:flex;gap:8px}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
 .row2 select{width:auto;flex:none}
 .row2 input,.row2 select{min-height:46px;border:1px solid var(--field);border-radius:6px;background:var(--bg);padding:0 12px;font-size:1rem}
-.row2 input{flex:1;width:100%}
+.row2 input{flex:1 1 7em;width:100%}
 .dres{font-size:.875rem;display:grid;gap:6px}
 .dres .ok2{color:light-dark(#3f5a3a,#c9d8bc);font-weight:700}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem}
@@ -852,7 +872,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
         <div class="quick" id="quick"></div>
         <form class="compose" id="compose">
           <label class="ib" title="Attach a reference image" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7L14 5.5a3.3 3.3 0 014.7 4.7L10.2 18.7a1.7 1.7 0 01-2.4-2.4L15.5 8.6"/></svg><input type="file" id="file" accept="image/*" hidden></label>
-          <input type="text" id="msgIn" placeholder="Write to a designer" aria-label="Message">
+          <input type="text" id="msgIn" placeholder="Write here" aria-label="Message">
           <button class="ib send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
         </form>
       </div>
@@ -1831,8 +1851,30 @@ $('#skipA').onclick=e=>{e.preventDefault();const h=pageH(document.body.dataset.p
 const POS={};let posKey=null,posN=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('scroll',()=>{if(posKey)POS[posKey]=scrollY},{passive:true});
+/* focus after Back or Forward: the link or card the shopper opened, else the first control in view, so the next Tab stays here */
+const OPN={};let lastAct=null;
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('a[href],button');if(!el)return;
+ lastAct={key:posKey,id:el.id,href:el.tagName==='A'?el.getAttribute('href'):null,y:el.getBoundingClientRect().top+scrollY}},true);
+const bfView=()=>({top:$('.hd').getBoundingClientRect().bottom,bot:innerHeight-(document.body.classList.contains('sticky-on')?$('#stk').offsetHeight:0)});
+const bfShown=el=>el.getClientRects().length&&!el.closest('[hidden],[inert],[aria-hidden="true"]')&&(!el.checkVisibility||el.checkVisibility({visibilityProperty:true}));
+const bfIn=(el,v)=>{const r=el.getBoundingClientRect();return r.bottom>v.top&&r.top<v.bot&&r.right>0&&r.left<innerWidth};
+function backFocus(o){const v=bfView();
+ if(o){const c=(o.id?[document.getElementById(o.id)]:o.href?[...document.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===o.href):[]).filter(el=>el&&bfShown(el)&&bfIn(el,v));
+  const dy=el=>Math.abs(el.getBoundingClientRect().top+scrollY-o.y);c.sort((a,b)=>dy(a)-dy(b));if(c[0])return c[0]}
+ const pg=$('.pg.on');if(!pg)return null;
+ const f=[...pg.querySelectorAll(FOC)].filter(el=>el.tabIndex>=0&&bfShown(el));
+ const full=f.filter(el=>{const r=el.getBoundingClientRect();return r.top>=v.top&&r.bottom<=v.bot&&r.left>=0&&r.right<=innerWidth}),top=el=>el.getBoundingClientRect().top;
+ return full.sort((a,b)=>top(a)-top(b))[0]||f.find(el=>bfIn(el,v))||null}
+/* a link to the page you are already on: back to the top, focus on the heading */
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.id==='skipA')return;
+ let h=a.getAttribute('href').slice(1),cur=location.hash.slice(1);try{h=decodeURIComponent(h);cur=decodeURIComponent(cur)}catch(x){}
+ if((h||'home')!==(cur||'home'))return;
+ e.preventDefault();document.querySelectorAll('dialog[open]').forEach(d=>d.close());openS(false);openM(false);if($('#drawer').classList.contains('on'))openBag(false);
+ window.scrollTo(0,0);const page=document.body.dataset.pg||'home',hd=pageH(page);if(hd){if(page==='home')showHero(0);hd.focus({preventScroll:true})}});
 function route(fresh){
  if(posKey)POS[posKey]=scrollY;
+ if(posKey&&lastAct&&lastAct.key===posKey)OPN[posKey]=lastAct;lastAct=null;
  const hs=history.state&&history.state.vpk;const back=fresh!==true&&hs&&POS[hs]!=null;
  if(!hs){posKey='k'+Date.now().toString(36)+(posN++);try{history.replaceState({...(history.state||{}),vpk:posKey},'')}catch(e){}}else posKey=hs;
  let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}h=h||'home';
@@ -1849,7 +1891,7 @@ function route(fresh){
  document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===navKey)),document.querySelectorAll('[data-nav][aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
  const y=back?POS[posKey]:0;window.scrollTo(0,y);if(y)requestAnimationFrame(()=>window.scrollTo(0,y));
  const hd=pageH(page);setTitle(page,hd);
- if(routed&&hd){if(page==='home')showHero(0);hd.focus({preventScroll:true})}
+ if(routed){const t=back&&y?backFocus(OPN[posKey]):null;if(t)t.focus({preventScroll:true});else if(hd){if(page==='home')showHero(0);hd.focus({preventScroll:true})}}
  routed=true;
 }
 
@@ -1926,7 +1968,7 @@ function runDL(x){const c=$('#dlC').value,pin=$('#dlPin').value.trim(),em=$('#dl
 
 /* ---- sticky add to bag ---- */
 let stkIO=null;
-const setStk=on=>{$('#stk').classList.toggle('on',on);document.body.classList.toggle('sticky-on',on);$('#stk').setAttribute('aria-hidden',String(!on));$('#stkBtn').tabIndex=on?0:-1};
+const setStk=on=>{$('#stk').classList.toggle('on',on);if(on)document.body.style.setProperty('--stkh',$('#stk').offsetHeight+'px');document.body.classList.toggle('sticky-on',on);$('#stk').setAttribute('aria-hidden',String(!on));$('#stkBtn').tabIndex=on?0:-1};
 $('#stkBtn').onclick=()=>{const a=$('#pdAdd');if(a)a.click()};
 
 /* ---- bag extras ---- */
