@@ -1162,7 +1162,7 @@ if(!S||!S.layers||!GAR[S.g]) S=DEF();
 let hist=[],fut=[];
 const snap=()=>JSON.stringify(S);
 function fkey(el){if(!el||el===document.body||!$('#pg-design').contains(el))return null;if(el.id)return '#'+el.id;const a=[...el.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return a?el.tagName.toLowerCase()+a:null}
-function commit(fn){hist.push(snap());if(hist.length>60)hist.shift();fut=[];const k=fkey(document.activeElement);fn();render();if(k){let el=document.querySelector('#pg-design '+k);if(!el||el.disabled)el=$('#tIn')||$('#layers [aria-current=true] .pick')||$('#addText');if(el&&el!==document.activeElement)el.focus({preventScroll:true})}}
+function commit(fn){store.set('vp-edited',true);hist.push(snap());if(hist.length>60)hist.shift();fut=[];const k=fkey(document.activeElement);fn();render();if(k){let el=document.querySelector('#pg-design '+k);if(!el||el.disabled)el=$('#tIn')||$('#layers [aria-current=true] .pick')||$('#addText');if(el&&el!==document.activeElement)el.focus({preventScroll:true})}}
 const lay=()=>S.layers[S.sel]||S.layers[0];
 /* anything but letters, digits, spaces and everyday punctuation cannot be stitched (emoji, ★, ✿) */
 const NOSTITCH=/[^\p{L}\p{M}\p{N}\s.,!?'"‘’“”&@#()\-:;\/+]/gu;
@@ -1443,11 +1443,13 @@ function loadShared(t){const d=unpackD(t);try{history.replaceState(history.state
  if(!d){toast('This design link could not be opened.');return}
  const hw=d.hw;delete d.hw;
  /* keep the shopper's own design so they can always get it back, even after a reload */
- if(S.layers.some(isLive)&&!store.get('vp-mine',null))store.set('vp-mine',S);
+ if(store.get('vp-edited',false)&&S.layers.some(isLive)&&!store.get('vp-mine',null))store.set('vp-mine',S);
  commit(()=>{S=d});showMine();toast(hw?'Loaded a shared design. Handwriting pieces are not included in links.':'Loaded a shared design')}
 function showMine(){const m=store.get('vp-mine',null),b=$('#mineBar');if(b)b.hidden=!(m&&m.layers)}
-$('#mineBack').onclick=()=>{const m=store.get('vp-mine',null);if(!m)return;commit(()=>{S=m});store.set('vp-mine',null);showMine();toast('Your own design is back.')};
-$('#mineX').onclick=()=>{store.set('vp-mine',null);showMine()};
+$('#mineBack').onclick=()=>{const m=store.get('vp-mine',null);if(!m)return;commit(()=>{S=m});store.set('vp-mine',null);showMine();$('#canvas').focus({preventScroll:true});toast('Your own design is back.')};
+$('#mineX').onclick=()=>{store.set('vp-mine',null);showMine();$('#canvas').focus({preventScroll:true});toast('Kept the shared design.')};
+/* keep tabs in step: the last design saved anywhere is the one every tab shows */
+addEventListener('storage',e=>{if(e.key==='vp-design2'&&e.newValue){try{const d=JSON.parse(e.newValue);if(d&&d.layers){S=d;render()}}catch(x){}}if(e.key==='vp-mine')showMine()});
 showMine();
 $('#shareD').onclick=async()=>{const u=location.href.split('#')[0]+'#design='+packD(),hw=S.layers.some(l=>l.type==='draw')?' Handwriting pieces are not included in links.':'',o=$('#shareOut');
  try{await navigator.clipboard.writeText(u);o.hidden=true;toast('Link copied.'+hw)}
@@ -1603,6 +1605,8 @@ BR.forEach(([b,n,p,col])=>PRODUCTS.push({id:'brand-'+b.toLowerCase().replace(/[^
 {const g0=S.g;PRODUCTS.forEach(x=>{const T=!x.brand&&TPL[x.t];if(T){S.g=T.g;x.p=GAR[T.g].p+T.L.map(mk).reduce((a,l)=>a+cost(l),0)}});S.g=g0}
 const PBY=Object.fromEntries(PRODUCTS.map(x=>[x.id,x]));
 const pst=x=>x.st||tState(x.t);
+/* the design as the shopper ordered it: their name in place of the sample, on a copy */
+const pstN=(x,n)=>{const st=JSON.parse(JSON.stringify(pst(x)));if(n){const L=st.layers.find(l=>l.type==='text');if(L)L.text=n}return st};
 const svgOf=x=>{const st=pst(x);return svg(st,bestView(st))};
 const thumb=x=>x.img?`<img ${pic(x.img[0])} alt="" loading="lazy">`:svgOf(x);
 const priceHTML=x=>`${pm(x.p)}${x.cp?`<s>${pm(x.cp)}</s>`:''}`;
@@ -1709,7 +1713,7 @@ function renderProduct(x){
  ${T?'<div class="meta" id="pdMeta"></div>':''}
  ${per?'':'<p class="small">Ready to ship in 2 to 3 working days.</p>'}
  <div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><span class="small" style="color:var(--ink);font-weight:700">Size</span><button class="lnk" id="pdSG">Size guide and fit finder</button></div><div class="sz" id="pdSz">${SIZES.map(s=>`<button aria-pressed="${s===pdSize}" data-sz="${s}">${s}</button>`).join('')}</div></div>
- ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="${esc(firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-8px">We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.</p>
+ ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="" placeholder="For example, ${esc(firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-8px">We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.</p>
  <details class="addl"><summary>Add a date or a second line, +${pm(350)}</summary><label class="fld" style="margin-top:10px"><span class="sr">Date or second line</span><input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label></details>`:''}
  ${x.brand||per?'':'<label class="fld">Notes for the studio (optional)<input type="text" id="pdNote" placeholder="Thread colour, placement"></label>'}
  <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b> <span class="small">Add a note or wrap it.</span></span></label>
@@ -1753,7 +1757,7 @@ function renderProduct(x){
  $('#pdAdd').onclick=()=>{if($('#pdName')&&!nm()){toast('Add the name or words to embroider');$('#pdName').focus();return}
   if($('#pdName')&&nameIssue(nm())){live();$('#pdName').focus();toast('Check the name before adding');return}
   const note=$('#pdNote')?$('#pdNote').value.trim():'',g=$('#pdGift').checked,gn=$('#pdGN').value.trim();
-  addBag({id:x.id,t:bagT(x),d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note&&'Note: '+note,g&&('Gift'+($('#pdBox').checked?', ribbon and tag':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:parts().reduce((a,n)=>a+n,0),pp:parts(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
+  addBag({id:x.id,t:bagT(x),d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note&&'Note: '+note,g&&('Gift'+($('#pdBox').checked?', ribbon and tag':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:parts().reduce((a,n)=>a+n,0),pp:parts(),img:x.img?x.img[0]:null,st:x.img?null:pstN(x,nm())})};
  $('#pdEdit').onclick=()=>{
   if(x.brand){commit(()=>{S.g='hoodie';S.color=x.st.color;S.brand=x.brand;S.base=x.p;S.view='f';S.size=pdSize;S.layers=[];S.sel=0;fixPlaces()});go('design');toast(x.brand+' hoodie loaded. Add your text or a motif.');return}
   commit(()=>{const T=TPL[x.t];S.g=T.g;S.color=T.c;S.brand='';S.base=0;S.layers=T.L.map(mk);S.sel=0;S.size=pdSize;S.view=pview(T.g,S.layers[0]);
@@ -1968,7 +1972,7 @@ const MSP=PRODUCTS.filter(x=>x.c!=='brand-store');
 let MSR=store.get('vp-set',null)||[{id:'floral-surname-hoodie',name:'',size:'M'},{id:'festive-rose-kurti',name:'',size:'S'}];
 const msOff=()=>MSR.length>=3?.15:.10;
 function msTot(){const sum=MSR.reduce((a,r)=>a+cv((PBY[r.id]||MSP[0]).p),0);$('#msTot').textContent=fmtM(MSR.reduce((a,r)=>a+cv(Math.round((PBY[r.id]||MSP[0]).p*(1-msOff())/10)*10),0));$('#msWas').textContent=fmtM(sum);
- $('#msNote').textContent=`${MSR.length} pieces · ${Math.round(msOff()*100)}% set saving`;$('#msAdd').disabled=MSR.length>=4;store.set('vp-set',MSR)}
+ $('#msNote').textContent=`${MSR.length} pieces · ${Math.round(msOff()*100)}% set saving`;$('#msAdd').disabled=MSR.length>=4;if(MSR.length>=4)$('#msNote').textContent+='. For more than 4 people, message us in the studio chat.';store.set('vp-set',MSR)}
 function renderMS(){$('#msRows').innerHTML=MSR.map((r,i)=>{const x=PBY[r.id]||MSP[0];return `<div class="msr"><div class="th">${thumb(x)}</div>
  <label class="fld">Piece ${i+1}<select data-i="${i}" data-k="id">${MSP.map(y=>`<option value="${y.id}"${y.id===x.id?' selected':''}>${esc(y.n)} · ${inr(y.p)}</option>`).join('')}</select></label>
  <label class="fld">${x.per?'Name to stitch':'Note (optional)'}<input type="text" maxlength="30" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="${x.per?'Name or initials':'Thread colour, placement'}"></label>
@@ -1980,7 +1984,7 @@ $('#msRows').addEventListener('click',e=>{const b=e.target.closest('[data-rmr]')
 $('#msAdd').onclick=()=>{if(MSR.length<4){MSR.push({id:'tulip-pair-hoodie',name:'',size:'M'});renderMS()}};
 $('#msBag').onclick=()=>{const miss=MSR.findIndex(r=>(PBY[r.id]||MSP[0]).per&&!r.name.trim());
  if(miss>=0){toast('Add a name for piece '+(miss+1));const f=document.querySelectorAll('#msRows input')[miss];if(f)f.focus();return}
- const off=msOff(),n=MSR.length,gid=Date.now();MSR.forEach(r=>{const x=PBY[r.id]||MSP[0],nt=r.name.trim(),dd=[x.per?'Embroider: '+nt:nt&&'Note: '+nt,'Size '+r.size].filter(Boolean).join(' · ');BAG.push({id:x.id,set:gid,base:x.p,dd,t:bagT(x),d:`Matching set of ${n} · `+dd,p:Math.round(x.p*(1-off)/10)*10,img:x.img?x.img[0]:null,st:x.img?null:pst(x)})});
+ const off=msOff(),n=MSR.length,gid=Date.now();MSR.forEach(r=>{const x=PBY[r.id]||MSP[0],nt=r.name.trim(),dd=[x.per?'Embroider: '+nt:nt&&'Note: '+nt,'Size '+r.size].filter(Boolean).join(' · ');BAG.push({id:x.id,set:gid,base:x.p,dd,t:bagT(x),d:`Matching set of ${n} · `+dd,p:Math.round(x.p*(1-off)/10)*10,img:x.img?x.img[0]:null,st:x.img?null:pstN(x,x.per?nt:'')})});
  store.set('vp-bag2',BAG);renderBag();openBag(true)};
 function repriceSets(){const G={};BAG.forEach(b=>{if(b.set)(G[b.set]=G[b.set]||[]).push(b)});
  Object.values(G).forEach(L=>{const n=L.length,off=n>=3?.15:n===2?.10:0;L.forEach(b=>{b.p=Math.round(b.base*(1-off)/10)*10;b.d=(n>1?`Matching set of ${n} · `:'')+b.dd;if(n<2){delete b.set}})})}
