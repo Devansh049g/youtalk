@@ -6,7 +6,7 @@
 <title>VARJO_PRIVÉ embroidery studio</title>
 <meta name="description" content="VARJO_PRIVÉ hand-embroiders names, florals and handwritten words onto hoodies, sweatshirts, tees, shirts and kurtis. Shop the edit or design your own, delivered across India and the UAE.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%23c98f6e' d='M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar, add-ons and an order summary, recently viewed pieces, collection filters, a custom order form with stitch prices, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, previews a photo of handwriting or a drawing in thread, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
+<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar, add-ons and an order summary, recently viewed pieces, collection filters, a custom order form with stitch prices, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, previews a photo of handwriting or a drawing in thread, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, copies a link so others can see a design, and a studio chat with call booking. Prices and timings are samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- only the families the logo and the studio's text styles (STY) use; loaded without blocking first paint -->
@@ -362,6 +362,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .mini span{position:absolute;left:6px;bottom:5px;font-size:11px;font-weight:700;color:var(--ink);background:var(--paper);border-radius:999px;padding:0 6px}}
 .sum .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .sum .btn{border-color:var(--ink);padding:0 10px}
+.sum .share{margin-top:6px;text-align:center}.sum .share input{margin-top:6px}
 .sum .btn.solid{background:var(--solid);color:var(--onsolid);border-color:var(--solid)}
 .sum .btn.solid:disabled{opacity:.45;cursor:not-allowed}
 .tskip{margin-top:12px}.tskip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0;border:0}
@@ -808,6 +809,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
           <div class="proof"><h4>Your proof</h4><ol id="proofText"></ol></div>
           <label class="chk"><input type="checkbox" id="agree"> I have checked the spelling, placement, size and thread colours on this proof. I understand personalised pieces are made for me.</label>
           <div class="acts"><button class="btn solid" id="addBag" disabled>Add to bag</button><button class="btn" id="toStudio">Send to studio</button></div>
+          <div class="share"><button class="lnk" id="shareD">Copy a link to this design</button><input type="text" id="shareOut" readonly hidden aria-label="Link to this design"></div>
           <p class="small" style="margin-top:10px">Sample prices and timings. We confirm sizes and stitch limits with you before stitching.</p>
         </div>
       </div>
@@ -1227,6 +1229,7 @@ function render(){
   const tc=$('#tCount');if(tc&&cm2)tc.textContent=`${cm2.t.length} of about ${cm2.fit} characters fit here`;else if(tc)tc.textContent='';}
  const sig=JSON.stringify([S.g,S.color,S.size,S.fit,S.layers]);if(sig!==proofSig){proofSig=sig;$('#agree').checked=false}
  $('#addBag').disabled=!$('#agree').checked||!live.length;
+ $('#shareOut').hidden=true;
  store.set('vp-design2',S);drawMini();
 }
 function renderEdit(){
@@ -1294,22 +1297,37 @@ function inkImage(im){const s=Math.min(1,1000/Math.max(im.naturalWidth,im.natura
  const ink=new Uint8Array(W*H);let x0=W,y0=H,x1=-1,y1=-1;
  for(let y=0;y<H;y++)for(let i=0;i<W;i++){const b=bg[(y/B|0)*bw+(i/B|0)];if(b>60&&g[y*W+i]<b*.7){ink[y*W+i]=1;if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
  if(x1<0)return null;
+ /* quality checks: a photo of a scene leaves ink everywhere, in colour, or as many tiny specks; a small source looks rough; a weak line is easily lost */
+ let sat=0,cr=0,cr2=0,cb=0,cb2=0,ir=0,ni=0;const st=Math.max(1,Math.round(Math.sqrt(W*H/40000)));let ns=0;
+ for(let y=0;y<H;y+=st)for(let i=0;i<W;i+=st){const o=(y*W+i)*4,r=d[o],gg=d[o+1],b=d[o+2],a=r-gg,c=gg-b;ns++;if(Math.max(r,gg,b)-Math.min(r,gg,b)>60)sat++;cr+=a;cr2+=a*a;cb+=c;cb2+=c*c}
+ sat/=ns;const spread=Math.sqrt(Math.max(0,cr2/ns-(cr/ns)**2)+Math.max(0,cb2/ns-(cb/ns)**2));
+ for(let y=y0;y<=y1;y++)for(let i=x0;i<=x1;i++){const k=y*W+i;if(ink[k]){ni++;ir+=g[k]/bg[(y/B|0)*bw+(i/B|0)]}}
+ const cov=ni/((x1-x0+1)*(y1-y0+1));ir/=ni;
+ let comps=0,tiny=0;{const seen=new Uint8Array(W*H),stk=[];for(let y=y0;y<=y1;y++)for(let i=x0;i<=x1;i++){const k0=y*W+i;if(!ink[k0]||seen[k0])continue;comps++;let n=0;seen[k0]=1;stk.push(k0);
+  while(stk.length){const k=stk.pop(),ky=k/W|0,kx=k-ky*W;n++;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=ky+dy,xx=kx+dx;if(yy<0||yy>=H||xx<0||xx>=W)continue;const kk=yy*W+xx;if(ink[kk]&&!seen[kk]){seen[kk]=1;stk.push(kk)}}}
+  if(n<=6)tiny++}}
+ const srcMax=Math.max(x1-x0+1,y1-y0+1)/s;
+ if(tiny>=40&&tiny>comps*.5||sat>.3&&spread>50||cov>.35&&ir>.35)return {photo:1};
+ const q=srcMax<120?'small':ir>.45?'faint':'';
  const pad=Math.round(Math.max(x1-x0,y1-y0)*.04)+2;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(W-1,x1+pad);y1=Math.min(H-1,y1+pad);
  const cw=x1-x0+1,ch=y1-y0+1,m=document.createElement('canvas');m.width=cw;m.height=ch;const mx=m.getContext('2d'),md=mx.createImageData(cw,ch);
  for(let y=0;y<ch;y++)for(let i=0;i<cw;i++){const v=ink[(y+y0)*W+i+x0]?0:255,o=(y*cw+i)*4;md.data[o]=md.data[o+1]=md.data[o+2]=v;md.data[o+3]=255}mx.putImageData(md,0,0);
  const z=Math.min(1,400/Math.max(cw,ch)),ow=Math.max(1,Math.round(cw*z)),oh=Math.max(1,Math.round(ch*z)),o=document.createElement('canvas');o.width=ow;o.height=oh;
  const ox=o.getContext('2d',{willReadFrequently:true});ox.drawImage(m,0,0,ow,oh);const od=ox.getImageData(0,0,ow,oh);for(let i=0;i<od.data.length;i+=4){const v=od.data[i]<200?0:255;od.data[i]=od.data[i+1]=od.data[i+2]=v}ox.putImageData(od,0,0);
- return {img:o.toDataURL('image/png'),ar:+(ow/oh).toFixed(3)}}
+ return {img:o.toDataURL('image/png'),ar:+(ow/oh).toFixed(3),q}}
 $('#drawIn').addEventListener('change',e=>{const f=e.target.files[0],to=drawTo;e.target.value='';if(!f)return;
  const u=URL.createObjectURL(f),im=new Image();
  im.onerror=()=>{URL.revokeObjectURL(u);toast('That file could not be read. Try a JPG or PNG photo.')};
  im.onload=()=>{URL.revokeObjectURL(u);const r=inkImage(im);if(!r){toast('We could not find any lines. Try dark pen on white paper.');return}
+  if(r.photo){toast('This looks like a photo rather than pen on paper. Try dark pen on white paper.');return}
+  const q=r.q;delete r.q;
   const th=contrast(S.color,'#1b1a19')>3?'#1b1a19':'#f7f3ea';
   commit(()=>{const l=to&&S.layers.includes(to)?to:null;
    if(l){Object.assign(l,r,{type:'draw',heart:false,quote:false});if(!THREADS.some(t=>t[1]===l.thread))l.thread=th}
    else if(S.layers.length<3){const p=freeSpot('draw');S.layers.push(mk({type:'draw',...r,thread:th,place:p[0]}));S.sel=S.layers.length-1;S.view=p[2]}
    S.view=pview(S.g,lay())});
-  if(!(store.get('vp-design2',{}).layers||[]).some(l=>l.img===r.img))toast('This browser is out of space, so your handwriting stays only until you leave the page.')};
+  if(!(store.get('vp-design2',{}).layers||[]).some(l=>l.img===r.img))toast('This browser is out of space, so your handwriting stays only until you leave the page.');
+  else if(q)toast(q==='small'?'This photo is small, so the stitched lines may look rough. A closer photo works better.':'Some light lines may be lost. Darker pen works best.')};
  im.src=u});
 const restore=j=>{S=JSON.parse(j);render()};
 const keepOn=(a,b)=>{if(a.disabled&&!b.disabled)b.focus({preventScroll:true})};
@@ -1322,6 +1340,32 @@ $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').ch
 function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(isLive).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:l.type==='draw'?'My handwriting (attached)':MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
 $('#addBag').onclick=()=>{const pr=price(),cn=(COLS[GAR[S.g].cols].find(c=>c[1]===S.color)||[''])[0];addBag({t:(S.brand?S.brand+' ':'Custom ')+GAR[S.g].n.toLowerCase()+(cn?', '+cn.toLowerCase():''),d:S.layers.filter(isLive).map((l,i)=>(i&&l.type==='draw'?pcName(l).replace(/^Your/,'your'):pcName(l))+' on '+plOf(l)[1].toLowerCase()).join(', ')+' · Size '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true;bagRet=$('#agree')};
 $('#toStudio').onclick=()=>{go('contact');sendDesign()};
+/* share: the design goes into the link as compact JSON (handwriting photos are too big), so family can see it before ordering */
+const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const packD=()=>b64e(JSON.stringify({g:S.g,c:S.color,z:S.size,f:S.fit,L:S.layers.filter(l=>l.type!=='draw').map(l=>l.type==='motif'?{t:'m',m:l.motif,p:l.place,h:l.thread,s:l.scale}:{t:'x',x:l.text,y:l.style,a:l.pal,k:l.heart?1:0,q:l.quote?1:0,p:l.place,h:l.thread,s:l.scale})}));
+/* every field is checked against the studio's own lists; anything unknown is dropped or set back to a default */
+function unpackD(t){let d;try{if(typeof t!=='string'||t.length>4000)return null;d=JSON.parse(b64d(t))}catch(e){return null}
+ if(!d||typeof d!=='object'||!own(GAR,d.g))return null;
+ const g=d.g,cs=COLS[GAR[g].cols],out={g,color:cs.some(c=>c[1]===d.c)?d.c:cs[0][1],brand:'',base:0,view:'f',size:['XS','S','M','L','XL','XXL'].includes(d.z)?d.z:'M',fit:['Regular','Oversized'].includes(d.f)?d.f:g==='kurti'||g==='shirt'?'Regular':'Oversized',sel:0,layers:[]};
+ (Array.isArray(d.L)?d.L:[]).forEach(x=>{if(!x||typeof x!=='object'||out.layers.length>=3)return;const mo=x.t==='m';if(!mo&&x.t!=='x')return;
+  const l=mk({type:mo?'motif':'text'});
+  if(mo){if(!own(MOT,x.m))return;l.motif=x.m}
+  else{if(typeof x.x!=='string')return;l.text=x.x.replace(NOSTITCH,'').slice(0,30);if(own(STY,x.y))l.style=x.y;if(Number.isInteger(x.a)&&PALS[x.a])l.pal=x.a;l.heart=x.k===1;l.quote=x.q===1}
+  if(THREADS.some(c=>c[1]===x.h)||mo&&x.h==='mix')l.thread=x.h;
+  if(typeof x.s==='number'&&isFinite(x.s))l.scale=Math.min(1.6,Math.max(.5,Math.round(x.s*20)/20));
+  const fits=p=>mo||!p[8],used=out.layers.map(o=>o.place);
+  l.place=(PL[g].find(p=>p[0]===x.p&&fits(p))||PL[g].find(p=>fits(p)&&!used.includes(p[0]))||PL[g].find(fits))[0];
+  out.layers.push(l)});
+ if(out.layers.length)out.view=pview(g,out.layers[0]);return out}
+function loadShared(t){const d=unpackD(t);try{history.replaceState(history.state,'','#design')}catch(e){}
+ if(!d){toast('This design link could not be opened.');return}
+ commit(()=>{S=d});toast('Loaded a shared design')}
+$('#shareD').onclick=async()=>{const u=location.href.split('#')[0]+'#design='+packD(),hw=S.layers.some(l=>l.type==='draw')?' Handwriting pieces are not included in links.':'',o=$('#shareOut');
+ try{await navigator.clipboard.writeText(u);o.hidden=true;toast('Link copied.'+hw)}
+ catch(e){o.value=u;o.hidden=false;o.focus();o.select();toast('Copy the link below.'+hw)}};
+$('#shareOut').addEventListener('focus',e=>e.target.select());
 /* mini preview on phones, while the full preview is scrolled away */
 let miniOn=false,cvIn=true,actIn=false;const stepIn=new Map();
 /* the garment cropped around one piece, so small letters stay readable */
@@ -1681,8 +1725,9 @@ function route(fresh){
  if(posKey)POS[posKey]=scrollY;
  const hs=history.state&&history.state.vpk;const back=fresh!==true&&hs&&POS[hs]!=null;
  if(!hs){posKey='k'+Date.now().toString(36)+(posN++);try{history.replaceState({...(history.state||{}),vpk:posKey},'')}catch(e){}}else posKey=hs;
- const h=decodeURIComponent(location.hash.slice(1))||'home';
+ let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}h=h||'home';
  let page='home';
+ if(h.startsWith('design=')){loadShared(h.slice(7));h='design'}
  if(COLL[h]){page='collection';if(curColl!==h){curColl=h;$('#fType').value='';$('#fPrice').value='';$('#fSort').value='feat'}renderColl()}
  else if(PBY[h]){page='product';renderProduct(PBY[h])}
  else if(POL[h]){page='policy';$('#polBody').innerHTML=`<h1>${POL[h][0]}</h1><p>${POL[h][1]}</p><p class="small">Sample policy text.</p>`}
