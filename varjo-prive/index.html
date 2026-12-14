@@ -571,12 +571,14 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 .tl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;padding:2px 0}
 .tl.sv{color:var(--peachd);font-weight:700}
 .tl.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
-.drawer.co .ship,.drawer.co .items,.drawer.co .ups,.drawer.co .dfoot{display:none}
+.drawer.co .ship,.drawer.co .bscroll,.drawer.co .dfoot{display:none}
 .cosum{flex:1;overflow-y:auto;padding:18px 20px 24px;display:grid;gap:14px;align-content:start}
 .cosum[hidden]{display:none}
 .cosum h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:0}
 .cosum ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .cosum li{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.minebar[hidden]{display:none}.minebar{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.cosum li>span{min-width:0;overflow-wrap:anywhere}.cosum li>b{flex:none;white-space:nowrap}
 .cosum li small{display:block;color:var(--mute);font-size:13px}
 .cosum .note{background:var(--band1);border-radius:10px;padding:14px;font-size:15px;line-height:1.5}
 
@@ -784,6 +786,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
   <div class="wrap">
     <button class="btn tskip" id="toTpl">Skip to templates</button>
     <div class="studio-h"><h1>Design yours</h1><p class="lede">Start with a name, or build it piece by piece. Your design is saved in this browser as you work.</p>
+      <p class="minebar" id="mineBar" hidden>You are looking at a shared design. <button class="lnk" id="mineBack">Bring back my own design</button> <button class="lnk" id="mineX">Keep this one</button></p>
       <div class="qs"><label class="f">Your name or a few words<input type="text" id="qsIn" maxlength="30" autocomplete="off" aria-describedby="qsNote"></label><p class="hint" id="qsNote" aria-live="polite"></p><div class="qsr" id="qsRes"></div></div></div>
     <div class="cz">
       <div class="stage">
@@ -1372,7 +1375,7 @@ $('#toStudio').onclick=()=>{go('contact');sendDesign()};
 const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
-const packD=()=>b64e(JSON.stringify({b:S.brand||undefined,g:S.g,c:S.color,z:S.size,f:S.fit,L:S.layers.filter(l=>l.type!=='draw').map(l=>l.type==='motif'?{t:'m',m:l.motif,p:l.place,h:l.thread,s:l.scale}:{t:'x',x:l.text,y:l.style,a:l.pal,k:l.heart?1:0,q:l.quote?1:0,p:l.place,h:l.thread,s:l.scale})}));
+const packD=()=>b64e(JSON.stringify({b:S.brand||undefined,v:S.view,w:S.layers.some(l=>l.type==='draw')?1:undefined,g:S.g,c:S.color,z:S.size,f:S.fit,L:S.layers.filter(l=>l.type!=='draw').map(l=>l.type==='motif'?{t:'m',m:l.motif,p:l.place,h:l.thread,s:l.scale}:{t:'x',x:l.text,y:l.style,a:l.pal,k:l.heart?1:0,q:l.quote?1:0,p:l.place,h:l.thread,s:l.scale})}));
 /* every field is checked against the studio's own lists; anything unknown is dropped or set back to a default */
 function unpackD(t){let d;try{if(typeof t!=='string'||t.length>4000)return null;d=JSON.parse(b64d(t))}catch(e){return null}
  if(!d||typeof d!=='object'||!own(GAR,d.g))return null;
@@ -1384,13 +1387,20 @@ function unpackD(t){let d;try{if(typeof t!=='string'||t.length>4000)return null;
   if(THREADS.some(c=>c[1]===x.h)||mo&&x.h==='mix')l.thread=x.h;
   if(typeof x.s==='number'&&isFinite(x.s))l.scale=Math.min(1.6,Math.max(.5,Math.round(x.s*20)/20));
   const fits=p=>mo||!p[8],used=out.layers.map(o=>o.place);
-  l.place=(PL[g].find(p=>p[0]===x.p&&fits(p))||PL[g].find(p=>fits(p)&&!used.includes(p[0]))||PL[g].find(fits))[0];
+  l.place=(PL[g].find(p=>p[0]===x.p&&fits(p)&&!used.includes(p[0]))||PL[g].find(p=>fits(p)&&!used.includes(p[0]))||PL[g].find(fits))[0];
   out.layers.push(l)});
  const bp=typeof d.b==='string'&&g==='hoodie'&&PRODUCTS.find(x=>x.brand===d.b);if(bp){out.brand=bp.brand;out.base=bp.p;out.color=bp.st.color}
- if(out.layers.length)out.view=pview(g,out.layers[0]);return out}
+ if(out.layers.length)out.view=pview(g,out.layers[0]);if(d.v==='f'||d.v==='b')out.view=d.v;out.hw=d.w===1;return out}
 function loadShared(t){const d=unpackD(t);try{history.replaceState(history.state,'','#design')}catch(e){}
  if(!d){toast('This design link could not be opened.');return}
- commit(()=>{S=d});toast('Loaded a shared design')}
+ const hw=d.hw;delete d.hw;
+ /* keep the shopper's own design so they can always get it back, even after a reload */
+ if(S.layers.some(isLive)&&!store.get('vp-mine',null))store.set('vp-mine',S);
+ commit(()=>{S=d});showMine();toast(hw?'Loaded a shared design. Handwriting pieces are not included in links.':'Loaded a shared design')}
+function showMine(){const m=store.get('vp-mine',null),b=$('#mineBar');if(b)b.hidden=!(m&&m.layers)}
+$('#mineBack').onclick=()=>{const m=store.get('vp-mine',null);if(!m)return;commit(()=>{S=m});store.set('vp-mine',null);showMine();toast('Your own design is back.')};
+$('#mineX').onclick=()=>{store.set('vp-mine',null);showMine()};
+showMine();
 $('#shareD').onclick=async()=>{const u=location.href.split('#')[0]+'#design='+packD(),hw=S.layers.some(l=>l.type==='draw')?' Handwriting pieces are not included in links.':'',o=$('#shareOut');
  try{await navigator.clipboard.writeText(u);o.hidden=true;toast('Link copied.'+hw)}
  catch(e){o.value=u;o.hidden=false;o.focus();o.select();toast('Copy the link below.'+hw)}};
@@ -1907,8 +1917,8 @@ function renderMS(){$('#msRows').innerHTML=MSR.map((r,i)=>{const x=PBY[r.id]||MS
  <label class="fld">Size<select data-i="${i}" data-k="size">${SIZES.map(s=>`<option${s===r.size?' selected':''}>${s}</option>`).join('')}</select></label>
  <button class="x" data-rmr="${i}" aria-label="Remove piece ${i+1}"${MSR.length<=2?' disabled':''}>×</button></div>`}).join('');msTot()}
 $('#msRows').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==='name'){MSR[+t.dataset.i].name=t.value;store.set('vp-set',MSR)}});
-$('#msRows').addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'){MSR[+t.dataset.i][t.dataset.k]=t.value;renderMS()}});
-$('#msRows').addEventListener('click',e=>{const b=e.target.closest('[data-rmr]');if(b&&MSR.length>2){MSR.splice(+b.dataset.rmr,1);renderMS()}});
+$('#msRows').addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'){const i=+t.dataset.i,k=t.dataset.k,r=MSR[i];if(k==='id'&&!!(PBY[r.id]||{}).per!==!!(PBY[t.value]||{}).per)r.name='';r[k]=t.value;store.set('vp-set',MSR);renderMS();const n=$(`#msRows [data-i="${i}"][data-k="${k}"]`);if(n)n.focus()}});
+$('#msRows').addEventListener('click',e=>{const b=e.target.closest('[data-rmr]');if(b&&MSR.length>2){const i=+b.dataset.rmr;MSR.splice(i,1);store.set('vp-set',MSR);renderMS();const n=$(`#msRows [data-i="${Math.min(i,MSR.length-1)}"][data-k="id"]`);(n||$('#msAdd')).focus();toast('Piece removed.')}});
 $('#msAdd').onclick=()=>{if(MSR.length<4){MSR.push({id:'tulip-pair-hoodie',name:'',size:'M'});renderMS()}};
 $('#msBag').onclick=()=>{const miss=MSR.findIndex(r=>(PBY[r.id]||MSP[0]).per&&!r.name.trim());
  if(miss>=0){toast('Add a name for piece '+(miss+1));const f=document.querySelectorAll('#msRows input')[miss];if(f)f.focus();return}
