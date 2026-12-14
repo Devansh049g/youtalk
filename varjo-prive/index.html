@@ -104,11 +104,12 @@ body:not([data-pg])>.ft{display:none}
 .rod{position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px;background:linear-gradient(var(--rod),#8a6747);box-shadow:0 2px 3px rgba(0,0,0,.18)}
 .ritems{display:flex;gap:6px;justify-content:center;padding-top:3px}
 .ri{width:118px;position:relative}
-.swg{--a:2deg;transform-origin:50% 0;animation:pend var(--d,3s) ease-in-out infinite alternate}
+.swg{--a:2deg;transform-origin:50% 0;animation:pend var(--d,3s) ease-in-out infinite alternate;position:relative;isolation:isolate}
 @keyframes pend{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(var(--a))}}
-.hook{display:block;width:14px;height:22px;margin:0 auto;border:2px solid var(--rod);border-bottom:0;border-radius:8px 8px 0 0;position:relative;top:-6px}
-.hanger{height:14px;margin:-6px 8px 0;border-top:2px solid var(--rod);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(var(--rod),var(--rod)) 50% 0/2px 100% no-repeat}
-.ri a{display:block;text-decoration:none;position:relative}
+.swg::before,.swg::after{content:"";box-sizing:border-box}
+.swg::before{display:block;width:14px;height:22px;margin:0 auto;border:2px solid var(--rod);border-bottom:0;border-radius:8px 8px 0 0;position:relative;top:-6px}
+.swg::after{position:absolute;z-index:-1;top:16px;left:8px;right:8px;height:14px;border-top:2px solid var(--rod);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(var(--rod),var(--rod)) 50% 0/2px 100% no-repeat}
+.ri a{display:block;text-decoration:none;position:relative;margin-top:8px}
 .ri svg{height:clamp(130px,12vw,150px);width:100%;margin-top:-4px;filter:drop-shadow(0 7px 7px rgba(51,40,25,.16));transition:transform .25s}
 .ri a:hover svg,.ri a:focus-visible svg{transform:scale(1.04)}
 .lab{position:absolute;top:calc(100% - 4px);left:50%;z-index:3;min-width:160px;padding:8px 12px;background:var(--paper);border:1px solid var(--line);box-shadow:0 5px 14px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translate(-50%,-4px);transition:.2s;text-align:center;pointer-events:none}
@@ -228,7 +229,14 @@ body:not([data-pg])>.ft{display:none}
 .info{display:grid;gap:18px}
 @media(min-width:861px){.gal{position:sticky;top:96px}}
 @media(max-width:860px){.gal .main{aspect-ratio:1;max-height:60vh}.thumbs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;margin-top:8px}.thumbs button{flex:none;scroll-snap-align:start}}
-@media(max-width:600px){.crumb{padding:12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thumbs button{width:52px}.info{gap:13px}.info .box{padding:12px 14px}}
+@media(max-width:600px){.crumb{padding:8px 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info{gap:13px}.info .box{padding:12px 14px}
+/* phones: short photo with dots, Add to bag in the first screen */
+.pd{gap:14px}.gal{position:relative}.gal .main{aspect-ratio:auto;height:clamp(210px,29vh,300px);max-height:none}.gal .main .sv{width:auto;height:94%}.gal .main .sv svg{width:auto;height:100%}.thumbs button:only-child{display:none}
+.thumbs{position:absolute;left:0;right:0;bottom:4px;justify-content:center;gap:0;margin:0;overflow:visible}
+.thumbs button{width:28px;height:28px;aspect-ratio:auto;border:0;background:none;display:grid;place-items:center}.thumbs button>:not(.sr){display:none}
+.thumbs button::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.thumbs button[aria-current=true]{box-shadow:none}.thumbs button[aria-current=true]::after{background:var(--solid);box-shadow:0 0 0 2px #fff}
+#pdAdd~*{order:2}#pdMeta,#pdNameH{order:1;margin-top:0!important}}
 .info h1{font-size:clamp(28px,3vw,38px)}
 .info .pp{font-size:20px;font-weight:700}
 .info .pp s{font-weight:400;color:var(--mute);font-size:16px;margin-left:8px}
@@ -452,6 +460,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .fab{position:fixed;z-index:35;bottom:18px;display:flex;gap:8px;transition:bottom .3s}
 .fab.l{left:16px}.fab.r{right:16px}
 body.sticky-on .fab,body[data-pg=contact] .fab.r,body[data-pg=design] .fab.r{display:none}
+@media(max-width:600px){body[data-pg=product] .fab.r{display:none}}
 .fab button,.fab a{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(var(--veil),.16)}
 .fab .talk2{background:var(--solid);color:var(--onsolid);border-color:var(--solid)}
 .fab .lbl{color:inherit;font-size:inherit;margin:0}
@@ -1007,11 +1016,11 @@ const MOT={
 
 /* ---------- shared svg defs ---------- */
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
-const hid=c=>c.slice(1);
-const ALL=[...new Set([...THREADS.map(t=>t[1]),...MIX])];
-$('#gdefs').innerHTML=ALL.map(c=>`<pattern id="s${hid(c)}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.6" height="2.6" fill="${c}"/><rect width="1.1" height="2.6" fill="${shade(c,.2)}"/><rect x="2.1" width=".5" height="2.6" fill="${shade(c,-.3)}"/></pattern>
-<pattern id="k${hid(c)}" width="4" height="3.6" patternUnits="userSpaceOnUse"><rect width="4" height="3.6" fill="${shade(c,-.35)}"/><circle cx="1" cy="1" r="1.25" fill="${c}"/><circle cx="3" cy="2.8" r="1.25" fill="${c}"/><circle cx=".7" cy=".7" r=".4" fill="${shade(c,.35)}"/><circle cx="2.7" cy="2.5" r=".4" fill="${shade(c,.35)}"/></pattern>`).join('')+
-PALS.map(([n,[base,rose,leaf,dot]],i)=>`<pattern id="fl${i}" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="13" height="13" fill="${base}"/><circle cx="3" cy="3" r="1.2" fill="${shade(base,.3)}"/><circle cx="9" cy="1.6" r="1" fill="${dot}"/><ellipse cx="9.4" cy="6" rx="2.6" ry="1.2" fill="${leaf}" transform="rotate(-35 9.4 6)"/><circle cx="4.2" cy="8.8" r="2.7" fill="${rose}"/><circle cx="4.2" cy="8.8" r="1.1" fill="${shade(rose,-.35)}"/><circle cx="11" cy="11" r="1.1" fill="${dot}"/><circle cx="1.2" cy="12.2" r=".8" fill="${dot}"/><ellipse cx="7.6" cy="11.6" rx="1.7" ry=".8" fill="${leaf}" transform="rotate(30 7.6 11.6)"/></pattern>`).join('')+
+/* a thread colour's satin and knot fills join the defs when first drawn */
+const PATS=new Set();
+const hid=c=>{const h=c.slice(1);if(!PATS.has(h)){PATS.add(h);$('#gdefs').insertAdjacentHTML('beforeend',`<pattern id="s${h}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.6" height="2.6" fill="${c}"/><rect width="1.1" height="2.6" fill="${shade(c,.2)}"/><rect x="2.1" width=".5" height="2.6" fill="${shade(c,-.3)}"/></pattern>
+<pattern id="k${h}" width="4" height="3.6" patternUnits="userSpaceOnUse"><rect width="4" height="3.6" fill="${shade(c,-.35)}"/><circle cx="1" cy="1" r="1.25" fill="${c}"/><circle cx="3" cy="2.8" r="1.25" fill="${c}"/><circle cx=".7" cy=".7" r=".4" fill="${shade(c,.35)}"/><circle cx="2.7" cy="2.5" r=".4" fill="${shade(c,.35)}"/></pattern>`)}return h};
+$('#gdefs').innerHTML=PALS.map(([n,[base,rose,leaf,dot]],i)=>`<pattern id="fl${i}" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="13" height="13" fill="${base}"/><circle cx="3" cy="3" r="1.2" fill="${shade(base,.3)}"/><circle cx="9" cy="1.6" r="1" fill="${dot}"/><ellipse cx="9.4" cy="6" rx="2.6" ry="1.2" fill="${leaf}" transform="rotate(-35 9.4 6)"/><circle cx="4.2" cy="8.8" r="2.7" fill="${rose}"/><circle cx="4.2" cy="8.8" r="1.1" fill="${shade(rose,-.35)}"/><circle cx="11" cy="11" r="1.1" fill="${dot}"/><circle cx="1.2" cy="12.2" r=".8" fill="${dot}"/><ellipse cx="7.6" cy="11.6" rx="1.7" ry=".8" fill="${leaf}" transform="rotate(30 7.6 11.6)"/></pattern>`).join('')+
 `<filter id="raise" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".4"/></filter>
 <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
 <radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`+
@@ -1033,7 +1042,8 @@ const P={
  body:'M152,92 C132,96 114,100 100,112 L64,200 L38,352 L82,362 L113,214 L116,402 L284,402 L287,214 L318,362 L362,352 L336,200 L300,112 C286,100 268,96 248,92 Z',
  tee:'M154,92 C134,96 116,100 102,110 L52,172 L90,200 L117,172 L118,402 L282,402 L283,172 L310,200 L348,172 L298,110 C284,100 266,96 246,92 Z',
  kurti:'M164,90 C148,94 134,98 124,106 L92,186 L72,262 L104,270 L124,198 L122,296 L104,442 L296,442 L278,296 L276,198 L296,270 L328,262 L308,186 L276,106 C266,98 252,94 236,90 Z'};
-function garment(g,c,v){
+/* each garment view is drawn once into the defs in currentColor; previews <use> it */
+function drawG(g,c,v){
  const dk='rgba(0,0,0,.2)',dk2='rgba(0,0,0,.36)',lt='rgba(255,255,255,.4)';
  let s=`<ellipse cx="200" cy="${g==='kurti'?452:424}" rx="170" ry="16" fill="url(#cast)"/>`;
  if(g==='kurti'){
@@ -1047,7 +1057,7 @@ function garment(g,c,v){
   const cuff='M38,352 L82,362 L78,384 L33,374Z M362,352 L318,362 L322,384 L367,374Z';
   s+=`<path d="${cuff}" fill="${c}"/><path d="${cuff}" fill="${dk}"/><path d="M108,118 Q120,165 113,214 M292,118 Q280,165 287,214" stroke="${dk}" fill="none" stroke-width="1.4"/><path d="M60,250 q14,8 30,2 M340,250 q-14,8 -30,2 M52,300 q12,6 26,0 M348,300 q-12,6 -26,0" stroke="${dk}" fill="none" stroke-width="1.2"/>`;
   if(g==='shirt') s+=`<path d="M116,398 L284,398" stroke="${dk}" stroke-dasharray="3 3"/>`;
-  else s+=`<rect x="116" y="400" width="168" height="24" rx="3" fill="${c}"/><rect x="116" y="400" width="168" height="24" rx="3" fill="${dk}"/>${Array.from({length:14},(_,i)=>`<path d="M${122+i*12},404 v16" stroke="${dk}"/>`).join('')}`;
+  else s+=`<rect x="116" y="400" width="168" height="24" rx="3" fill="${c}"/><rect x="116" y="400" width="168" height="24" rx="3" fill="${dk}"/><path d="${Array.from({length:14},(_,i)=>`M${122+i*12},404 v16`).join('')}" stroke="${dk}"/>`;
  }
  if(g==='hoodie'){
   const hood='M138,104 C124,58 158,22 200,22 C242,22 276,58 262,104 C246,126 224,134 200,134 C176,134 154,126 138,104Z',pk='M146,300 L254,300 C262,332 270,360 274,384 L126,384 C130,360 138,332 146,300Z',bh='M140,104 C132,70 166,56 200,56 C234,56 268,70 260,104 L252,168 C238,190 220,198 200,198 C180,198 162,190 148,168Z';
@@ -1060,6 +1070,8 @@ function garment(g,c,v){
   s+=v==='f'?`<path d="M154,94 C166,120 234,120 246,94" fill="none" stroke="${c}" stroke-width="9"/><path d="M154,94 C166,120 234,120 246,94" fill="none" stroke="${dk2}" stroke-width="9"/>`:`<path d="M156,93 C170,106 230,106 244,93" fill="none" stroke="${dk2}" stroke-width="7"/>`;
  }
  return s}
+$('#gdefs').insertAdjacentHTML('beforeend',Object.keys(GAR).flatMap(g=>['f','b'].map(v=>`<g id="G${g}${v}">${drawG(g,'currentColor',v)}</g>`)).join(''));
+function garment(g,c,v){return `<use href="#G${g}${v}" color="${c}"/>`}
 
 /* ---------- embroidery ---------- */
 const SCAT=[[142,150],[258,138],[168,200],[244,214],[134,262],[232,276],[170,318],[262,330],[146,376],[236,384],[74,236],[326,232],[58,308],[342,306],[180,150],[262,176]];
@@ -1351,6 +1363,10 @@ $('#qsRes').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if
 
 /* ---------- bag ---------- */
 let BAG=store.get('vp-bag2',[]);
+/* a held Enter presses a button once, until released */
+let entDown=false;
+addEventListener('keydown',e=>{if(e.key!=='Enter')return;if((e.repeat||entDown)&&e.target.closest&&e.target.closest('button'))e.preventDefault();entDown=true},true);
+addEventListener('keyup',e=>{if(e.key==='Enter')entDown=false},true);addEventListener('blur',()=>{entDown=false});
 let lastAdd=[0,''];function addBag(it){const k=JSON.stringify([it.t,it.d,it.p]),now=Date.now();if(now-lastAdd[0]<800&&lastAdd[1]===k)return;lastAdd=[now,k];BAG.push(it);store.set('vp-bag2',BAG);renderBag();openBag(true)}
 function renderBag(){
  $('#bagCount').textContent=BAG.length;
@@ -1361,9 +1377,9 @@ function renderBag(){
  const sub=BAG.reduce((a,b)=>a+b.p,0);$('#bagTotal').textContent=inr(sub);$('#bagPay').textContent=inr(Math.max(0,sub-PAYSAVE));showCO(false);
  bagExtras();
 }
-let bagRet=null;const openBag=o=>{const d=$('#drawer'),was=d.classList.contains('on');d.classList.toggle('on',o);$('#scrim').classList.toggle('on',o);
+let bagRet=null,bagAt=0;const openBag=o=>{const d=$('#drawer'),was=d.classList.contains('on');if(o&&!was)bagAt=Date.now();d.classList.toggle('on',o);$('#scrim').classList.toggle('on',o);
  if(o&&!was){bagRet=document.activeElement;setTimeout(()=>$('#bagClose').focus(),60)}else if(!o&&was&&bagRet&&d.contains(document.activeElement)){bagRet.focus();bagRet=null}if(!o)showCO(false)};
-$('#bagOpen').onclick=()=>openBag(true);$('#bagClose').onclick=()=>openBag(false);$('#scrim').onclick=()=>openBag(false);
+$('#bagOpen').onclick=()=>openBag(true);$('#bagClose').onclick=()=>openBag(false);$('#scrim').onclick=()=>{if(Date.now()-bagAt>400)openBag(false)};
 $('#items').addEventListener('click',e=>{if(e.target.closest('a'))openBag(false);const b=e.target.closest('[data-rm]');if(b){const i=+b.dataset.rm;BAG.splice(i,1);if(typeof repriceSets==='function')repriceSets();store.set('vp-bag2',BAG);renderBag();const n=document.querySelector(`#items [data-rm="${Math.min(i,BAG.length-1)}"]`)||$('#bagClose');n.focus()}});
 /* checkout: an honest end state, no payment form in the demo */
 const PAYSAVE=50;
@@ -1405,8 +1421,11 @@ $('#bDay').textContent='Next available: '+dayTxt;
 const SL=['10:30','11:15','12:00','14:30','15:15','16:00','17:30','18:15'];
 $('#slots').innerHTML=SL.map((s,i)=>`<button type="button" aria-pressed="false" data-s="${i}">${s}</button>`).join('');
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;slot=+b.dataset.s;[...$('#slots').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===slot))});
+/* India +91 or no code: 10 digits; UAE +971: 9 digits; not all zeros */
+const phoneOK=v=>{v=v.trim();const d=v.replace(/\D/g,''),cc=v[0]!=='+'?'':d.startsWith('971')?'971':d.startsWith('91')?'91':'',loc=d.slice(cc.length);
+ return /^[+\d][\d\s-]{6,15}$/.test(v)&&loc.length>=(cc==='971'?9:cc||v[0]!=='+'?10:7)&&/[1-9]/.test(loc)};
 $('#book').addEventListener('submit',e=>{e.preventDefault();const ok=$('#bOk');
- ok.textContent=slot<0?'Choose a time first.':`Held on this page: ${WHAT[what].toLowerCase()} call, ${dayTxt} at ${SL[slot]} for ${$('#bName').value.trim()}. On the live site this request goes to the studio, which confirms on WhatsApp.`;ok.classList.add('on')});
+ ok.textContent=slot<0?'Choose a time first.':!phoneOK($('#bPhone').value)?'Enter a WhatsApp number with country code, like +91 98765 43210.':`Held on this page: ${WHAT[what].toLowerCase()} call, ${dayTxt} at ${SL[slot]} for ${$('#bName').value.trim()}. On the live site this request goes to the studio, which confirms on WhatsApp.`;ok.classList.add('on')});
 $('#news').addEventListener('submit',e=>{e.preventDefault();toast($('#newsIn').value.includes('@')?'Thanks. Sign-up connects to your mailing list at launch.':'Enter an email address')});
 
 
@@ -1447,7 +1466,7 @@ let WISH=store.get('vp-wish',[]);
 const isW=id=>WISH.includes(id);
 const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>';
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
-const card=x=>`<div class="pcw"><a class="pc" href="#${x.id}"><div class="ph">${x.cp?'<span class="tag">Sale</span>':''}${x.per?'<span class="tag l">Personalise</span>':''}${x.img?`<img class="a" ${pic(x.img[0])} alt="${esc(x.n)}" loading="lazy"><div class="sv b" style="background:var(--tile)">${svgOf(x)}</div>`:`<div class="sv a">${svgOf(x)}</div>`}</div><span class="nm">${esc(x.n)}</span><span class="pr">${priceHTML(x)}</span></a><div class="ov"><button class="wh" data-wish="${x.id}" aria-pressed="${isW(x.id)}" aria-label="Save ${esc(x.n)} to wishlist">${HEART}</button><button class="qv" data-qv="${x.id}" aria-label="Quick view of ${esc(x.n)}">${PLUS}</button></div></div>`;
+const card=x=>`<div class="pcw"><a class="pc" href="#${x.id}"><div class="ph">${x.cp?'<span class="tag">Sale</span>':''}${x.per?'<span class="tag l">Personalise</span>':''}${x.img?`<img class="a" ${pic(x.img[0])} alt="${esc(x.n)}" loading="lazy"><div class="sv b" style="background:var(--tile)" data-lz="${x.id}"></div>`:`<div class="sv a">${svgOf(x)}</div>`}</div><span class="nm">${esc(x.n)}</span><span class="pr">${priceHTML(x)}</span></a><div class="ov"><button class="wh" data-wish="${x.id}" aria-pressed="${isW(x.id)}" aria-label="Save ${esc(x.n)} to wishlist">${HEART}</button><button class="qv" data-qv="${x.id}" aria-label="Quick view of ${esc(x.n)}">${PLUS}</button></div></div>`;
 
 const COLL={all:['Shop all','Every piece we make, ready to personalise.',()=>true],
  hoodies:['Hoodies & sweatshirts','Heavy fleece, stitched by hand.',x=>x.c==='hoodies'],
@@ -1475,7 +1494,11 @@ setInterval(()=>{if(!still($('#hero')))showHero(hi+1)},6500);
 
 /* hanger rail */
 const RAIL=PRODUCTS.filter(x=>x.best||x.c==='kurtis').slice(0,9);
-$('#rail').innerHTML=RAIL.map((x,i)=>`<div class="ri"><div class="swg" style="--a:${(1.4+(i%3)*.6).toFixed(1)}deg;--d:${(2.6+(i%4)*.35).toFixed(2)}s;animation-delay:-${(i*.7).toFixed(1)}s"><span class="hook"></span><div class="hanger"></div><a href="#${x.id}">${svgOf(x)}<span class="lab"><b>${esc(x.n)}</b><span>${inr(x.p)}</span></span></a></div></div>`).join('');
+/* rail garments off to the side are drawn as they scroll near */
+const lzSvg=x=>{const v=svgOf(x);return v.slice(0,v.indexOf('>'))+` data-lz="${x.id}"></svg>`};
+$('#rail').innerHTML=RAIL.map((x,i)=>`<div class="ri"><div class="swg" style="--a:${(1.4+(i%3)*.6).toFixed(1)}deg;--d:${(2.6+(i%4)*.35).toFixed(2)}s;animation-delay:-${(i*.7).toFixed(1)}s"><a href="#${x.id}">${lzSvg(x)}<span class="lab"><b>${esc(x.n)}</b><span>${inr(x.p)}</span></span></a></div></div>`).join('');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.outerHTML=svgOf(PBY[e.target.dataset.lz])}}),{root:$('.rscroll'),rootMargin:'0px 240px'});document.querySelectorAll('#rail [data-lz]').forEach(el=>io.observe(el))}
+else document.querySelectorAll('#rail [data-lz]').forEach(el=>el.outerHTML=svgOf(PBY[el.dataset.lz]));
 
 /* banner slideshow */
 const BAN=[['tulip-chest','Small details, kept close','French-knot tulips on soft fleece.','Shop hoodies','hoodies'],['daisy-shirt','Everyday shirts, in bloom','Little daisies in every colour.','Explore the collection','tees-and-shirts'],['quote','Words worth keeping','A line from someone you love, in a handwritten stitch.','Start a custom order','custom-order']];
@@ -1497,6 +1520,8 @@ function carousel(track,dots,arrows){
  draw();
 }
 $('#bestT').innerHTML=PRODUCTS.filter(x=>x.best).map(card).join('');
+/* a photo card's design preview is drawn on first hover */
+document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.pc'),v=c&&c.querySelector('.sv[data-lz]');if(v){v.innerHTML=svgOf(PBY[v.dataset.lz]);v.removeAttribute('data-lz')}});
 carousel('#bestT','#bestD');
 const LOVED=[['dhaliwal','Dhaliwal in burgundy French knots, pink roses and tiny pearls.','rosebud-surname-hoodie'],['dhillon','Dhillon in rose-filled letters, with a signature stitched on the cuff.','floral-surname-hoodie'],['tulip-chest','A tulip pair in raised French knots on white fleece.','tulip-pair-hoodie'],['quote','“Heimkehr ist immer erlaubt”, with a tiny pink heart.','coming-home-hoodie'],['garland-tee','A rose garland that follows the neckline.','rose-garland-tee'],['daisy-shirt','Daisies in every colour, down to the cuffs.','daisy-scatter-shirt'],['toor','Toor in autumn florals on sand.','wildflower-name-hoodie']];
 $('#lovedT').innerHTML=LOVED.map(([im,c,id])=>{const x=PBY[id];return `<div class="lc"><div class="im"><img ${pic(im,'(max-width:600px) 90vw, 420px')} alt="" loading="lazy"></div><p>${esc(c)}</p><a class="pr" href="#${id}"><span class="th"><img ${pic(x.img[0])} alt="" loading="lazy"></span><span><span>${esc(x.n)}</span></span></a></div>`}).join('');
@@ -1521,6 +1546,8 @@ function renderColl(){
 $('#gBig').onclick=()=>{dense=false;$('#gBig').setAttribute('aria-pressed',true);$('#gSmall').setAttribute('aria-pressed',false);renderColl()};
 $('#gSmall').onclick=()=>{dense=true;$('#gBig').setAttribute('aria-pressed',false);$('#gSmall').setAttribute('aria-pressed',true);renderColl()};
 
+/* bag title without the sample name a personalised piece shows */
+const bagT=x=>{const T=x.t!=null?TPL[x.t]:null,f=x.per&&T&&T.L.find(l=>!l.type||l.type==='text'),sn=f&&f.text.toLowerCase();return sn&&x.n.toLowerCase().startsWith(sn+' ')?x.n.slice(sn.length+1).replace(/^./,c=>c.toUpperCase()):x.n};
 /* product page */
 let pdSize=store.get('vp-size','M');
 function renderProduct(x){
@@ -1539,7 +1566,7 @@ function renderProduct(x){
  ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="${esc(firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-8px">We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.</p>
  <details class="addl"><summary>Add a date or a second line, +₹350</summary><label class="fld" style="margin-top:10px"><span class="sr">Date or second line</span><input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label></details>`:''}
  ${x.brand||per?'':'<label class="fld">Notes for the studio (optional)<input type="text" id="pdNote" placeholder="Thread colour, placement"></label>'}
- <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b><br><span class="small">Add a note, leave the price off, wrap it.</span></span></label>
+ <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b> <span class="small">Add a note or wrap it.</span></span></label>
   <div class="gift" id="pdGiftB"><label class="fld">Gift note<textarea id="pdGN" maxlength="150" placeholder="Happy birthday, Maa. Love, Rohan"></textarea></label><span class="small" id="pdGC">150 characters left</span>
   <label class="chk"><input type="checkbox" id="pdHide" checked><span>Leave the price off the packing slip</span></label>
   <label class="chk"><input type="checkbox" id="pdBox"><span>Wrap it in our matte black box with a ribbon, +₹199</span></label></div></div>
@@ -1579,8 +1606,7 @@ function renderProduct(x){
  $('#pdAdd').onclick=()=>{if($('#pdName')&&!nm()){toast('Add the name or words to embroider');$('#pdName').focus();return}
   if($('#pdName')&&nameIssue(nm())){live();$('#pdName').focus();toast('Check the name before adding');return}
   const note=$('#pdNote')?$('#pdNote').value.trim():'',g=$('#pdGift').checked,gn=$('#pdGN').value.trim();
-  const sn=firstText&&firstText.text.toLowerCase(),tt=per&&nm()&&sn&&x.n.toLowerCase().startsWith(sn+' ')?x.n.slice(sn.length+1).replace(/^./,c=>c.toUpperCase()):x.n;
-  addBag({id:x.id,t:tt,d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note,g&&('Gift'+($('#pdBox').checked?', wrapped':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:x.p+extra(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
+  addBag({id:x.id,t:bagT(x),d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note&&'Note: '+note,g&&('Gift'+($('#pdBox').checked?', wrapped':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:x.p+extra(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
  $('#pdEdit').onclick=()=>{
   if(x.brand){commit(()=>{S.g='hoodie';S.color=x.st.color;S.brand=x.brand;S.base=x.p;S.view='f';S.size=pdSize;S.layers=[];S.sel=0;fixPlaces()});go('design');toast(x.brand+' hoodie loaded. Add your text or a motif.');return}
   commit(()=>{const T=TPL[x.t];S.g=T.g;S.color=T.c;S.brand='';S.base=0;S.layers=T.L.map(mk);S.sel=0;S.size=pdSize;S.view=pview(T.g,S.layers[0]);
@@ -1604,7 +1630,7 @@ $('#coFile').onchange=e=>setRef(e.target.files[0]);
 $('#coForm').addEventListener('submit',e=>{e.preventDefault();const req=['#coName','#coPhone','#coEmail','#coOcc','#coQty','#coProd','#coSize','#coCol','#coDet'];
  const miss=req.filter(s=>!$(s).value.trim());const out=$('#coSent');out.classList.add('on');out.setAttribute('role','alert');
  if(miss.length){out.textContent='Please fill in every field marked with a star.';$(miss[0]).focus();return}
- const bad=[[!/^[+\d][\d\s-]{6,15}$/.test($('#coPhone').value.trim())||!/[1-9]/.test($('#coPhone').value),'#coPhone','Enter a phone number with country code, like +91 98765 43210.'],[!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#coEmail').value.trim()),'#coEmail','Enter an email address like name@example.com.'],[!/^[1-9]\d{0,3}$/.test($('#coQty').value.trim()),'#coQty','Enter the number of pieces as a number, like 2.']].find(b=>b[0]);
+ const bad=[[!phoneOK($('#coPhone').value),'#coPhone','Enter a phone number with country code, like +91 98765 43210.'],[!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#coEmail').value.trim()),'#coEmail','Enter an email address like name@example.com.'],[!/^[1-9]\d{0,3}$/.test($('#coQty').value.trim()),'#coQty','Enter the number of pieces as a number, like 2.']].find(b=>b[0]);
  if(bad){out.textContent=bad[2];$(bad[1]).focus();return}
  out.textContent=`Thank you, ${$('#coName').value.trim()}. Your request for ${$('#coQty').value.trim()} ${$('#coProd').value.toLowerCase()} piece(s) is ready. On the live site it goes to the studio, which replies on WhatsApp or email to discuss your design.`});
 
@@ -1794,9 +1820,8 @@ $('#msRows').addEventListener('click',e=>{const b=e.target.closest('[data-rmr]')
 $('#msAdd').onclick=()=>{if(MSR.length<4){MSR.push({id:'tulip-pair-hoodie',name:'',size:'M'});renderMS()}};
 $('#msBag').onclick=()=>{const miss=MSR.findIndex(r=>(PBY[r.id]||MSP[0]).per&&!r.name.trim());
  if(miss>=0){toast('Add a name for piece '+(miss+1));const f=document.querySelectorAll('#msRows input')[miss];if(f)f.focus();return}
- const off=msOff(),n=MSR.length,gid=Date.now();MSR.forEach(r=>{const x=PBY[r.id]||MSP[0];BAG.push({id:x.id,set:gid,base:x.p,dd:[x.per?'Embroider: '+r.name.trim():r.name.trim(),'Size '+r.size].filter(Boolean).join(' · '),t:x.n,d:[`Matching set of ${n}`,x.per?'Embroider: '+r.name.trim():r.name.trim(),'Size '+r.size].filter(Boolean).join(' · '),p:Math.round(x.p*(1-off)),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})});
+ const off=msOff(),n=MSR.length,gid=Date.now();MSR.forEach(r=>{const x=PBY[r.id]||MSP[0],nt=r.name.trim(),dd=[x.per?'Embroider: '+nt:nt&&'Note: '+nt,'Size '+r.size].filter(Boolean).join(' · ');BAG.push({id:x.id,set:gid,base:x.p,dd,t:bagT(x),d:`Matching set of ${n} · `+dd,p:Math.round(x.p*(1-off)),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})});
  store.set('vp-bag2',BAG);renderBag();openBag(true)};
-renderMS();
 function repriceSets(){const G={};BAG.forEach(b=>{if(b.set)(G[b.set]=G[b.set]||[]).push(b)});
  Object.values(G).forEach(L=>{const n=L.length,off=n>=3?.15:n===2?.10:0;L.forEach(b=>{b.p=Math.round(b.base*(1-off));b.d=(n>1?`Matching set of ${n} · `:'')+b.dd;if(n<2){delete b.set}})})}
 
