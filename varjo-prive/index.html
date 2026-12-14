@@ -6,7 +6,7 @@
 <title>VARJO_PRIVÉ embroidery studio</title>
 <meta name="description" content="VARJO_PRIVÉ hand-embroiders names, florals and handwritten words onto hoodies, sweatshirts, tees, shirts and kurtis. Shop the edit or design your own, delivered across India and the UAE.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%23c98f6e' d='M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar, add-ons and an order summary, recently viewed pieces, collection filters, a custom order form with stitch prices, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
+<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar, add-ons and an order summary, recently viewed pieces, collection filters, a custom order form with stitch prices, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, previews a photo of handwriting or a drawing in thread, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- only the families the logo and the studio's text styles (STY) use; loaded without blocking first paint -->
@@ -356,6 +356,7 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .sum .btn{border-color:var(--ink);padding:0 10px}
 .sum .btn.solid{background:var(--solid);color:var(--onsolid);border-color:var(--solid)}
 .sum .btn.solid:disabled{opacity:.45;cursor:not-allowed}
+.tskip{margin-top:12px}.tskip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0;border:0}
 
 /* templates */
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
@@ -758,6 +759,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <!-- DESIGN STUDIO -->
 <main class="pg" id="pg-design">
   <div class="wrap">
+    <button class="btn tskip" id="toTpl">Skip to templates</button>
     <div class="studio-h"><h1>Design yours</h1><p class="lede">Start with a name, or build it piece by piece. Your design is saved in this browser as you work.</p>
       <div class="qs"><label class="f">Your name or a few words<input type="text" id="qsIn" maxlength="30" autocomplete="off" aria-describedby="qsNote"></label><p class="hint" id="qsNote" aria-live="polite"></p><div class="qsr" id="qsRes"></div></div></div>
     <div class="cz">
@@ -766,7 +768,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
           <div class="seg" role="group" aria-label="View"><button id="vFront" aria-pressed="true">Front</button><button id="vBack" aria-pressed="false">Back</button></div>
           <span class="small" id="stageLabel"></span>
         </div>
-        <div class="canvas" id="canvas"></div>
+        <div class="canvas" id="canvas" tabindex="-1"></div>
         <div class="tools">
           <button class="tbtn" id="undo">Undo</button><button class="tbtn" id="redo">Redo</button>
           <button class="tbtn" id="zoom" aria-pressed="false">Zoom in</button><button class="tbtn" id="reset">Start over</button>
@@ -785,7 +787,8 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
         <div class="step"><h2>Fabric colour <small id="cName"></small></h2><div class="swrow" id="cOpts"></div></div>
         <div class="step"><h2>Embroidery <small>up to 3 pieces</small></h2>
           <div class="layers" id="layers"></div>
-          <div class="opts"><button class="opt" id="addText">Add words</button><button class="opt" id="addMotif">Add a motif</button></div>
+          <div class="opts"><button class="opt" id="addText">Add words</button><button class="opt" id="addMotif">Add a motif</button><button class="opt" id="addDraw" aria-describedby="drawTip">Add handwriting</button></div>
+          <p class="hint" id="drawTip">Handwriting, a signature or a drawing. Black felt-tip on plain white paper, photographed flat, works best.</p><input type="file" id="drawIn" accept="image/*" hidden>
         </div>
         <div class="step" id="edit"><h2>Edit piece <small id="editWhich"></small></h2><div id="editBody" style="display:grid;gap:16px"></div></div>
         <div class="sum" aria-live="polite">
@@ -802,7 +805,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     </div>
     <div class="band2">
       <div class="head" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:40px 0 24px">
-        <div><h2 style="font-size:clamp(26px,3vw,34px)">Start from a template</h2><p class="lede">Our signature designs as editable starting points.</p></div>
+        <div><h2 style="font-size:clamp(26px,3vw,34px)" id="tplH">Start from a template</h2><p class="lede">Our signature designs as editable starting points.</p></div>
         <div class="filters" id="tFilter" role="group" aria-label="Filter templates"></div>
       </div>
       <div class="tg" id="tGrid"></div>
@@ -1011,7 +1014,9 @@ $('#gdefs').innerHTML=ALL.map(c=>`<pattern id="s${hid(c)}" width="2.6" height="2
 PALS.map(([n,[base,rose,leaf,dot]],i)=>`<pattern id="fl${i}" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="13" height="13" fill="${base}"/><circle cx="3" cy="3" r="1.2" fill="${shade(base,.3)}"/><circle cx="9" cy="1.6" r="1" fill="${dot}"/><ellipse cx="9.4" cy="6" rx="2.6" ry="1.2" fill="${leaf}" transform="rotate(-35 9.4 6)"/><circle cx="4.2" cy="8.8" r="2.7" fill="${rose}"/><circle cx="4.2" cy="8.8" r="1.1" fill="${shade(rose,-.35)}"/><circle cx="11" cy="11" r="1.1" fill="${dot}"/><circle cx="1.2" cy="12.2" r=".8" fill="${dot}"/><ellipse cx="7.6" cy="11.6" rx="1.7" ry=".8" fill="${leaf}" transform="rotate(30 7.6 11.6)"/></pattern>`).join('')+
 `<filter id="raise" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".4"/></filter>
 <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
-<radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+<radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`+
+/* a customer's drawing as thread: dark strokes become the thread colour, the paper turns clear */
+THREADS.map(t=>`<filter id="d${hid(t[1])}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.33 -.33 -.34 1 0"/><feComponentTransfer result="ink"><feFuncA type="linear" slope="4" intercept="-.1"/></feComponentTransfer><feFlood flood-color="${t[1]}"/><feComposite in2="ink" operator="in"/><feDropShadow dx=".6" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".4"/></filter>`).join('');
 const tname=c=>c==='mix'?'Mixed':(THREADS.find(t=>t[1]===c)||['Custom'])[0];
 /* closest stranded-cotton shade, shown as a reference for the studio */
 const DMC={'#eadfca':'Ecru','#f7f3ea':'3865','#1b1a19':'310','#e8a888':'353','#d6336c':'3804','#c62a3a':'321','#7a2436':'902','#e7a0ae':'3326','#5f8a4e':'987','#9fae92':'523','#c9a14a':'729','#26355c':'336','#9cbcd6':'3325','#b9bcc0':'415'};
@@ -1083,16 +1088,20 @@ function piece(L,g){
   const w=maxW||150, fs=Math.min(base,w/(S[5]*Math.max(txt.length,1)))*L.scale;
   const fill=S[4]==='flo'?`url(#fl${L.pal||0})`:S[4]==='knot'?`url(#k${hid(col)})`:S[4]==='sat'?`url(#s${hid(col)})`:col;
   const rot=r?` transform="rotate(${r} ${x} ${y})"`:'';
-  const heart=L.heart?`<tspan fill="#d6336c" stroke="none" font-family="Manrope,sans-serif" font-size="${(fs*.38).toFixed(1)}" dx="${(fs*.12).toFixed(1)}">♥</tspan>`:'';
+  const heart=L.heart?`<tspan fill="#d6336c" stroke="none" font-family="Georgia,serif" font-size="${(fs*.38).toFixed(1)}" dx="${(fs*.12).toFixed(1)}">♥</tspan>`:'';
   const open=L.quote?`<tspan fill="#d6336c" stroke="none">“</tspan>`:'';
   let inner=esc(txt);
   if(L.style==='mono'&&txt.length===3) inner=txt.split('').map((ch,i)=>`<tspan font-size="${(i===1?1.35:1)*fs}">${esc(ch)}</tspan>`).join('');
   return `<text${rot} x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${S[1]}" font-weight="${S[2]}" font-size="${fs.toFixed(1)}" fill="${fill}" ${S[4]==='solid'?'':`stroke="${S[4]==='flo'?'rgba(0,0,0,.25)':shade(col,-.4)}" stroke-width=".5"`} filter="url(#raise)">${open}${inner}${heart}</text>`;
  }
+ if(L.type==='draw'){if(!L.img)return '';const [w,h]=dbox(pl,L),th=THREADS.some(t=>t[1]===L.thread)?L.thread:'#1b1a19';
+  return `<image href="${L.img}" x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" filter="url(#d${hid(th)})"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`}
  const k=base*1.3/100*L.scale;
  return spots(mode,x,y,hw).map(([px,py,s,a],i)=>{const kk=k*s*({arc:1.25,row:.95,scatter:1}[mode]||1),c=L.thread==='mix'?MIX[i%MIX.length]:col;
   return `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(r||0)+a}) scale(${kk.toFixed(3)})" filter="url(#raise)">${motif(L.motif,c,kk)}</g>`}).join('');
 }
+/* a drawing fills the spot's width or a few letters' height, whichever it meets first */
+const dbox=(p,l)=>{const ar=l.ar||2,w=Math.min((p[7]||150)*.9,p[5]*2.4*ar)*l.scale;return [w,w/ar]};
 const pview=(g,l)=>(PL[g].find(p=>p[0]===l.place)||PL[g][0])[2];
 function svg(st,v){
  const g=st.g,L=(st.layers||[]).filter(l=>pview(g,l)===v);
@@ -1110,6 +1119,10 @@ const snap=()=>JSON.stringify(S);
 function fkey(el){if(!el||el===document.body||!$('#pg-design').contains(el))return null;if(el.id)return '#'+el.id;const a=[...el.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return a?el.tagName.toLowerCase()+a:null}
 function commit(fn){hist.push(snap());if(hist.length>60)hist.shift();fut=[];const k=fkey(document.activeElement);fn();render();if(k){let el=document.querySelector('#pg-design '+k);if(!el||el.disabled)el=$('#tIn')||$('#layers [aria-current=true] .pick')||$('#addText');if(el&&el!==document.activeElement)el.focus({preventScroll:true})}}
 const lay=()=>S.layers[S.sel]||S.layers[0];
+/* anything but letters, digits, spaces and everyday punctuation cannot be stitched (emoji, ★, ✿) */
+const NOSTITCH=/[^\p{L}\p{M}\p{N}\s.,!?'"‘’“”&@#()\-:;\/+]/gu;
+const pcName=l=>l.type==='text'?l.text.trim():l.type==='draw'?'Your drawing':MOT[l.motif][0];
+const isLive=l=>l.type!=='text'||l.text.trim();
 const plOf=l=>PL[S.g].find(p=>p[0]===l.place)||PL[S.g][0];
 const plName=p=>p[1]+(p[2]==='b'&&!/back/i.test(p[1])?' (back)':'');
 const shown=l=>{let t=(l.text||'').trim();if(STY[l.style][3])t=t.toUpperCase();if(l.style==='mono')t=t.replace(/[^A-Za-z]/g,'').slice(0,3);return t};
@@ -1118,9 +1131,10 @@ const realW=(p,g)=>p[7]?(p[7]<=40&&p[0]==='sleeve'?8:g==='kurti'&&p[0]==='yoke'?
 function meas(l){const p=plOf(l),A=realW(p,S.g),k=p[7]?A/p[7]:.2;
  if(l.type==='text'){const St=STY[l.style],t=shown(l),n=Math.max(t.length,1),fs=Math.min(p[5],(p[7]||150)/(St[5]*n))*l.scale,min=MINH[l.style]||1;
   const h=fs*.7*k,w=St[5]*n*fs*k;return {t,h,w,A,min,fit:l.style==='mono'?3:Math.max(1,Math.floor(A/(St[5]*min/.7))),small:!!t&&h<min-.05,wide:!!t&&w>A*1.04}}
+ if(l.type==='draw'){const [w,h]=dbox(p,l);return {w:w*k,h:h*k,A,wide:w*k>A*1.04}}
  const n=spots(p[8],p[3],p[4]).length;return {n,w:p[5]*1.3*l.scale*k*({arc:.9,row:.95}[p[8]]||1),A}}
-const sizeTxt=(l,m)=>l.type==='text'?`Letters about ${cm(m.h)} tall, ${cm(m.w)} across`:m.n>1?`${m.n} motifs, each about ${cm(m.w)} across`:`About ${cm(m.w)} across`;
-const issue=(l,m)=>l.type!=='text'?'':m.small?'small':m.wide?'wide':'';
+const sizeTxt=(l,m)=>l.type==='text'?`Letters about ${cm(m.h)} tall, ${cm(m.w)} across`:l.type==='draw'?`About ${cm(m.w)} across, ${cm(m.h)} tall`:m.n>1?`${m.n} motifs, each about ${cm(m.w)} across`:`About ${cm(m.w)} across`;
+const issue=(l,m)=>l.type==='motif'?'':m.small?'small':m.wide?'wide':'';
 
 /* ---------- templates ---------- */
 const TPL=[
@@ -1137,7 +1151,7 @@ const TPL=[
  {n:'Varsity back',d:'Bold name across the back',f:'classic',g:'hoodie',c:'#1f2a44',L:[{text:'Kabir',style:'varsity',place:'back',thread:'#eadfca'},{text:'K',style:'varsity',place:'lchest',thread:'#eadfca'}]},
  {n:'Paisley hem kurti',d:'Gold paisley border and a name at the yoke',f:'kurti',g:'kurti',c:'#2b3a67',L:[{type:'motif',motif:'paisley',place:'hem',thread:'#c9a14a'},{text:'Ishita',style:'sig',place:'yoke',thread:'#c9a14a'}]},
  {n:'Festive rose kurti',d:'Rose garland neckline, hidden name',f:'kurti',g:'kurti',c:'#efe7d6',L:[{type:'motif',motif:'rose',place:'neck',thread:'#b8336a'},{text:'Nani',style:'hand',place:'nape',thread:'#7a2436',heart:true}]}];
-const loadT=i=>{const t=TPL[i];commit(()=>{S.g=t.g;S.color=t.c;S.brand='';S.base=0;S.layers=t.L.map(mk);S.sel=0;S.view=pview(t.g,S.layers[0])});go('design');toast('Template loaded. Make it yours.')};
+const loadT=i=>{const t=TPL[i];commit(()=>{S.g=t.g;S.color=t.c;S.brand='';S.base=0;S.layers=t.L.map(mk);S.sel=0;S.view=pview(t.g,S.layers[0])});go('design');toStage();$('#canvas').focus({preventScroll:true});toast('Template loaded. Make it yours.')};
 let tF='all';
 const TF=[['all','All'],['floral','Floral letters'],['knot','French knots'],['words','Handwritten'],['garland','Garlands'],['classic','Classic'],['kurti','Kurtis']];
 function renderT(){
@@ -1149,7 +1163,7 @@ function renderT(){
   return `<button class="tcard" data-t="${t.i}"><div class="pic">${svg(st,bestView(st))}</div><div class="t"><b>${esc(t.n)}</b><span>${esc(t.d)} · ${GAR[t.g].n}</span></div></button>`}).join('');
 }
 let tAll=false;
-$('#tFilter').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){tF=b.dataset.k;tAll=false;renderT()}});
+$('#tFilter').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){tF=b.dataset.k;tAll=false;renderT();$(`#tFilter [data-k="${tF}"]`).focus()}});
 $('#tGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)loadT(+b.dataset.t)});
 
 /* ---------- customiser ---------- */
@@ -1159,10 +1173,10 @@ function fixPlaces(old){const G=PL[S.g],fits=(l,p)=>l.type==='motif'||!p[8],has=
   const sc=p=>o?(!!p[8]!==!!o[8])*1e3+(p[2]!==o[2])*100+Math.abs(wd(p,S.g)-wd(o,old)):0;l.place=(free.sort((a,b)=>sc(a)-sc(b))[0]||can[0])[0];used.push(l.place)});
  const cs=COLS[GAR[S.g].cols];if(!cs.find(c=>c[1]===S.color)) S.color=cs[0][1]}
 function cost(l){const p=plOf(l);
- if(l.type==='text'){if(!l.text.trim())return 0;const c={floral:1499,knot:999,hand:599,sig:499}[l.style]||349;return p[0]==='back'?Math.round(c*1.4):c}
+ if(l.type!=='motif'){if(!isLive(l))return 0;const c=l.type==='draw'?899:{floral:1499,knot:999,hand:599,sig:499}[l.style]||349;return p[0]==='back'?Math.round(c*1.4):c}
  if(p[8])return 1299;return {tulips:699,rose:699,daisy:399}[l.motif]||299}
-function price(){let p=S.base||GAR[S.g].p;const lines=S.layers.map(l=>[(l.type==='text'?'"'+l.text.trim()+'" · '+STY[l.style][0]:MOT[l.motif][0])+' · '+plOf(l)[1],cost(l)]).filter(x=>x[1]);lines.forEach(x=>p+=x[1]);return {p,lines}}
-let skipEdit=false,proofSig='';
+function price(){let p=S.base||GAR[S.g].p;const lines=S.layers.map(l=>[(l.type==='text'?'"'+l.text.trim()+'" · '+STY[l.style][0]:pcName(l))+' · '+plOf(l)[1],cost(l)]).filter(x=>x[1]);lines.forEach(x=>p+=x[1]);return {p,lines}}
+let skipEdit=false,proofSig='',xOpen=false;
 function render(){
  const v=S.view,cs=COLS[GAR[S.g].cols];
  $('#canvas').innerHTML=svg(S,v);
@@ -1175,11 +1189,11 @@ function render(){
  $('#gPrice').textContent=(S.brand?S.brand+' · ':'')+inr(S.base||GAR[S.g].p)+' · '+GAR[S.g].d;
  $('#cOpts').innerHTML=(S.brand?cs.filter(c=>c[1]===S.color).concat(cs.some(c=>c[1]===S.color)?[]:[['Brand colour',S.color]]):cs).map(([nm,c])=>`<button class="sw" style="background:${c}" aria-label="${nm}" aria-pressed="${c===S.color}" data-c="${c}"></button>`).join('');
  $('#size').value=S.size;$('#fit').value=S.fit;
- $('#layers').innerHTML=S.layers.map((l,i)=>`<div class="layer" aria-current="${i===S.sel}"><button class="pick" data-sel="${i}"><span>${l.type==='text'?esc(l.text||'Empty'):MOT[l.motif][0]}</span><small>${l.type==='text'?STY[l.style][0]:'Motif'} · ${plOf(l)[1]} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]:tname(l.thread)}</small></button><button class="x" data-del="${i}" aria-label="Remove piece">×</button></div>`).join('')||'<p class="small">No embroidery yet. Add words or a motif.</p>';
- $('#addText').disabled=$('#addMotif').disabled=S.layers.length>=3;
+ $('#layers').innerHTML=S.layers.map((l,i)=>`<div class="layer" aria-current="${i===S.sel}"><button class="pick" data-sel="${i}"><span>${l.type==='text'?esc(l.text||'Empty'):pcName(l)}</span><small>${l.type==='text'?STY[l.style][0]:l.type==='draw'?'Drawing':'Motif'} · ${plOf(l)[1]} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]:tname(l.thread)}</small></button><button class="x" data-del="${i}" aria-label="Remove piece">×</button></div>`).join('')||'<p class="small">No embroidery yet. Add words or a motif.</p>';
+ $('#addText').disabled=$('#addMotif').disabled=$('#addDraw').disabled=S.layers.length>=3;
  renderEdit()}
  const pr=price();
- const live=S.layers.filter(l=>l.type==='motif'||l.text.trim()),M=live.map(meas);
+ const live=S.layers.filter(isLive),M=live.map(meas);
  let st=0;live.forEach((l,i)=>{st+=(l.type==='text'?stitches([l]):2600*(M[i].n>1?M[i].n*.4:1))*l.scale*l.scale});
  const hr=hrs(st),out=addWork(new Date(),1+Math.min(10,7+Math.floor(hr/6)));
  $('#sumList').innerHTML=`<dt>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)} · ${esc(cn)} · ${S.size}, ${S.fit.toLowerCase()}</dt><dd>${inr(S.base||GAR[S.g].p)}</dd>`+(pr.lines.length?`<dt>Embroidery, ${pr.lines.length} piece${pr.lines.length>1?'s':''}</dt><dd>${inr(pr.lines.reduce((a,x)=>a+x[1],0))}</dd>`:'');
@@ -1187,13 +1201,13 @@ function render(){
  $('#sumTotal').textContent=inr(pr.p);
  const words=live.filter(l=>l.type==='text');
  $('#proofText').innerHTML=live.length?live.map((l,i)=>{const p=plOf(l),m=M[i],bad=issue(l,m);
-  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(MOT[l.motif][0])}</b>`}<span>${inr(cost(l))} · ${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.heart||l.quote?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
+  return `<li>${l.type==='text'?`<code>${m.t.split(' ').map(w=>esc([...w].join(' '))).join('&nbsp;&nbsp;&nbsp; ')}</code>`:`<b>${esc(pcName(l))}</b>`}<span>${inr(cost(l))} · ${plName(p)} · ${sizeTxt(l,m).replace(/^L/,'l').replace(/^A/,'a')}</span><span class="small">${l.type==='draw'?'We redraw your drawing for thread and send a proof. Satin stitch':l.type==='text'?STY[l.style][0]:MOT[l.motif][2]?'French knots and satin stitch':'Satin stitch'} · ${l.type==='text'&&l.style==='floral'?PALS[l.pal][0]+' flowers':tfull(l.thread)+' thread'}${l.heart||l.quote?', pink '+[l.quote&&'quote mark',l.heart&&'heart'].filter(Boolean).join(' and '):''}</span>${bad?`<span class="hint bad">${bad==='small'?'Smaller than we can stitch cleanly':'Wider than this spot'}. We will suggest a fix before stitching.</span>`:''}</li>`}).join(''):'<li class="small">Nothing to stitch yet. Add words or a motif.</li>';
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;
  const off=live.map((l,i)=>[l,issue(l,M[i])]).filter(([l,b])=>b&&l!==lay());
  const dup=S.layers.filter((l,i)=>S.layers.findIndex(x=>x.place===l.place)!==i);
  $('#warn').className='warn'+(off.length||dup.length?' on':'');
- $('#warn').textContent=(dup.length?`Two pieces share the ${plOf(dup[0])[1].toLowerCase()}. Choose another spot for one of them. `:'')+off.map(([l,b])=>`"${l.text.trim()}" on the ${plOf(l)[1].toLowerCase()} ${b==='small'?'needs bigger letters':'runs past its spot'}.`).join(' ')+(off.length?' Select it to see why.':'');
- const cur=lay(),cm2=cur&&(cur.type==='motif'||cur.text.trim())?meas(cur):null,fn=$('#fitNote');
+ $('#warn').textContent=(dup.length?`Two pieces share the ${plOf(dup[0])[1].toLowerCase()}. Choose another spot for one of them. `:'')+off.map(([l,b])=>`${l.type==='text'?'"'+pcName(l)+'"':pcName(l)} on the ${plOf(l)[1].toLowerCase()} ${b==='small'?'needs bigger letters':'runs past its spot'}.`).join(' ')+(off.length?' Select it to see why.':'');
+ const cur=lay(),cm2=cur&&isLive(cur)?meas(cur):null,fn=$('#fitNote');
  if(fn&&cur){const b=cm2&&issue(cur,cm2),St=STY[cur.style];fn.className='hint'+(b?' bad':'');
   fn.textContent=!cm2?'':b==='small'?`Letters would be ${cm(cm2.h)} tall. As a guide, we stitch ${St[0].toLowerCase()} at ${cm(cm2.min)} or taller. Try fewer letters, a wider spot or a finer stitch.`:b==='wide'?`${cm(cm2.w)} across, wider than this ${cm(cm2.A)} spot. Bring the size down a little.`:sizeTxt(cur,cm2)+'.';
   const tc=$('#tCount');if(tc&&cm2)tc.textContent=`${cm2.t.length} of about ${cm2.fit} characters fit here`;else if(tc)tc.textContent='';}
@@ -1205,7 +1219,7 @@ function renderEdit(){
  const l=lay(),E=$('#editBody');
  if(!l){$('#edit').style.display='none';return}
  $('#edit').style.display='';
- $('#editWhich').textContent=l.type==='text'?'words':'motif';
+ $('#editWhich').textContent=l.type==='text'?'words':l.type==='draw'?'drawing':'motif';
  const places=PL[S.g].filter(p=>l.type==='motif'||!p[8]).map(p=>`<button class="opt" aria-pressed="${p[0]===l.place}" data-pl="${p[0]}">${plName(p)}</button>`).join('');
  const threads=THREADS.map(([n,c])=>`<button class="sw" style="background:${c}" aria-label="${n} thread" aria-pressed="${c===l.thread}" data-th="${c}"></button>`).join('')+(l.type==='motif'?`<button class="sw" style="background:conic-gradient(${MIX.join(',')})" aria-label="Mixed colours" aria-pressed="${l.thread==='mix'}" data-th="mix"></button>`:'');
  const floral=l.type==='text'&&l.style==='floral';
@@ -1213,16 +1227,18 @@ function renderEdit(){
  E.innerHTML=(l.type==='text'?`<div><label class="f">Your words<input type="text" id="tIn" maxlength="30" value="${esc(l.text)}" autocomplete="off" aria-describedby="tCount"></label><p class="hint" id="tCount"></p></div>
   <div><div class="lbl">Hand stitch</div><div class="opts">${Object.entries(STY).filter(s=>s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]};font-size:${k==='sig'?22:k==='hand'?18:15}px">${s[0]}<small>${inr(cost({...l,style:k,text:'x'}))}</small></button>`).join('')}</div>
   <div class="lbl" style="margin-top:12px">Clean stitch · ${inr(cost({...l,style:'serif',text:'x'}))}</div><div class="opts">${Object.entries(STY).filter(s=>!s[1][6]).map(([k,s])=>`<button class="opt" aria-pressed="${k===l.style}" data-sty="${k}" style="font-family:${s[1]};font-weight:${s[2]}">${s[0]}</button>`).join('')}</div></div>
-  ${l.style==='hand'||l.style==='sig'?'<p class="hint">Want it in their own handwriting? <a href="#contact">Send the studio a photo</a> of it on white paper and we will redraw it in thread.</p>':''}
-  <details class="xtra"${l.heart||l.quote?' open':''}><summary>Little extras</summary><div class="two" style="margin-top:10px"><label class="chk"><input type="checkbox" id="heart" ${l.heart?'checked':''}> Small pink heart after</label><label class="chk"><input type="checkbox" id="quote" ${l.quote?'checked':''}> Pink opening quote mark</label></div></details>`
+  ${l.style==='hand'||l.style==='sig'?'<p class="hint">In their own handwriting? <button class="lnk" data-redraw="1">Use a photo of it</button> instead.</p>':''}
+  <details class="xtra"${l.heart||l.quote||xOpen?' open':''}><summary>Little extras</summary><div class="two" style="margin-top:10px"><label class="chk"><input type="checkbox" id="heart" ${l.heart?'checked':''}> Small pink heart after</label><label class="chk"><input type="checkbox" id="quote" ${l.quote?'checked':''}> Pink opening quote mark</label></div></details>`
+ :l.type==='draw'?`<div><div class="lbl">Your drawing · ${inr(cost(l))}</div><button class="opt" data-redraw="1">Choose another photo</button></div>`
  :`<div><div class="lbl">Motif · ${MOT[l.motif][0]} · ${inr(cost(l))}</div><div class="opts">${Object.entries(MOT).map(([k,m])=>`<button class="opt mot" aria-pressed="${k===l.motif}" data-mo="${k}" aria-label="${m[0]}" title="${m[0]}"><svg viewBox="-55 -55 110 110">${motif(k,l.thread==='mix'?MIX[0]:l.thread,1)}</svg></button>`).join('')}</div></div>`)+
  `<div><div class="lbl">Placement</div><div class="opts">${places}</div></div>`+
  (floral?`<div><div class="lbl">Flower palette · ${PALS[l.pal][0]}</div><div class="opts">${PALS.map(([n,c],i)=>`<button class="sw pal" aria-pressed="${i===l.pal}" data-pal="${i}"><i style="background:radial-gradient(circle at 35% 40%,${c[1]} 0 22%,transparent 23%),radial-gradient(circle at 68% 62%,${c[2]} 0 16%,transparent 17%),${c[0]}"></i>${n}</button>`).join('')}</div></div>`
  :`<div><div class="lbl">Thread · ${tfull(l.thread)}</div><div class="swrow">${threads}</div>${tone?'<p class="hint">Close to the fabric colour, so it will read as quiet tone on tone. Pick a lighter or darker thread to make it stand out.</p>':''}</div>`)+
  `<div><label class="f">Size<input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}" aria-describedby="fitNote"></label><p class="hint" id="fitNote" aria-live="polite"></p></div>`;
  const tIn=$('#tIn');
- if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{const cl=tIn.value.replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu,'');if(cl!==tIn.value){tIn.value=cl;toast('Emoji cannot be stitched. Ask the studio about a small stitched heart.')}l.text=tIn.value;skipEdit=true;render();skipEdit=false;
+ if(tIn){tIn.addEventListener('focus',()=>{hist.push(snap());fut=[]});tIn.addEventListener('input',()=>{const cl=tIn.value.replace(NOSTITCH,'');if(cl!==tIn.value){tIn.value=cl;toast('Emoji and symbols cannot be stitched. Try the small heart under Little extras.')}l.text=tIn.value;skipEdit=true;render();skipEdit=false;
   const b=$('#layers [aria-current=true] .pick span');if(b)b.textContent=l.text||'Empty'})}
+ const xd=$('#editBody .xtra');if(xd)xd.ontoggle=()=>{xOpen=xd.open};
  const h=$('#heart');if(h)h.onchange=()=>commit(()=>{l.heart=h.checked});
  const q=$('#quote');if(q)q.onchange=()=>commit(()=>{l.quote=q.checked});
  const sc=$('#sc');
@@ -1245,9 +1261,42 @@ $('#addMotif').onclick=()=>commit(()=>{const p=freeSpot('motif');S.layers.push(m
 $('#editBody').addEventListener('click',e=>{const l=lay(),t=e.target.closest('button');if(!t||!l)return;
  if(t.dataset.sty)commit(()=>{l.style=t.dataset.sty});
  if(t.dataset.mo)commit(()=>{l.motif=t.dataset.mo});
- if(t.dataset.pl)commit(()=>{const o=S.layers.find(x=>x!==l&&x.place===t.dataset.pl);if(o)o.place=l.place;l.place=t.dataset.pl;S.view=pview(S.g,l)});
+ if(t.dataset.pl){const o=S.layers.find(x=>x!==l&&x.place===t.dataset.pl);commit(()=>{if(o)o.place=l.place;l.place=t.dataset.pl;S.view=pview(S.g,l)});
+  if(o&&isLive(o))toast(`Moved ${o.type==='text'?'"'+pcName(o)+'"':pcName(o).toLowerCase()} to the ${plOf(o)[1].toLowerCase()} to make room.`)}
  if(t.dataset.th)commit(()=>{l.thread=t.dataset.th});
- if(t.dataset.pal)commit(()=>{l.pal=+t.dataset.pal})});
+ if(t.dataset.pal)commit(()=>{l.pal=+t.dataset.pal});
+ if(t.dataset.redraw){drawTo=l;$('#drawIn').click()}});
+/* your own handwriting or drawing: read here in the browser, never uploaded. Lines are found against the paper (even under uneven light),
+   cropped close and kept as a small black-on-white image, about 400px, so it fits in saved designs and the bag */
+let drawTo=null;
+$('#addDraw').onclick=()=>{drawTo=null;$('#drawIn').click()};
+function inkImage(im){const s=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(1,Math.round(im.naturalWidth*s)),H=Math.max(1,Math.round(im.naturalHeight*s));
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
+ const d=x.getImageData(0,0,W,H).data,g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
+ /* paper brightness around each spot: the brightest pixel in nearby blocks */
+ const B=Math.max(8,Math.round(Math.max(W,H)/40)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),bm=new Float32Array(bw*bh);
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const k=(y/B|0)*bw+(i/B|0);if(g[y*W+i]>bm[k])bm[k]=g[y*W+i]}
+ const bg=new Float32Array(bw*bh);for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=by+dy,xx=bx+dx;if(yy>=0&&yy<bh&&xx>=0&&xx<bw&&bm[yy*bw+xx]>m)m=bm[yy*bw+xx]}bg[by*bw+bx]=m}
+ const ink=new Uint8Array(W*H);let x0=W,y0=H,x1=-1,y1=-1;
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const b=bg[(y/B|0)*bw+(i/B|0)];if(b>60&&g[y*W+i]<b*.7){ink[y*W+i]=1;if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<0)return null;
+ const pad=Math.round(Math.max(x1-x0,y1-y0)*.04)+2;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(W-1,x1+pad);y1=Math.min(H-1,y1+pad);
+ const cw=x1-x0+1,ch=y1-y0+1,m=document.createElement('canvas');m.width=cw;m.height=ch;const mx=m.getContext('2d'),md=mx.createImageData(cw,ch);
+ for(let y=0;y<ch;y++)for(let i=0;i<cw;i++){const v=ink[(y+y0)*W+i+x0]?0:255,o=(y*cw+i)*4;md.data[o]=md.data[o+1]=md.data[o+2]=v;md.data[o+3]=255}mx.putImageData(md,0,0);
+ const z=Math.min(1,400/Math.max(cw,ch)),ow=Math.max(1,Math.round(cw*z)),oh=Math.max(1,Math.round(ch*z)),o=document.createElement('canvas');o.width=ow;o.height=oh;
+ const ox=o.getContext('2d',{willReadFrequently:true});ox.drawImage(m,0,0,ow,oh);const od=ox.getImageData(0,0,ow,oh);for(let i=0;i<od.data.length;i+=4){const v=od.data[i]<200?0:255;od.data[i]=od.data[i+1]=od.data[i+2]=v}ox.putImageData(od,0,0);
+ return {img:o.toDataURL('image/png'),ar:+(ow/oh).toFixed(3)}}
+$('#drawIn').addEventListener('change',e=>{const f=e.target.files[0],to=drawTo;e.target.value='';if(!f)return;
+ const u=URL.createObjectURL(f),im=new Image();
+ im.onerror=()=>{URL.revokeObjectURL(u);toast('That file could not be read. Try a JPG or PNG photo.')};
+ im.onload=()=>{URL.revokeObjectURL(u);const r=inkImage(im);if(!r){toast('We could not find any lines. Try dark pen on white paper.');return}
+  const th=contrast(S.color,'#1b1a19')>3?'#1b1a19':'#f7f3ea';
+  commit(()=>{const l=to&&S.layers.includes(to)?to:null;
+   if(l){Object.assign(l,r,{type:'draw'});if(!THREADS.some(t=>t[1]===l.thread))l.thread=th}
+   else if(S.layers.length<3){const p=freeSpot('draw');S.layers.push(mk({type:'draw',...r,thread:th,place:p[0]}));S.sel=S.layers.length-1;S.view=p[2]}
+   S.view=pview(S.g,lay())});
+  if(!(store.get('vp-design2',{}).layers||[]).some(l=>l.img===r.img))toast('This browser is out of space, so the drawing stays only until you leave the page.')};
+ im.src=u});
 const restore=j=>{S=JSON.parse(j);render()};
 const keepOn=(a,b)=>{if(a.disabled&&!b.disabled)b.focus({preventScroll:true})};
 $('#undo').onclick=()=>{if(!hist.length)return;fut.push(snap());restore(hist.pop());keepOn($('#undo'),$('#redo'))};
@@ -1256,8 +1305,8 @@ $('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentT
  const l=lay(),p=l&&plOf(l);$('#canvas svg').style.transformOrigin=p?`${p[3]/4}% ${p[4]/(S.g==='kurti'?4.7:4.5)}%`:'50% 40%'};
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
-function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(l=>l.type==='motif'||l.text.trim()).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
-$('#addBag').onclick=()=>{const pr=price(),cn=(COLS[GAR[S.g].cols].find(c=>c[1]===S.color)||[''])[0];addBag({t:(S.brand?S.brand+' ':'Custom ')+GAR[S.g].n.toLowerCase()+(cn?', '+cn.toLowerCase():''),d:S.layers.map(l=>(l.type==='text'?l.text:MOT[l.motif][0])+' on '+plOf(l)[1].toLowerCase()).join(', ')+' · Size '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true};
+function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(isLive).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${l.heart?' with heart':''}`:l.type==='draw'?'My drawing (attached)':MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
+$('#addBag').onclick=()=>{const pr=price(),cn=(COLS[GAR[S.g].cols].find(c=>c[1]===S.color)||[''])[0];addBag({t:(S.brand?S.brand+' ':'Custom ')+GAR[S.g].n.toLowerCase()+(cn?', '+cn.toLowerCase():''),d:S.layers.filter(isLive).map(l=>pcName(l)+' on '+plOf(l)[1].toLowerCase()).join(', ')+' · Size '+S.size,p:pr.p,st:JSON.parse(snap())});$('#agree').checked=false;$('#addBag').disabled=true;bagRet=$('#agree')};
 $('#toStudio').onclick=()=>{go('contact');sendDesign()};
 /* mini preview on phones, while the full preview is scrolled away */
 let miniOn=false,cvIn=true,actIn=false;const stepIn=new Map();
@@ -1265,7 +1314,11 @@ let miniOn=false,cvIn=true,actIn=false;const stepIn=new Map();
 const cropSvg=(st,l,w)=>{const p=(PL[st.g].find(x=>x[0]===l.place)||PL[st.g][0]),H=st.g==='kurti'?470:450,v=p[2];
  return svg(st,v).replace(/viewBox="[^"]+"/,`viewBox="${p[8]?`0 0 400 ${H}`:`${Math.min(400-w,Math.max(0,p[3]-w/2))} ${Math.min(H-w,Math.max(0,p[4]-w/2))} ${w} ${w}`}"`)};
 function drawMini(){if(!miniOn)return;const l=lay();$('#mini').innerHTML=l?cropSvg(S,l,230)+(pview(S.g,l)==='b'?'<span>Back</span>':''):svg(S,S.view)}
-function setMini(){const on=!cvIn&&!actIn&&[...stepIn.values()].some(Boolean)&&$('#pg-design').classList.contains('on');if(on===miniOn)return;miniOn=on;
+/* step aside when a control sits under it, so nothing on the right edge is covered */
+const underMini=()=>{const m=$('#mini'),r=m.getBoundingClientRect();if(!r.width)return false;
+ for(const fx of [-.05,.5,1.05])for(const fy of [-.05,.5,1.05])if(document.elementsFromPoint(r.left+r.width*fx,r.top+r.height*fy).some(e=>e!==m&&!m.contains(e)&&e.closest('button,a,input,summary')))return true;
+ const a=document.activeElement,b=a&&a!==document.body&&a.getBoundingClientRect();return !!b&&b.right>r.left&&b.bottom>r.top&&b.top<r.bottom};
+function setMini(){const on=!cvIn&&!actIn&&[...stepIn.values()].some(Boolean)&&$('#pg-design').classList.contains('on')&&!underMini();if(on===miniOn)return;miniOn=on;
  if(on){drawMini()}$('#mini').classList.toggle('on',on)}
 if('IntersectionObserver' in window){
  new IntersectionObserver(es=>{es.forEach(e=>{cvIn=e.isIntersecting&&e.intersectionRatio>=.3});setMini()},{threshold:[0,.3,.6]}).observe($('#canvas'));
@@ -1274,6 +1327,9 @@ if('IntersectionObserver' in window){
  new IntersectionObserver(es=>{actIn=es[0].isIntersecting;setMini()}).observe($('.sum .acts'))}
 const toStage=()=>window.scrollTo(0,Math.max(0,$('.stage').getBoundingClientRect().top+scrollY-$('.hd').offsetHeight-12));
 $('#mini').onclick=toStage;
+$('#toTpl').onclick=()=>{const c=$('#tFilter [aria-pressed=true]');window.scrollTo(0,Math.max(0,$('#tplH').getBoundingClientRect().top+scrollY-$('.hd').offsetHeight-16));c.focus({preventScroll:true})};
+let miniRaf=0;const miniCheck=()=>{if(miniRaf||!$('#pg-design').classList.contains('on'))return;miniRaf=requestAnimationFrame(()=>{miniRaf=0;setMini()})};
+addEventListener('scroll',miniCheck,{passive:true});$('#pg-design').addEventListener('focusin',miniCheck);
 /* start from a word: the three templates that suit it best */
 const QS={phrase:['Love note','Varsity back','Coming home','Festive rose kurti','Paisley hem kurti'],short:['Classic monogram','French-knot initial','Varsity back','Floral surname'],
  name:['Floral surname','Bloom yoke kurti','Rosebud surname','Wildflower name','Varsity back','Paisley hem kurti','Love note','Festive rose kurti','Coming home']};
@@ -1286,7 +1342,7 @@ function qsPick(w){const n=[...w.replace(/\s/g,'')].length,kind=/\s/.test(w)||n>
  return pick.length?pick:QS[kind].map(ix).filter(i=>i>=0).slice(0,3)}
 let qw='',qsP=[];
 function renderQS(){const w=qw.trim(),N=$('#qsNote');N.className='hint';qsP=[];
- if(w&&/\p{Extended_Pictographic}/u.test(w)){N.className='hint bad';N.textContent='Emoji cannot be stitched. Try letters, and add a small stitched heart once you start.'}
+ if(w&&w.replace(NOSTITCH,'')!==w){N.className='hint bad';N.textContent='Emoji and symbols cannot be stitched. Try letters, and add a small stitched heart once you start.'}
  else if(w){qsP=qsPick(w);N.textContent=`${qsP.length===3?'Three':'A few'} designs that suit "${w}". Tap one to start from it.`}else N.textContent='';
  $('#qsRes').innerHTML=qsP.map(i=>{const t=TPL[i],L=withWord(t,w),st={g:t.g,color:t.c,layers:L};return `<button class="qc" data-q="${i}"><span class="pic">${cropSvg(st,L.find(x=>x.type==='text'),260)}</span><span>${esc(t.n)}</span></button>`}).join('')}
 $('#qsIn').addEventListener('input',e=>{qw=e.target.value;renderQS()});
@@ -1334,7 +1390,7 @@ function renderMsgs(){$('#msgs').innerHTML=MS.map(([w,t,img,c])=>`<div class="m 
 const reply=t=>setTimeout(()=>{MS.push(['them',t]);renderMsgs()},900);
 $('#quick').innerHTML=QUICK.map(([q],i)=>`<button data-q="${i}">${q}</button>`).join('')+'<button data-q="d">Send my current design</button>';
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='d'){sendDesign();return}const [q,a]=QUICK[+b.dataset.q];MS.push(['me',q]);renderMsgs();reply(a)});
-function sendDesign(){MS.push(['me',summary(),null,1]);renderMsgs();reply('Thank you, we have your design. We will check size and placement and prepare a digital proof for you to approve.')}
+function sendDesign(){const D=S.layers.filter(l=>l.type==='draw'&&l.img);MS.push(['me',summary(),D[0]?D[0].img:null,1]);D.slice(1).forEach(l=>MS.push(['me','Another drawing',l.img]));renderMsgs();reply('Thank you, we have your design. We will check size and placement and prepare a digital proof for you to approve.')}
 $('#compose').addEventListener('submit',e=>{e.preventDefault();const v=$('#msgIn').value.trim();if(!v)return;MS.push(['me',v]);$('#msgIn').value='';renderMsgs();reply('Thanks! A designer will pick this up and reply here. Keep adding details or photos meanwhile.')});
 $('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;MS.push(['me','Reference: '+f.name,URL.createObjectURL(f)]);renderMsgs();reply('Lovely reference. We will check how fine the details are and suggest the best stitch and size.');e.target.value=''});
 renderMsgs();
