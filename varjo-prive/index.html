@@ -333,7 +333,9 @@ body:has(.mnav.on){overflow:hidden}
 .seg button[aria-pressed=true]{background:var(--solid);color:var(--onsolid)}
 .canvas{position:relative;margin-top:10px;background:radial-gradient(circle at 50% 38%,light-dark(#fffaf3,#55402f),light-dark(#eadccb,#3a2a20) 70%);border-radius:6px;overflow:hidden}
 .canvas svg{width:100%;height:auto;transition:transform .45s}
-.canvas.zoom svg{transform:scale(2)}
+.canvas.zoom svg{transform:scale(var(--zm,2))}
+/* fine detail only in the close-up, where it can be seen: the fabric's knit and the beads of motif outlines */
+.knit{display:none}.canvas.zoom .knit{display:inline}:not(.zoom)>svg .se{stroke-dasharray:none}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.875rem;font-weight:500}
 .tbtn:disabled{opacity:.4;cursor:default}
@@ -1083,23 +1085,52 @@ const MOT={
  heart:['Heart',[['M0,40 C-40,10 -48,-14 -36,-30 C-24,-46 -4,-40 0,-24 C4,-40 24,-46 36,-30 C48,-14 40,10 0,40Z','main','knot']],0],
  star:['V star',[[STAR,'main','sat']],0],
  bloom:['Bloom',[[petals(5,48,28)+CIRC(9),'main','sat']],0],
- moon:['Moon',[['M14,-46 A46,46 0 1,0 14,46 A36,36 0 1,1 14,-46Z','main','sat']],0],
+ moon:['Moon',[['M14,-46 A46,46 0 1,0 14,46 A62,62 0 0,1 14,-46Z','main','sat']],0],
  paisley:['Paisley',[['M12,-46 C42,-40 48,2 26,28 C10,46 -22,50 -36,32 C-48,16 -40,-6 -20,-8 C-4,-10 6,4 -2,14 C18,6 16,-24 -4,-32 C0,-42 6,-46 12,-46Z','main','sat']],0],
  sprig:['Sprig',[['M0,46 C0,10 4,-20 10,-46','leaf','line'],['M2,20 C-14,14 -22,4 -24,-6 C-10,-4 0,6 2,20Z','leaf','sat'],['M4,-4 C20,-10 26,-20 28,-30 C14,-28 6,-18 4,-4Z','leaf','sat'],[CIRC(8).replace('M-8,0','M2,-46'),'main','knot']],0],
  peak:['Peaks',[['M-48,30 L-20,-18 L-4,8 L14,-36 L48,30','main','line']],0]};
 
 /* ---------- shared svg defs ---------- */
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
-/* a thread colour's satin and knot fills join the defs when first drawn */
-const PATS=new Set();
-const hid=c=>{const h=c.slice(1);if(!PATS.has(h)){PATS.add(h);$('#gdefs').insertAdjacentHTML('beforeend',`<pattern id="s${h}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.6" height="2.6" fill="${c}"/><rect width="1.1" height="2.6" fill="${shade(c,.2)}"/><rect x="2.1" width=".5" height="2.6" fill="${shade(c,-.3)}"/></pattern>
-<pattern id="k${h}" width="4" height="3.6" patternUnits="userSpaceOnUse"><rect width="4" height="3.6" fill="${shade(c,-.35)}"/><circle cx="1" cy="1" r="1.25" fill="${c}"/><circle cx="3" cy="2.8" r="1.25" fill="${c}"/><circle cx=".7" cy=".7" r=".4" fill="${shade(c,.35)}"/><circle cx="2.7" cy="2.5" r=".4" fill="${shade(c,.35)}"/></pattern>`)}return h};
-$('#gdefs').innerHTML=PALS.map(([n,[base,rose,leaf,dot]],i)=>`<pattern id="fl${i}" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="13" height="13" fill="${base}"/><circle cx="3" cy="3" r="1.2" fill="${shade(base,.3)}"/><circle cx="9" cy="1.6" r="1" fill="${dot}"/><ellipse cx="9.4" cy="6" rx="2.6" ry="1.2" fill="${leaf}" transform="rotate(-35 9.4 6)"/><circle cx="4.2" cy="8.8" r="2.7" fill="${rose}"/><circle cx="4.2" cy="8.8" r="1.1" fill="${shade(rose,-.35)}"/><circle cx="11" cy="11" r="1.1" fill="${dot}"/><circle cx="1.2" cy="12.2" r=".8" fill="${dot}"/><ellipse cx="7.6" cy="11.6" rx="1.7" ry=".8" fill="${leaf}" transform="rotate(30 7.6 11.6)"/></pattern>`).join('')+
-`<filter id="raise" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".4"/></filter>
+/* ---------- stitch textures ----------
+   Sizes are garment units (the garment is 400 wide), so a strand or a knot is the same size wherever it is stitched.
+   Fills are coloured through the pattern's own `color`, so one tile serves every thread and the hue stays true. */
+const PATS=new Set(),def=(id,f)=>{if(!PATS.has(id)){PATS.add(id);$('#gdefs').insertAdjacentHTML('beforeend',f())}return id};
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+/* satin: six round strands of floss, 5.4 across and 24 long, with a few soft, staggered splits */
+const SATT=(()=>{const r=rnd(7);let x=0,s='',sp='',hl='';[.88,.94,.86,.92,.9,.9].forEach((w,i)=>{const X=x.toFixed(2);s+=`<rect x="${X}" width="${w}" height="24" fill="url(#sv)"/>`+(i%3===1?`<rect x="${X}" width="${w}" height="24" fill="#fff" fill-opacity=".06"/>`:i%3===2?`<rect x="${X}" width="${w}" height="24" fill="#000" fill-opacity=".05"/>`:'');
+ const y=(i*9.7+r()*4)%24;if(i%3!==1){sp+=`M${X},${y.toFixed(2)}h${w}`;hl+=`M${X},${(y+.28).toFixed(2)}h${w}`}x+=w});
+ return s+`<path d="${sp}" stroke="#000" stroke-opacity=".22" stroke-width=".2"/><path d="${hl}" stroke="#fff" stroke-opacity=".16" stroke-width=".16"/>`})();
+/* french knots: domed knots on a shadowed bed, packed a little unevenly; knots that cross the tile edge repeat on the far side */
+const KNT=(()=>{const r=rnd(11),W=6,H=6.93;let o=`<rect width="${W}" height="${H}" fill="currentColor"/><rect width="${W}" height="${H}" fill="#000" fill-opacity=".32"/>`;
+ for(let row=0;row<4;row++)for(let col=0;col<3;col++){const x=col*2+(row%2)+.5+(r()-.5)*.5,y=row*1.732+.87+(r()-.5)*.4,k=.95+r()*.2;
+  for(const dx of [-W,0,W])for(const dy of [-H,0,H]){const X=x+dx,Y=y+dy;if(X+k+.3<0||X-k>W||Y+k+.3<0||Y-k>H)continue;const f=n=>n.toFixed(2);
+   o+=`<circle cx="${f(X+.25)}" cy="${f(Y+.32)}" r="${f(k)}" fill="#000" fill-opacity=".3"/><circle cx="${f(X)}" cy="${f(Y)}" r="${f(k)}" fill="currentColor"/><circle cx="${f(X)}" cy="${f(Y)}" r="${f(k)}" fill="url(#dome)"/><path d="M${f(X-k*.55)},${f(Y+k*.05)}q${f(k*.55)},${f(k*.6)} ${f(k*1.1)},0" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".16"/>`}}
+ return o})();
+/* scale step for pieces drawn smaller or larger than garment units (motifs): q half-octaves */
+const qOf=k=>Math.round(2*Math.log2(1/Math.max(k,.15)));
+const tf=(a,q)=>`${a?`rotate(${a})`:''}${q?` scale(${(2**(q/2)).toFixed(3)})`:''}`;
+/* satin strands at angle a: the angle catches the light, so each angle is a touch lighter or darker, same hue */
+const ANG=35;
+const sat=(c,q=0,a=ANG)=>def(`s${c.slice(1)}${q||a!==ANG?`_${q}_${a}`:''}`,()=>`<pattern id="s${c.slice(1)}${q||a!==ANG?`_${q}_${a}`:''}" width="5.4" height="24" patternUnits="userSpaceOnUse" patternTransform="${tf(a,q)}" color="${shade(c,.09*Math.cos((a-40)*Math.PI/90))}"><rect width="5.4" height="24" fill="currentColor"/>${SATT}</pattern>`);
+const knot=(c,q=0)=>def(`k${c.slice(1)}${q?'_'+q:''}`,()=>`<pattern id="k${c.slice(1)}${q?'_'+q:''}" width="6" height="6.93" patternUnits="userSpaceOnUse"${q?` patternTransform="${tf(0,q)}"`:''} color="${shade(c,.08)}">${KNT}</pattern>`);
+/* floral letters: a satin ground worked with woven roses, lazy-daisy leaves and knots */
+const flo=([n,[base,rose,leaf,dot]],i)=>{const D=(cx,cy,r,c)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#dome)"/>`,
+ L=(cx,cy,rx,ry,a)=>`<g transform="rotate(${a} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${leaf}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#dome)"/><path d="M${cx-rx*.8},${cy}h${rx*1.6}" stroke="${shade(leaf,.3)}" stroke-width=".22"/></g>`,
+ R=(cx,cy,r)=>D(cx,cy,r,rose)+`<path d="M${cx+r*.12},${cy}A${r*.18},${r*.18} 0 0,0 ${cx-r*.24},${cy}A${r*.38},${r*.38} 0 0,0 ${cx+r*.52},${cy}A${r*.6},${r*.6} 0 0,0 ${cx-r*.68},${cy}" fill="none" stroke="${shade(rose,-.4)}" stroke-width=".3" stroke-linecap="round"/>`;
+ let g='';for(let k=0;k<14;k++)g+=`<rect x="${(k*13/14).toFixed(2)}" width="${(13/14).toFixed(2)}" height="13" fill="url(#sv)" opacity=".6"/>`;
+ return `<pattern id="fl${i}" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="13" height="13" fill="${base}"/>${g}${D(3,3,1.2,shade(base,.3))}${D(9,1.6,1,dot)}${L(9.4,6,2.6,1.2,-35)}${R(4.2,8.8,2.7)}${D(11,11,1.1,dot)}${D(1.2,12.2,.8,dot)}${L(7.6,11.6,1.7,.8,30)}</pattern>`};
+$('#gdefs').innerHTML=PALS.map(flo).join('')+
+`<filter id="raise" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".45" dy=".75" stdDeviation=".5" flood-color="#000" flood-opacity=".5"/></filter>
+<linearGradient id="sv"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".3"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+<radialGradient id="dome" fx=".36" fy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<pattern id="knit" width="1.6" height="1.4" patternUnits="userSpaceOnUse"><path d="M.1,0 L.8,1.3 L1.5,0" fill="none" stroke="#000" stroke-opacity=".035" stroke-width=".3"/><path d="M.3,0 L.8,.9 L1.3,0" fill="none" stroke="#fff" stroke-opacity=".03" stroke-width=".2"/></pattern>
+<linearGradient id="gloss" x2="1" y2=".35"><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset=".92" stop-color="#000" stop-opacity=".12"/></linearGradient>
 <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
-<radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`+
-/* a customer's drawing as thread: dark strokes become the thread colour, the paper turns clear */
-THREADS.map(t=>`<filter id="d${hid(t[1])}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.33 -.33 -.34 1 0"/><feComponentTransfer result="ink"><feFuncA type="linear" slope="4" intercept="-.1"/></feComponentTransfer><feFlood flood-color="${t[1]}"/><feComposite in2="ink" operator="in"/><feDropShadow dx=".6" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".4"/></filter>`).join('');
+<radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+/* a customer's drawing as thread: dark strokes become the thread colour, the paper turns clear,
+   and a little light across the rounded line gives it the sheen of a stitched cord */
+$('#gdefs').insertAdjacentHTML('beforeend',THREADS.map(t=>`<filter id="d${t[1].slice(1)}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.33 -.33 -.34 1 0"/><feComponentTransfer result="ink"><feFuncA type="linear" slope="4" intercept="-.1"/></feComponentTransfer><feGaussianBlur stdDeviation=".45" result="bump"/><feSpecularLighting in="bump" surfaceScale="2.5" specularConstant=".8" specularExponent="16" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="ink" operator="in" result="hl"/><feFlood flood-color="${t[1]}"/><feComposite in2="ink" operator="in"/><feComposite in2="hl" operator="arithmetic" k2="1" k3=".5"/><feDropShadow dx=".45" dy=".75" stdDeviation=".5" flood-color="#000" flood-opacity=".5"/></filter>`).join(''));
 const tname=c=>c==='mix'?'Mixed':(THREADS.find(t=>t[1]===c)||['Custom'])[0];
 /* closest stranded-cotton shade, shown as a reference for the studio */
 const DMC={'#eadfca':'Ecru','#f7f3ea':'3865','#1b1a19':'310','#e8a888':'353','#d6336c':'3804','#c62a3a':'321','#7a2436':'902','#e7a0ae':'3326','#5f8a4e':'987','#9fae92':'523','#c9a14a':'729','#26355c':'336','#9cbcd6':'3325','#b9bcc0':'415'};
@@ -1155,12 +1186,23 @@ function spots(mode,x,y,hw=84){
  if(mode==='scatter') return SCAT.map(([a,b],i)=>[a,b,.9+(i%3)*.12,(i*47)%90-45]);
  return [[x,y,1,0]];
 }
-function motif(key,col,k,dkc){
- const M=MOT[key]||MOT.star;
- return M[1].map(([d,role,kind])=>{
+/* motif parts, split into single shapes, each with the satin angle that runs along its length (worked out once) */
+const axis=d=>{if(/a/i.test(d))return ANG;const n=d.match(/-?\d*\.?\d+/g).map(Number),m=n.length>>1;let X=0,Y=0,a=0,b=0,c=0;
+ for(let i=0;i<m;i++){X+=n[2*i]/m;Y+=n[2*i+1]/m}for(let i=0;i<m;i++){const x=n[2*i]-X,y=n[2*i+1]-Y;a+=x*x;b+=x*y;c+=y*y}
+ const h=Math.hypot((a-c)/2,b);if((a+c)/2+h<1.8*((a+c)/2-h))return ANG;
+ return ((Math.round((Math.atan2(2*b,a-c)*90/Math.PI-70)/15)*15)%180+180)%180};
+const MPX={},parts=key=>MPX[key]||(MPX[key]=(MOT[key]||MOT.star)[1].flatMap(([d,role,kind])=>kind==='sat'?d.split(/(?=M)/).map(x=>[x,role,kind,axis(x)]):[[d,role,kind,0]]));
+/* k: garment units per motif unit, so strands, knots and stitch lengths stay thread-sized at any motif size */
+function motif(key,col,k){
+ const z=1/Math.max(k,.15),q=qOf(k),f=n=>(n*z).toFixed(2);
+ return parts(key).map(([d,role,kind,a])=>{
   const c=role==='main'?col:role==='alt'?'#f7f3ea':role==='leaf'?'#5f8a4e':role==='gold'?'#e2b13c':shade(col,-.4);
-  if(kind==='line') return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${(role==='dark'?1.6:3)/Math.max(k,.15)*.35}" stroke-linecap="round" stroke-dasharray="${role==='dark'?'':'4 1.5'}"/>`;
-  return `<path d="${d}" fill="url(#${kind==='knot'?'k':'s'}${hid(c)})" stroke="${shade(c,-.35)}" stroke-width="${.6/Math.max(k,.15)}"/>`}).join('');
+  /* stem stitch: short stitches over a darker groove, each with its own glint */
+  if(kind==='line'){const w=role==='dark'?.6:1.05;
+   return `<path d="${d}" fill="none" stroke="${shade(c,-.45)}" stroke-width="${f(w)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${f(w*.9)}" stroke-dasharray="${f(1.6)} ${f(.35)}"/><path d="${d}" fill="none" stroke="${shade(c,.5)}" stroke-opacity=".65" stroke-width="${f(w*.28)}" stroke-dasharray="${f(.7)} ${f(1.25)}" stroke-dashoffset="${f(-.45)}"/>`}
+  if(kind==='knot') return `<path d="${d}" fill="url(#${knot(c,q)})" stroke="${shade(c,-.5)}" stroke-opacity=".5" stroke-width="${f(.4)}"/>`;
+  /* satin with a split-stitch edge (its beads only show in the close-up, see .se) */
+  return `<path class="se" d="${d}" fill="url(#${sat(c,q,a)})" stroke="${shade(c,-.3)}" stroke-width="${f(.55)}" stroke-dasharray="${f(.85)} ${f(.62)}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');
 }
 function piece(L,g){
  const pl=PL[g].find(p=>p[0]===L.place)||PL[g][0];
@@ -1172,26 +1214,32 @@ function piece(L,g){
   if(S[3]) txt=txt.toUpperCase();
   if(L.style==='mono') txt=txt.replace(/[^A-Za-z]/g,'').slice(0,3);
   const w=maxW||150, fs=Math.min(base,w/(S[5]*Math.max(txt.length,1)))*L.scale;
-  const fill=S[4]==='flo'?`url(#fl${L.pal||0})`:S[4]==='knot'?`url(#k${hid(col)})`:S[4]==='sat'?`url(#s${hid(col)})`:col;
+  /* script styles are fine satin, so their strands are drawn finer */
+  const fill=S[4]==='flo'?`url(#fl${L.pal||0})`:S[4]==='knot'?`url(#${knot(col)})`:`url(#${sat(col,S[4]==='solid'?-1:0)})`;
+  /* edges: a dark groove where the thread goes into the fabric, then (satin and floral) a split-stitch outline and a soft sheen on top */
+  const ec=S[4]==='flo'?PALS[L.pal||0][1][0]:col,ew=Math.min(.6,fs*.04),n2=v=>v.toFixed(2),
+   edge=S[4]==='solid'?'':`stroke="${shade(ec,-.5)}" stroke-opacity="${S[4]==='knot'?.55:.8}" stroke-width="${n2(ew*1.1)}" stroke-linejoin="round"`,
+   top=S[4]==='sat'||S[4]==='flo'?`fill="url(#gloss)" stroke="${shade(ec,-.12)}" stroke-width="${n2(ew*.75)}" stroke-dasharray="${n2(ew*1.25)} ${n2(ew*.95)}" stroke-linecap="round" stroke-linejoin="round"`:'';
   const rot=r?` transform="rotate(${r} ${x} ${y})"`:'';
   const heart=L.heart?`<tspan fill="#d6336c" stroke="none" font-family="Georgia,serif" font-size="${(fs*.38).toFixed(1)}" dx="${(fs*.12).toFixed(1)}">♥</tspan>`:'';
   const open=L.quote?`<tspan fill="#d6336c" stroke="none">“</tspan>`:'';
   let inner=esc(txt);
   if(L.style==='mono'&&txt.length===3) inner=txt.split('').map((ch,i)=>`<tspan font-size="${(i===1?1.35:1)*fs}">${esc(ch)}</tspan>`).join('');
-  return `<text${rot} x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${S[1]}" font-weight="${S[2]}" font-size="${fs.toFixed(1)}" fill="${fill}" ${S[4]==='solid'?'':`stroke="${S[4]==='flo'?'rgba(0,0,0,.25)':shade(col,-.4)}" stroke-width=".5"`} filter="url(#raise)">${open}${inner}${heart}</text>`;
+  const t=`x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${S[1]}" font-weight="${S[2]}" font-size="${fs.toFixed(1)}"`;
+  return `<g${rot} filter="url(#raise)"><text ${t} fill="${fill}" ${edge}>${open}${inner}${heart}</text>${top?`<text ${t} ${top}>${open}${inner}${heart}</text>`:''}</g>`;
  }
  if(L.type==='draw'){if(!L.img)return '';const [w,h]=dbox(pl,L),th=THREADS.some(t=>t[1]===L.thread)?L.thread:'#1b1a19';
-  return `<image href="${L.img}" x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" filter="url(#d${hid(th)})"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`}
+  return `<image href="${L.img}" x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" filter="url(#d${th.slice(1)})"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`}
  const k=base*1.3/100*L.scale;
  return spots(mode,x,y,hw).map(([px,py,s,a],i)=>{const kk=k*s*({arc:1.25,row:.95,scatter:1}[mode]||1),c=L.thread==='mix'?MIX[i%MIX.length]:col;
-  return `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(r||0)+a}) scale(${kk.toFixed(3)})" filter="url(#raise)">${motif(L.motif,c,kk)}</g>`}).join('');
+  return `<g filter="url(#raise)"><g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(r||0)+a}) scale(${kk.toFixed(3)})">${motif(L.motif,c,kk)}</g></g>`}).join('');
 }
 /* a drawing fills the spot's width or a few letters' height, whichever it meets first */
 const dbox=(p,l)=>{const ar=l.ar||2,w=Math.min((p[7]||150)*.9,p[5]*2.4*ar)*l.scale;return [w,w/ar]};
 const pview=(g,l)=>(PL[g].find(p=>p[0]===l.place)||PL[g][0])[2];
 function svg(st,v){
  const g=st.g,L=(st.layers||[]).filter(l=>pview(g,l)===v);
- return `<svg viewBox="${g==='kurti'?'0 0 400 470':'0 0 400 450'}" role="img" aria-label="${esc(GAR[g].n)} preview">${garment(g,st.color,v)}${L.map(l=>arch(piece(l,g),l,g)).join('')}</svg>`;
+ return `<svg viewBox="${g==='kurti'?'0 0 400 470':'0 0 400 450'}" role="img" aria-label="${esc(GAR[g].n)} preview">${garment(g,st.color,v)}<path class="knit" d="${P[g]||P.body}" fill="url(#knit)"/>${L.map(l=>arch(piece(l,g),l,g)).join('')}</svg>`;
 }
 const bestView=st=>st.layers.length&&st.layers.every(l=>pview(st.g,l)==='b')?'b':'f';
 
@@ -1281,7 +1329,7 @@ function price(){let p=S.base||GAR[S.g].p;const lines=S.layers.map(l=>[(l.type==
 let skipEdit=false,proofSig='',xOpen=false,csOpen=false;
 function render(){
  const v=S.view,cs=COLS[GAR[S.g].cols];
- $('#canvas').innerHTML=svg(S,v);
+ $('#canvas').innerHTML=svg(S,v);zoomTo();
  $('#vFront').setAttribute('aria-pressed',v==='f');$('#vBack').setAttribute('aria-pressed',v==='b');
  const nb=S.layers.filter(l=>pview(S.g,l)==='b').length,nf=S.layers.length-nb,n=v==='f'?nf:nb;
  $('#stageLabel').textContent=(S.brand?S.brand+' ':'')+GAR[S.g].n+' · '+(v==='f'?'front':'back')+`, ${n} piece${n===1?'':'s'}`;
@@ -1525,8 +1573,10 @@ const restore=j=>{S=JSON.parse(j);render()};
 const keepOn=(a,b)=>{if(a.disabled&&!b.disabled)b.focus({preventScroll:true})};
 $('#undo').onclick=()=>{if(!hist.length)return;fut.push(snap());restore(hist.pop());keepOn($('#undo'),$('#redo'))};
 $('#redo').onclick=()=>{if(!fut.length)return;hist.push(snap());restore(fut.pop());keepOn($('#redo'),$('#undo'))};
-$('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentTarget.setAttribute('aria-pressed',on);
- const l=lay(),p=l&&plOf(l);$('#canvas svg').style.transformOrigin=p?`${p[3]/4}% ${p[4]/(S.g==='kurti'?4.7:4.5)}%`:'50% 40%'};
+/* zoom centres on the selected piece (small spots get a closer look) and stays there as the design changes */
+function zoomTo(){const c=$('#canvas'),sv=c.querySelector('svg');if(!sv||!c.classList.contains('zoom'))return;const l=lay(),p=l&&pview(S.g,l)===S.view&&plOf(l);
+ sv.style.transformOrigin=p?`${p[3]/4}% ${p[4]/(S.g==='kurti'?4.7:4.5)}%`:'50% 40%';c.style.setProperty('--zm',p&&!p[8]&&p[7]<=90?3:2)}
+$('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentTarget.setAttribute('aria-pressed',on);zoomTo()};
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
 function summary(){const pr=price(),cs=COLS[GAR[S.g].cols];return `VARJO_PRIVÉ custom order\n${S.brand?S.brand+' ':''}${GAR[S.g].n}, ${(cs.find(c=>c[1]===S.color)||cs[0])[0]}, size ${S.size}, ${S.fit}\n`+S.layers.filter(isLive).map(l=>`- ${l.type==='text'?`"${l.text.trim()}" in ${STY[l.style][0]}${l.style==='floral'?' ('+PALS[l.pal][0]+')':''}${arcWord(l)?', '+arcWord(l):''}${l.heart?' with heart':''}`:l.type==='draw'?'My handwriting (attached)':MOT[l.motif][0]}, ${plOf(l)[1]}, ${l.style==='floral'&&l.type==='text'?'':tfull(l.thread)+' thread, '}${sizeTxt(l,meas(l)).toLowerCase()}`).join('\n')+`\nEstimated total ${inr(pr.p)}`}
