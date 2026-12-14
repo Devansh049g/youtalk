@@ -6,7 +6,7 @@
 <title>VARJO_PRIVÉ embroidery studio</title>
 <meta name="description" content="VARJO_PRIVÉ hand-embroiders names, florals and handwritten words onto hoodies, sweatshirts, tees, shirts and kurtis. Shop the edit or design your own, delivered across India and the UAE.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%23c98f6e' d='M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar, add-ons and an order summary, recently viewed pieces, collection filters, a custom order form with stitch prices, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, previews a photo of handwriting or a drawing in thread, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
+<meta name="claude:search" content="Online store for VARJO_PRIVÉ, a hand-embroidery fashion label, built like a boutique Shopify shop on a white background with wine accents. Shoppers can switch to a warm backdrop colour or let it change every visit. A Ship to choice (India or UAE) shows every price in rupees or in sample dirhams. It has a hero slideshow, a hanger rail, bestsellers with wishlist hearts and quick view, a gift finder quiz, a plain-to-stitched hoodie slider, and a matching set builder for couples and families. Product pages show stitch counts and hours of handwork, a size guide with fit finder, pin-code delivery dates for India and the UAE, gift notes and wrapping, and a sticky add to bag. Also: a bag with a free-shipping bar, add-ons and an order summary, recently viewed pieces, collection filters, a custom order form with stitch prices, a design studio for embroidering hoodies and kurtis that suggests designs for a typed name, previews a photo of handwriting or a drawing in thread, prices each piece, keeps a small preview in view on phones, and shows sizes in cm, stitch limits, thread references, hours of handwork and a proof to approve, and a studio chat with call booking. Prices and timings are samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- only the families the logo and the studio's text styles (STY) use; loaded without blocking first paint -->
@@ -48,6 +48,12 @@ body:not([data-pg])>.ft{display:none}
 .ann button{background:none;border:0;height:42px;font-size:20px;color:inherit}
 .ann div{text-align:center;transition:opacity .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.ann div{font-size:13px;line-height:1.2;white-space:normal}}
+/* Ship to sits at the right of the bar on desktop; phones and tablets find it in the menu */
+.ann{position:relative}
+.shipto{position:absolute;right:56px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.shipto select{min-height:32px;padding:0 8px;border:1px solid rgba(42,29,20,.5);border-radius:4px;background:transparent;font:700 13px var(--sans);text-transform:none;letter-spacing:0;color:inherit}
+.shipto option{color:#2a1d14;background:#fff}
+@media(max-width:1279px){.shipto{display:none}}
 
 /* header */
 .hd{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -57,7 +63,7 @@ body:not([data-pg])>.ft{display:none}
 .nav{display:flex;gap:22px}
 .nav a{text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--mute);white-space:nowrap;padding:6px 0}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
-.icons{display:flex;justify-content:flex-end;gap:6px}
+.icons{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .ic{width:42px;height:42px;border:0;background:none;display:grid;place-items:center;border-radius:50%;position:relative}
 .ic svg{width:21px;height:21px}
 .ic b{position:absolute;top:4px;right:2px;background:var(--solid);color:var(--onsolid);font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}
@@ -69,6 +75,7 @@ body:not([data-pg])>.ft{display:none}
 .mnav{position:fixed;inset:0 auto 0 0;width:min(340px,88%);background:var(--bg);z-index:42;transform:translateX(-100%);transition:transform .35s,visibility .35s;visibility:hidden;padding:20px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
 .mnav.on{transform:none;visibility:visible}
 .mnav a{text-decoration:none;font-size:15px;font-weight:700;text-transform:uppercase;padding:14px 4px;border-bottom:1px solid var(--line)}
+.mship{padding:18px 4px 4px;display:grid;gap:8px}
 .srch{position:fixed;inset:0 0 auto 0;z-index:45;background:var(--bg);border-bottom:1px solid var(--line);padding:22px max(20px,3vw);transform:translateY(-110%);transition:transform .3s,visibility .3s;visibility:hidden;box-shadow:0 20px 40px rgba(0,0,0,.12)}
 .srch.on{transform:none;visibility:visible}
 .srch .row{display:flex;gap:10px;max-width:760px;margin:auto}
@@ -435,6 +442,10 @@ input[type=range]{width:100%;accent-color:var(--peachd);min-height:30px}
 .it b{font-family:var(--serif);font-weight:400;font-size:18px;display:block;line-height:1.2}
 .it small{color:var(--mute);font-size:13px;display:block}
 .dfoot{padding:18px 20px;border-top:1px solid var(--line)}
+.dfoot .cod{margin:8px 0 12px}
+/* short phones: a tighter footer so at least one whole piece shows in the list above */
+@media(max-height:720px){.drawer header{padding:10px 20px}.drawer header h3{font-size:24px}.ship{padding:8px 20px;gap:6px;font-size:13px}
+ .dfoot{padding:8px 20px 10px}.dfoot .tl{font-size:14px;padding:0}.dfoot .tl.tot{margin-top:3px;padding-top:4px}.dfoot .cod{font-size:12px;line-height:1.35;margin:5px 0 8px}.dfoot .btn{min-height:44px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--solid);color:var(--onsolid);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:70;transition:transform .35s,opacity .35s,visibility .35s;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .drawer.on~.toast{bottom:auto;top:84px}
@@ -463,6 +474,8 @@ body.sticky-on .fab,body[data-pg=contact] .fab.r,body[data-pg=design] .fab.r{dis
 @media(max-width:600px){body[data-pg=product] .fab.r{display:none}}
 .fab button,.fab a{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(var(--veil),.16)}
 .fab .talk2{background:var(--solid);color:var(--onsolid);border-color:var(--solid)}
+/* over the hanger rail the studio button shrinks to its icon, so it never sits on a hanger */
+body.rail-in .fab.r .lbl{display:none}body.rail-in .fab.r a{width:48px;padding:0;justify-content:center}
 .fab .lbl{color:inherit;font-size:inherit;margin:0}
 .fab svg{width:20px;height:20px}
 @media(max-width:600px){.fab .lbl{display:none}.fab button,.fab a{width:48px;padding:0;justify-content:center}}
@@ -614,7 +627,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
 
-<div class="ann" role="region" aria-label="Announcements"><button id="annP" aria-label="Previous announcement">‹</button><div id="annT"></div><button id="annN" aria-label="Next announcement">›</button></div>
+<div class="ann" role="region" aria-label="Announcements"><button id="annP" aria-label="Previous announcement">‹</button><div id="annT"></div><button id="annN" aria-label="Next announcement">›</button><label class="shipto hide-m">Ship to<select data-ship><option value="in">India</option><option value="ae">UAE</option></select></label></div>
 <header class="hd">
   <div class="in">
     <div class="lft"><button class="ic only-m" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="ic only-m" data-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><a class="logo" href="#home" id="logoA"><svg viewBox="-50 -50 100 100"><path fill="#c98f6e" d="M0,-48 C6,-12 12,-6 48,0 C12,6 6,12 0,48 C-6,12 -12,6 -48,0 C-12,-6 -6,-12 0,-48Z"/></svg>VARJO_PRIVÉ</a></div>
@@ -703,7 +716,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     <div class="tb">
       <div class="l">
         <select id="fType" aria-label="Type"><option value="">All types</option><option value="hoodie">Hoodies</option><option value="sweat">Sweatshirts</option><option value="tee">Tees</option><option value="shirt">Shirts</option><option value="kurti">Kurtis</option></select>
-        <select id="fPrice" aria-label="Price"><option value="">Price</option><option value="0-2999">Under ₹3,000</option><option value="3000-3999">₹3,000 to ₹3,999</option><option value="4000-99999">₹4,000 and above</option></select>
+        <select id="fPrice" aria-label="Price"></select>
       </div>
       <div class="r">
         <span class="small" id="cCount"></span>
@@ -923,9 +936,9 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
   </div>
   <div class="dfoot">
     <div class="tl"><span>Subtotal</span><span id="bagTotal"></span></div>
-    <div class="tl sv"><span>Pay online and save</span><span>−₹50</span></div>
+    <div class="tl sv"><span>Pay online and save</span><span id="bagSave"></span></div>
     <div class="tl tot"><span>Total paid online</span><b class="price" id="bagPay"></b></div>
-    <p class="small" style="margin:8px 0 12px">Cash on delivery is available on ready pieces, without the saving. Personalised pieces are paid online, and we stitch once you approve your proof.</p>
+    <p class="small cod">Cash on delivery is available on ready pieces, without the saving. Personalised pieces are paid online, and we stitch once you approve your proof.</p>
     <button class="btn solid" style="width:100%" id="checkout">Checkout</button>
   </div>
   <div class="cosum" id="coSum" hidden></div>
@@ -961,8 +974,21 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* money: every price is kept in rupees. UAE shoppers see sample dirhams, converted here and only here. */
+const AED_RATE=22.6;/* sample rate, rupees per dirham */
+let SHIP=store.get('vp-ship','in')==='ae'?'ae':'in';
+const cv=n=>{n=Math.round(n);if(SHIP!=='ae')return n;const a=n/AED_RATE;return a>=50?Math.round(a/5)*5:Math.round(a)};/* rupees to the shown currency, as a number */
+const fmtM=v=>SHIP==='ae'?'AED\u00a0'+v.toLocaleString('en-US'):'₹'+v.toLocaleString('en-IN');
+const inr=n=>fmtM(cv(n));
+const pm=n=>`<span data-p="${n}">${inr(n)}</span>`;/* a price inside HTML that updates when the shopper switches country */
+const FREE={in:4999,ae:250};/* free shipping from this amount, in each currency */
+const freeM=()=>FREE[SHIP];
+const freeTx=()=>SHIP==='ae'?`Free shipping to the UAE on orders over ${fmtM(FREE.ae)}. Delivering across India and the UAE.`:`Free shipping in India on orders over ${fmtM(FREE.in)}. Delivering across India and the UAE.`;
+const AED_NOTE='Sample AED prices. We confirm the final amount before you pay.';
+/* budget edges in each currency; a piece falls in a bucket by the price the shopper sees */
+const BUD={in:[3000,4000],ae:[135,180]};
+const bud=x=>{const v=cv(x.p),[a,b]=BUD[SHIP];return v<a?'lo':v<=b?'mid':'hi'};
 /* photos: each has a 600px copy (img/name-600.jpg). pic(name) gives the small copy for thumbs and cards;
    pic(name,sizes) lets the browser choose between the copy and the original. Width and height stop layout shift. */
 const IMW={'daisy-shirt':[1023,1103],dhaliwal:[1050,1400],dhillon:[1100,1349],'garland-tee':[911,954],quote:[787,1400],toor:[1400,1050],'tulip-chest':[787,1400],'tulip-quote':[787,1400]};
@@ -1210,7 +1236,7 @@ function render(){
  const live=S.layers.filter(isLive),M=live.map(meas);
  let st=0;live.forEach((l,i)=>{st+=(l.type==='text'?stitches([l]):2600*(M[i].n>1?M[i].n*.4:1))*l.scale*l.scale});
  const hr=hrs(st),out=addWork(new Date(),1+Math.min(10,7+Math.floor(hr/6)));
- $('#sumList').innerHTML=`<dt>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)} · ${esc(cn)} · ${S.size}, ${S.fit.toLowerCase()}</dt><dd>${inr(S.base||GAR[S.g].p)}</dd>`+(pr.lines.length?`<dt>Embroidery, ${pr.lines.length} piece${pr.lines.length>1?'s':''}</dt><dd>${inr(pr.lines.reduce((a,x)=>a+x[1],0))}</dd>`:'');
+ $('#sumList').innerHTML=`<dt>${esc((S.brand?S.brand+' ':'')+GAR[S.g].n)} · ${esc(cn)} · ${S.size}, ${S.fit.toLowerCase()}</dt><dd>${inr(S.base||GAR[S.g].p)}</dd>`+(pr.lines.length?`<dt>Embroidery, ${pr.lines.length} piece${pr.lines.length>1?'s':''}</dt><dd>${fmtM(cv(pr.p)-cv(S.base||GAR[S.g].p))}</dd>`:'');
  $('#sumEta').textContent=live.length?`About ${hr} hours by hand. Ships around ${fmtD(out)}.`:'';
  $('#sumTotal').textContent=inr(pr.p);
  const words=live.filter(l=>l.type==='text');
@@ -1376,7 +1402,7 @@ function renderBag(){
   if(it.img) th=`<img ${pic(it.img)} alt="">`;
   else if(it.st){const st={g:it.st.g,color:it.st.color,layers:it.st.layers||[]};th=svg(st,bestView(st))}
   return `<div class="it"><div class="th">${th}</div><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small><small style="color:var(--ink);font-weight:700;margin-top:4px">${inr(it.p)}</small></div><button class="tbtn" data-rm="${i}">Remove</button></div>`}).join(''):'<div class="bempty"><p>Your bag is empty. Start with a piece from the shop or design your own.</p><a class="btn solid" href="#all">Browse the shop</a></div>';$('#drawer').classList.toggle('empty',!BAG.length);
- const sub=BAG.reduce((a,b)=>a+b.p,0);$('#bagTotal').textContent=inr(sub);$('#bagPay').textContent=inr(Math.max(0,sub-PAYSAVE));showCO(false);
+ const sub=subM();$('#bagTotal').textContent=fmtM(sub);$('#bagSave').textContent='−'+inr(PAYSAVE);$('#bagPay').textContent=fmtM(Math.max(0,sub-cv(PAYSAVE)));showCO(false);
  bagExtras();
 }
 let bagRet=null,bagAt=0;const openBag=o=>{const d=$('#drawer'),was=d.classList.contains('on');if(o&&!was)bagAt=Date.now();d.classList.toggle('on',o);$('#scrim').classList.toggle('on',o);
@@ -1385,12 +1411,14 @@ $('#bagOpen').onclick=()=>openBag(true);$('#bagClose').onclick=()=>openBag(false
 $('#items').addEventListener('click',e=>{if(e.target.closest('a'))openBag(false);const b=e.target.closest('[data-rm]');if(b){const i=+b.dataset.rm;BAG.splice(i,1);if(typeof repriceSets==='function')repriceSets();store.set('vp-bag2',BAG);renderBag();const n=document.querySelector(`#items [data-rm="${Math.min(i,BAG.length-1)}"]`)||$('#bagClose');n.focus()}});
 /* checkout: an honest end state, no payment form in the demo */
 const PAYSAVE=50;
+/* bag subtotal in the shown currency: the sum of the shown line prices */
+const subM=()=>BAG.reduce((a,b)=>a+cv(b.p),0);
 const isPer=it=>it.id?!!(PBY[it.id]&&PBY[it.id].per):!!(it.st&&it.st.layers&&it.st.layers.length);
 function showCO(o){const d=$('#drawer'),c=$('#coSum');if(!o){if(d.classList.contains('co')){d.classList.remove('co');c.hidden=true;$('#bagH').textContent='Your bag'}return}
- const sub=BAG.reduce((a,b)=>a+b.p,0);
+ const sub=subM();
  c.innerHTML=`<h4 tabindex="-1" id="coH">Order summary</h4><ul>${BAG.map(it=>`<li><span>${esc(it.t)}<small>${esc(it.d)}</small></span><b>${inr(it.p)}</b></li>`).join('')}</ul>
- <div><div class="tl"><span>Subtotal</span><span>${inr(sub)}</span></div><div class="tl sv"><span>Pay online and save</span><span>−₹50</span></div><div class="tl"><span>Shipping</span><span>${sub>=FREE?'Free':'Shown at payment'}</span></div><div class="tl tot"><span>Total paid online</span><b class="price">${inr(Math.max(0,sub-PAYSAVE))}</b></div></div>
- <p class="note">On the live site, payment happens here (Razorpay or Stripe).${BAG.some(isPer)?' We stitch personalised pieces once you approve your proof.':''}</p>
+ <div><div class="tl"><span>Subtotal</span><span>${fmtM(sub)}</span></div><div class="tl sv"><span>Pay online and save</span><span>−${inr(PAYSAVE)}</span></div><div class="tl"><span>Shipping${SHIP==='ae'?' to the UAE':''}</span><span>${sub>=freeM()?'Free':'Shown at payment'}</span></div><div class="tl tot"><span>Total paid online</span><b class="price">${fmtM(Math.max(0,sub-cv(PAYSAVE)))}</b></div></div>
+ ${SHIP==='ae'?`<p class="small">${AED_NOTE}</p>`:''}<p class="note">On the live site, payment happens here (Razorpay or Stripe).${BAG.some(isPer)?' We stitch personalised pieces once you approve your proof.':''}</p>
  <button class="btn" id="coBack">Back to bag</button>`;
  d.classList.add('co');c.hidden=false;$('#bagH').textContent='Checkout';$('#coBack').onclick=()=>{showCO(false);$('#checkout').focus()};setTimeout(()=>$('#coH').focus(),30)}
 $('#checkout').onclick=()=>{if(BAG.length)showCO(true);else toast('Your bag is empty')};
@@ -1468,7 +1496,7 @@ const PBY=Object.fromEntries(PRODUCTS.map(x=>[x.id,x]));
 const pst=x=>x.st||tState(x.t);
 const svgOf=x=>{const st=pst(x);return svg(st,bestView(st))};
 const thumb=x=>x.img?`<img ${pic(x.img[0])} alt="" loading="lazy">`:svgOf(x);
-const priceHTML=x=>`${inr(x.p)}${x.cp?`<s>${inr(x.cp)}</s>`:''}`;
+const priceHTML=x=>`${pm(x.p)}${x.cp?`<s>${pm(x.cp)}</s>`:''}`;
 let WISH=store.get('vp-wish',[]);
 const isW=id=>WISH.includes(id);
 const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>';
@@ -1484,7 +1512,7 @@ const COLL={all:['Shop all','Every piece we make, ready to personalise.',()=>tru
  'for-her':['For her','Pieces our customers buy for her.',x=>x.tg.includes('her')&&x.c!=='brand-store']};
 const NAV=[['home','Home'],['hoodies','Hoodies'],['kurtis','Kurtis'],['tees-and-shirts','Tees & shirts'],['brand-store','Brand store'],['custom-order','Custom order'],['design','Design yours'],['contact','Contact us']];
 $('#nav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}" data-nav="${h}">${n}</a>`).join('');
-$('#mnav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('')+'<a href="#matching-sets">Matching sets</a><a href="#wishlist">Wishlist</a><a href="#our-story">Our story</a>';
+$('#mnav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('')+'<a href="#matching-sets">Matching sets</a><a href="#wishlist">Wishlist</a><a href="#our-story">Our story</a>'+`<div class="mship"><label class="fld">Ship to<select data-ship><option value="in">India</option><option value="ae">UAE</option></select></label><p class="small">${AED_NOTE}</p></div>`;
 
 /* announcement bar */
 const ANN=['Free digital proof before we stitch','Hand-embroidered in our studio, made for one person','Delivering across India and the UAE','Group, bridal and couple orders welcome'];
@@ -1503,9 +1531,10 @@ setInterval(()=>{if(!still($('#hero')))showHero(hi+1)},6500);
 const RAIL=PRODUCTS.filter(x=>x.best||x.c==='kurtis').slice(0,9);
 /* rail garments off to the side are drawn as they scroll near */
 const lzSvg=x=>{const v=svgOf(x);return v.slice(0,v.indexOf('>'))+` data-lz="${x.id}"></svg>`};
-$('#rail').innerHTML=RAIL.map((x,i)=>`<div class="ri"><div class="swg" style="--a:${(1.4+(i%3)*.6).toFixed(1)}deg;--d:${(2.6+(i%4)*.35).toFixed(2)}s;animation-delay:-${(i*.7).toFixed(1)}s"><a href="#${x.id}">${lzSvg(x)}<span class="lab"><b>${esc(x.n)}</b><span>${inr(x.p)}</span></span></a></div></div>`).join('');
+$('#rail').innerHTML=RAIL.map((x,i)=>`<div class="ri"><div class="swg" style="--a:${(1.4+(i%3)*.6).toFixed(1)}deg;--d:${(2.6+(i%4)*.35).toFixed(2)}s;animation-delay:-${(i*.7).toFixed(1)}s"><a href="#${x.id}">${lzSvg(x)}<span class="lab"><b>${esc(x.n)}</b>${pm(x.p)}</span></a></div></div>`).join('');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.outerHTML=svgOf(PBY[e.target.dataset.lz])}}),{root:$('.rscroll'),rootMargin:'0px 240px'});document.querySelectorAll('#rail [data-lz]').forEach(el=>io.observe(el))}
 else document.querySelectorAll('#rail [data-lz]').forEach(el=>el.outerHTML=svgOf(PBY[el.dataset.lz]));
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>document.body.classList.toggle('rail-in',e.isIntersecting)).observe($('.rail'));
 
 /* banner slideshow */
 const BAN=[['tulip-chest','Small details, kept close','French-knot tulips on soft fleece.','Shop hoodies','hoodies'],['daisy-shirt','Everyday shirts, in bloom','Little daisies in every colour.','Explore the collection','tees-and-shirts'],['quote','Words worth keeping','A line from someone you love, in a handwritten stitch.','Start a custom order','custom-order']];
@@ -1543,12 +1572,15 @@ function renderColl(){
  $('#cTitle').textContent=title;$('#cDesc').textContent=desc;
  const ty=$('#fType').value,pr=$('#fPrice').value,so=$('#fSort').value;
  let L=PRODUCTS.filter(fn).filter(x=>!ty||x.ty===ty);
- if(pr){const [a,b]=pr.split('-').map(Number);L=L.filter(x=>x.p>=a&&x.p<=b)}
+ if(pr){const [a,b]=BUD[SHIP];L=L.filter(x=>{const v=cv(x.p);return pr==='lo'?v<a:pr==='mid'?v>=a&&v<b:v>=b})}
  if(so==='lo')L.sort((a,b)=>a.p-b.p);if(so==='hi')L.sort((a,b)=>b.p-a.p);if(so==='az')L.sort((a,b)=>a.n.localeCompare(b.n));
  $('#cCount').textContent=L.length+(L.length===1?' item':' items');
  $('#cGrid').className='cg'+(dense?' dense':'');
  $('#cGrid').innerHTML=L.map(card).join('')||'<p class="empty">Nothing matches these filters.</p>';
 }
+/* price filter options in the shown currency; the chosen bucket stays chosen when the currency changes */
+const priceOpts=()=>{const [a,b]=BUD[SHIP],f=$('#fPrice'),v=f.value;f.innerHTML=`<option value="">Price</option><option value="lo">Under ${fmtM(a)}</option><option value="mid">${fmtM(a)} to ${fmtM(SHIP==='ae'?b:b-1)}</option><option value="hi">${fmtM(b)} and above</option>`;f.value=v};
+priceOpts();
 ['#fType','#fPrice','#fSort'].forEach(s=>$(s).addEventListener('change',renderColl));
 $('#gBig').onclick=()=>{dense=false;$('#gBig').setAttribute('aria-pressed',true);$('#gSmall').setAttribute('aria-pressed',false);renderColl()};
 $('#gSmall').onclick=()=>{dense=true;$('#gBig').setAttribute('aria-pressed',false);$('#gSmall').setAttribute('aria-pressed',true);renderColl()};
@@ -1571,12 +1603,12 @@ function renderProduct(x){
  ${per?'':'<p class="small">Ready to ship in 2 to 3 working days.</p>'}
  <div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><span class="small" style="color:var(--ink);font-weight:700">Size</span><button class="lnk" id="pdSG">Size guide and fit finder</button></div><div class="sz" id="pdSz">${SIZES.map(s=>`<button aria-pressed="${s===pdSize}" data-sz="${s}">${s}</button>`).join('')}</div></div>
  ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="${esc(firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-8px">We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.</p>
- <details class="addl"><summary>Add a date or a second line, +₹350</summary><label class="fld" style="margin-top:10px"><span class="sr">Date or second line</span><input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label></details>`:''}
+ <details class="addl"><summary>Add a date or a second line, +${pm(350)}</summary><label class="fld" style="margin-top:10px"><span class="sr">Date or second line</span><input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label></details>`:''}
  ${x.brand||per?'':'<label class="fld">Notes for the studio (optional)<input type="text" id="pdNote" placeholder="Thread colour, placement"></label>'}
  <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b> <span class="small">Add a note or wrap it.</span></span></label>
   <div class="gift" id="pdGiftB"><label class="fld">Gift note<textarea id="pdGN" maxlength="150" placeholder="Happy birthday, Maa. Love, Rohan"></textarea></label><span class="small" id="pdGC">150 characters left</span>
   <label class="chk"><input type="checkbox" id="pdHide" checked><span>Leave the price off the packing slip</span></label>
-  <label class="chk"><input type="checkbox" id="pdBox"><span>Wrap it in our matte black box with a ribbon, +₹199</span></label></div></div>
+  <label class="chk"><input type="checkbox" id="pdBox"><span>Wrap it in our matte black box with a ribbon, +${pm(199)}</span></label></div></div>
  <button class="btn solid" id="pdAdd" style="min-height:52px">Add to bag</button>
  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><button class="btn" id="pdEdit">${x.brand?'Add embroidery in the design studio':'Change every detail in the design studio'}</button><button class="btn wh" data-wish="${x.id}" aria-pressed="${isW(x.id)}" aria-label="Save to wishlist" style="padding:0 14px">${HEART}</button></div>
  <div class="box"><h2>Delivery date and payment</h2>
@@ -1585,7 +1617,7 @@ function renderProduct(x){
  <p>${esc(x.d)}</p>
  <div class="acc"><details open><summary>Hand embroidery</summary><p>${x.brand?'Embroidery is optional and added by hand in our studio after you approve a proof.':'Stitched by hand in our studio. Every piece varies slightly from the photo; that is part of its charm.'}</p></details>
  <details><summary>Fabric and care</summary><p>${GAR[x.ty].d}. Turn inside out, wash cold and gently, dry flat. Iron on the reverse, never on the stitches.</p></details>
- <details><summary>Making and delivery</summary>${per?'<div class="steps" style="margin-top:12px"><div><b>Order</b>Today</div><div><b>Proof</b>On WhatsApp within 24 hours</div><div><b>Stitching</b>7 working days by hand</div><div><b>Dispatch</b>Tracked to your door</div></div>':''}<p>Free shipping on orders over ${inr(FREE)}. Delivering across India and the UAE.</p></details>
+ <details><summary>Making and delivery</summary>${per?'<div class="steps" style="margin-top:12px"><div><b>Order</b>Today</div><div><b>Proof</b>On WhatsApp within 24 hours</div><div><b>Stitching</b>7 working days by hand</div><div><b>Dispatch</b>Tracked to your door</div></div>':''}<p class="freeTx">${freeTx()}</p></details>
  <details><summary>Returns</summary><p>Personalised pieces are made for you and cannot be returned or exchanged once your design is confirmed, unless they arrive faulty or differ from your approved proof.</p></details></div>
  <p class="small">Sample prices, timings and delivery estimates.</p></div></div>
  ${rel.length?`<h2 class="left" style="font-size:28px;margin:70px 0 22px">You may also like</h2><div class="car">${rel.map(card).join('')}</div>`:''}
@@ -1620,9 +1652,13 @@ function renderProduct(x){
    const v=nm();if(v){const l=S.layers.find(l=>l.type==='text');if(l)l.text=v}});
   go('design');toast('Loaded into the studio. Make it yours.')};
  $('#pdSG').onclick=()=>openSG(x.ty);
- $('#dlC').onchange=()=>{const ae=$('#dlC').value==='ae';$('#dlPin').hidden=ae;$('#dlEm').hidden=!ae};
+ /* the delivery country always matches Ship to; picking one here switches the shop's prices too */
+ const dlSet=()=>{const ae=$('#dlC').value==='ae';$('#dlPin').hidden=ae;$('#dlEm').hidden=!ae};
+ const dlInit=()=>{const sv=store.get('vp-pin',null);$('#dlC').value=SHIP;if(sv){$('#dlPin').value=sv.pin||'';$('#dlEm').value=sv.em||EMS[0]}dlSet();
+  if(sv&&sv.c===SHIP&&(SHIP==='ae'||sv.pin))runDL(x);else $('#dlRes').innerHTML=`<span class="small">${SHIP==='ae'?'Choose your emirate to see when it arrives.':'Enter your pin code to see when it arrives.'}</span>`};
+ $('#dlC').onchange=()=>{dlSet();setShip($('#dlC').value)};
  $('#dlGo').onclick=()=>runDL(x);$('#dlPin').addEventListener('keydown',e=>{if(e.key==='Enter')runDL(x)});
- const sv=store.get('vp-pin',null);if(sv){$('#dlC').value=sv.c;$('#dlPin').value=sv.pin||'';$('#dlEm').value=sv.em||EMS[0];$('#dlC').onchange();runDL(x)}
+ dlInit();pdShip=()=>{if(document.body.dataset.pg==='product')dlInit()};
  $('#stkTh').innerHTML=thumb(x);$('#stkN').textContent=x.n;
  setStk(false);if(stkIO)stkIO.disconnect();
  if('IntersectionObserver' in window){stkIO=new IntersectionObserver(([e])=>setStk(!e.isIntersecting&&(e.boundingClientRect.top<0||innerWidth<=860)));stkIO.observe($('#pdAdd'))}
@@ -1646,7 +1682,7 @@ let sRet=null;const openS=o=>{const was=$('#srch').classList.contains('on');if(o
  if(o){sRet=document.activeElement;$('#sIn').value='';drawS();setTimeout(()=>$('#sIn').focus(),50)}else if(sRet){if($('#srch').contains(document.activeElement))sRet.focus();sRet=null}};
 const SYN={kurta:'kurti',kurtas:'kurti',kurtis:'kurti',hoody:'hoodie',hoodies:'hoodie',sweatshirts:'sweat',sweatshirt:'sweat','t-shirt':'tee',tshirt:'tee',tshirts:'tee',shirts:'shirt',flowers:'flor',flower:'flor',floral:'flor',initials:'initial',monograms:'monogram',couple:'pair',name:'name'};
 function drawS(){const q0=$('#sIn').value.trim().toLowerCase();const ws=q0.split(/\s+/).filter(Boolean).map(w=>SYN[w]||w);const L=PRODUCTS.filter(x=>{const h=(x.n+' '+x.d+' '+x.c+' '+x.ty).toLowerCase();return ws.every(w=>h.includes(w))}).slice(0,8);
- $('#sRes').innerHTML=L.map(x=>`<a href="#${x.id}"><span class="th">${thumb(x)}</span><span>${esc(x.n)}</span><b>${inr(x.p)}</b></a>`).join('')||'<p class="small">No pieces found.</p>'}
+ $('#sRes').innerHTML=L.map(x=>`<a href="#${x.id}"><span class="th">${thumb(x)}</span><span>${esc(x.n)}</span><b>${pm(x.p)}</b></a>`).join('')||'<p class="small">No pieces found.</p>'}
 document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>openS(true));
 $('#sClose').onclick=()=>openS(false);$('#sIn').addEventListener('input',drawS);$('#sIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const a=$('#sRes a');if(a){openS(false);location.hash=a.getAttribute('href').slice(1)}}});
 $('#sRes').addEventListener('click',()=>openS(false));
@@ -1666,12 +1702,13 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);if(!document.querySelector('dialog[open]'))openBag(false);openM(false)}});
 
 /* policy pages */
-const POL={shipping:['Shipping info','Ready pieces ship within 2 to 3 working days. Personalised pieces dispatch 7 to 10 days after you approve your design proof. Shipping is free on orders over ₹4,999. We deliver across India and the UAE; delivery times and charges are shown at checkout.'],
+const POL={shipping:['Shipping info',()=>'Ready pieces ship within 2 to 3 working days. Personalised pieces dispatch 7 to 10 days after you approve your design proof. '+(SHIP==='ae'?`Shipping to the UAE is free on orders over ${fmtM(FREE.ae)}. `:`Shipping is free on orders over ${fmtM(FREE.in)} in India, and over AED ${FREE.ae} to the UAE. `)+'We deliver across India and the UAE; delivery times and charges are shown at checkout. '+(SHIP==='ae'?AED_NOTE:'UAE shoppers see sample AED prices, and we confirm the final amount before they pay.')],
  returns:['Returns','Ready pieces can be exchanged within 7 days of delivery if unworn, with tags. Personalised pieces are made for you and cannot be returned, exchanged or cancelled once the design is confirmed, unless they arrive faulty or differ from your approved proof.'],
  care:['Caring for embroidery','Turn the garment inside out and wash cold on a gentle cycle, or by hand. Do not bleach or tumble dry. Dry flat in the shade. Iron on the reverse, never directly on French knots or beads.'],
  privacy:['Privacy','Names, photos and stories you share for custom work are used only to make your piece, and are never shared or used in marketing without your permission.']};
 
 /* router */
+const polShow=h=>{const t=POL[h][1];$('#polBody').innerHTML=`<h1>${POL[h][0]}</h1><p>${typeof t==='function'?t():t}</p><p class="small">Sample policy text.</p>`};
 function go(h){if(location.hash.slice(1)===h)route(true);else location.hash=h}
 /* scroll memory: each history entry gets a key; back and forward return to where you were */
 const POS={};let posKey=null,posN=0;
@@ -1685,7 +1722,7 @@ function route(fresh){
  let page='home';
  if(COLL[h]){page='collection';if(curColl!==h){curColl=h;$('#fType').value='';$('#fPrice').value='';$('#fSort').value='feat'}renderColl()}
  else if(PBY[h]){page='product';renderProduct(PBY[h])}
- else if(POL[h]){page='policy';$('#polBody').innerHTML=`<h1>${POL[h][0]}</h1><p>${POL[h][1]}</p><p class="small">Sample policy text.</p>`}
+ else if(POL[h]){page='policy';polShow(h)}
  else if(['custom-order','design','contact','our-story','wishlist','matching-sets'].includes(h))page=h;
  routeHook(page,h);
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());openS(false);openM(false);if($('#drawer').classList.contains('on'))openBag(false);
@@ -1743,7 +1780,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wish]');if
 
 /* ---- size guide + fit finder ---- */
 const SG={hoodie:['Hoodie',[40,42,44,46,48,50],[26,27,28,29,30,31]],sweat:['Sweatshirt',[39,41,43,45,47,49],[25,26,27,28,29,30]],tee:['T-shirt',[38,40,42,44,46,48],[26.5,27.5,28.5,29.5,30.5,31.5]],shirt:['Shirt',[39,41,43,45,47,49],[28.5,29.5,30.5,31.5,32.5,33.5]],kurti:['Kurti',[34,36,38,40,42,44],[44,44,45,45,46,46]]};
-let sgTy='hoodie',sgU='in',sgHit=-1,pdUpd=()=>{};
+let sgTy='hoodie',sgU='in',sgHit=-1,pdUpd=()=>{},pdShip=()=>{};
 function drawSG(){const [n,ch,ln]=SG[sgTy];const f=v=>sgU==='in'?v:Math.round(v*2.54);
  $('#sgT').textContent=`${n}, garment measurements in ${sgU==='in'?'inches':'cm'}`;
  $('#sgTbl').innerHTML=`<thead><tr><th>Size</th><th>Chest</th><th>Length</th></tr></thead><tbody>${SIZES.map((s,i)=>`<tr${i===sgHit?' class="hit"':''}><td>${s}</td><td>${f(ch[i])}</td><td>${f(ln[i])}</td></tr>`).join('')}</tbody>`}
@@ -1763,7 +1800,7 @@ function runDL(x){const c=$('#dlC').value,pin=$('#dlPin').value.trim(),em=$('#dl
  const per=!!x.per,make=per?8:2,need=make+transit,arr=addWork(new Date(),need),occ=nextOcc(new Date(),need);
  out.innerHTML=`<span class="ok2">Arrives by ${fmtD(arr)}</span>
  <span>${per?'Your proof comes within 24 hours. If you approve it that day, we stitch for 7 working days, then it takes':'Ships in 2 working days, then takes'} about ${transit} days to reach ${esc(zone)}.</span>
- <span>${c==='in'?(per?'Personalised pieces are paid online, with ₹50 off.':'Cash on delivery available, or pay online and save ₹50.'):'Pay by card. Cash on delivery on ready pieces.'}</span>
+ <span>${c==='in'?(per?`Personalised pieces are paid online, with ${inr(PAYSAVE)} off.`:`Cash on delivery available, or pay online and save ${inr(PAYSAVE)}.`):'Pay by card. Cash on delivery on ready pieces.'}</span>
  ${occ?`<span>Order by <b>${fmtD(occ[1])}</b> to have it for ${occ[0]}.</span>`:''}`}
 
 /* ---- sticky add to bag ---- */
@@ -1772,10 +1809,9 @@ const setStk=on=>{$('#stk').classList.toggle('on',on);document.body.classList.to
 $('#stkBtn').onclick=()=>{const a=$('#pdAdd');if(a)a.click()};
 
 /* ---- bag extras ---- */
-const FREE=4999;
-function bagExtras(){const sub=BAG.reduce((a,b)=>a+b.p,0),left=FREE-sub;
+function bagExtras(){const sub=subM(),fr=freeM(),left=fr-sub,to=SHIP==='ae'?' to the UAE':'';
  $('#ship').hidden=!BAG.length;
- $('#ship').innerHTML=BAG.length?`<span>${left>0?`You are <b>${inr(left)}</b> away from free shipping`:'<b>Free shipping</b> is unlocked on this order'}</span><progress max="${FREE}" value="${Math.min(sub,FREE)}" aria-label="Progress to free shipping"></progress>`:'';
+ $('#ship').innerHTML=BAG.length?`<span>${left>0?`You are <b>${fmtM(left)}</b> away from free shipping${to}`:`<b>Free shipping${to}</b> is unlocked on this order`}</span><progress max="${fr}" value="${Math.min(sub,fr)}" aria-label="Progress to free shipping"></progress>`:'';
  const U=['tulip-pair-hoodie','rose-garland-tee','daisy-scatter-shirt','essentials-star-hoodie'].filter(id=>!BAG.some(b=>b.id===id||b.t===PBY[id].n)).slice(0,2);
  $('#ups').innerHTML=BAG.length&&U.length?'<h4>Pairs well with</h4>'+U.map(id=>{const x=PBY[id];return `<button data-qv="${id}"><span class="th">${thumb(x)}</span><span>${esc(x.n)}<br><small class="small">${inr(x.p)}</small></span><em>View</em></button>`}).join(''):'';
  $('#wishCount').textContent=WISH.length}
@@ -1786,15 +1822,15 @@ function bagExtras(){const sub=BAG.reduce((a,b)=>a+b.p,0),left=FREE-sub;
 /* ---- gift finder ---- */
 const GW=[['her','For her'],['him','For him'],['two','For two'],['me','For me']];
 const GO=[['bday','Birthday'],['wed','Wedding or anniversary'],['fest','Festive'],['any','Just because']];
-const GB=[['all','Any budget'],['lo','Under ₹3,000'],['mid','₹3,000 to ₹4,000'],['hi','₹4,000 and up']];
+const GB=()=>{const [a,b]=BUD[SHIP];return [['all','Any budget'],['lo','Under '+fmtM(a)],['mid',fmtM(a)+' to '+fmtM(b)],['hi',fmtM(b)+' and up']]};
 let gf={who:'her',occ:'bday',bud:'all'};
 const WHY={bday:'A name or a few words they love, stitched so it lasts longer than the cake.',wed:'Names, surnames and dates make keepsakes for weddings and anniversaries.',fest:'Kurtis and florals in festive colours, ready for the family photo.',any:'Small, quiet pieces for no reason at all.'};
 function renderGF(){
  const chips=(L,k)=>L.map(([v,n])=>`<button class="chip" data-gf="${k}" data-v="${v}" aria-pressed="${gf[k]===v}">${n}</button>`).join('');
- $('#gfWho').innerHTML=chips(GW,'who');$('#gfOcc').innerHTML=chips(GO,'occ');$('#gfBud').innerHTML=chips(GB,'bud');
+ $('#gfWho').innerHTML=chips(GW,'who');$('#gfOcc').innerHTML=chips(GO,'occ');$('#gfBud').innerHTML=chips(GB(),'bud');
  let L=PRODUCTS.filter(x=>x.c!=='brand-store');
  if(gf.who==='her'||gf.who==='him')L=L.filter(x=>x.tg.includes(gf.who));
- if(gf.bud==='lo')L=L.filter(x=>x.p<3000);if(gf.bud==='mid')L=L.filter(x=>x.p>=3000&&x.p<=4000);if(gf.bud==='hi')L=L.filter(x=>x.p>4000);
+ if(gf.bud!=='all')L=L.filter(x=>bud(x)===gf.bud);
  const sc=x=>{let s=(x.best?1:0)+(x.img?1:0);if(gf.occ==='wed')s+=(x.per?3:0)+(/surname|monogram|love/.test(x.id)?2:0);
   if(gf.occ==='fest')s+=(x.ty==='kurti'?3:0)+(/rose|floral|garland|bloom/.test(x.id)?1:0);
   if(gf.occ==='bday')s+=(x.per?2:0);if(gf.occ==='any')s+=(x.per?0:2);if(gf.who==='two')s+=(x.per?2:0);if(gf.who==='me')s+=(x.best?1:0);return s};
@@ -1808,13 +1844,13 @@ renderGF();
  $('#baw').innerHTML=`<div class="l">${svg(plain,v)}</div><div class="l top">${svg(st,v)}</div><div class="bar"></div><span class="cap" style="left:12px">Stitched</span><span class="cap" style="right:12px">Plain</span><input type="range" min="0" max="100" value="55" aria-label="Compare the plain hoodie with the embroidered one">`;
  const r=$('#baw input'),set=()=>$('#baw').style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set()}
 const TIERS=[['Satin stitch','serif','Smooth, bold letters in one colour'],['Handwriting','hand','Your own handwriting, redrawn for thread'],['French knots','knot','Raised, textured letters, knot by knot'],['Floral fill','floral','Every letter filled with tiny flowers']];
-$('#tiers2').innerHTML=TIERS.map(([n,k,d])=>{const c={floral:1499,knot:999,hand:599,sig:499}[k]||349;return `<div><b>${n}</b><span>${d}</span><em>${inr(c)} · about ${hrs(stitches([{text:'Meher',style:k}]))} hours</em></div>`}).join('');
+$('#tiers2').innerHTML=TIERS.map(([n,k,d])=>{const c={floral:1499,knot:999,hand:599,sig:499}[k]||349;return `<div><b>${n}</b><span>${d}</span><em>${pm(c)} · about ${hrs(stitches([{text:'Meher',style:k}]))} hours</em></div>`}).join('');
 
 /* ---- matching sets ---- */
 const MSP=PRODUCTS.filter(x=>x.c!=='brand-store');
 let MSR=store.get('vp-set',null)||[{id:'floral-surname-hoodie',name:'',size:'M'},{id:'festive-rose-kurti',name:'',size:'S'}];
 const msOff=()=>MSR.length>=3?.15:.10;
-function msTot(){const sum=MSR.reduce((a,r)=>a+(PBY[r.id]||MSP[0]).p,0);$('#msTot').textContent=inr(MSR.reduce((a,r)=>a+Math.round((PBY[r.id]||MSP[0]).p*(1-msOff())),0));$('#msWas').textContent=inr(sum);
+function msTot(){const sum=MSR.reduce((a,r)=>a+cv((PBY[r.id]||MSP[0]).p),0);$('#msTot').textContent=fmtM(MSR.reduce((a,r)=>a+cv(Math.round((PBY[r.id]||MSP[0]).p*(1-msOff()))),0));$('#msWas').textContent=fmtM(sum);
  $('#msNote').textContent=`${MSR.length} pieces · ${Math.round(msOff()*100)}% set saving`;$('#msAdd').disabled=MSR.length>=4;store.set('vp-set',MSR)}
 function renderMS(){$('#msRows').innerHTML=MSR.map((r,i)=>{const x=PBY[r.id]||MSP[0];return `<div class="msr"><div class="th">${thumb(x)}</div>
  <label class="fld">Piece ${i+1}<select data-i="${i}" data-k="id">${MSP.map(y=>`<option value="${y.id}"${y.id===x.id?' selected':''}>${esc(y.n)} · ${inr(y.p)}</option>`).join('')}</select></label>
@@ -1850,6 +1886,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')showMoods(false)});
 /* ---- scroll reveal ---- */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+
+/* ---- ship to: India or the UAE. Prices stay in rupees underneath; only what is shown changes. ---- */
+const shipSel=[...document.querySelectorAll('[data-ship]')];
+function setShip(c){c=c==='ae'?'ae':'in';shipSel.forEach(s=>s.value=c);if(c===SHIP)return;
+ SHIP=c;store.set('vp-ship',c);
+ const sv=store.get('vp-pin',null);if(sv&&sv.c!==c)store.set('vp-pin',{...sv,c});
+ document.querySelectorAll('[data-p]').forEach(el=>el.textContent=inr(+el.dataset.p));
+ document.querySelectorAll('.freeTx').forEach(el=>el.textContent=freeTx());
+ priceOpts();renderBag();renderGF();render();pdUpd();pdShip();
+ const pg=document.body.dataset.pg,h=decodeURIComponent(location.hash.slice(1));
+ if(pg==='collection')renderColl();if(pg==='matching-sets')renderMS();if(pg==='policy'&&POL[h])polShow(h);
+ if($('#srch').classList.contains('on'))drawS();
+ toast(c==='ae'?'Showing sample prices in AED for UAE delivery':'Showing prices in rupees for delivery in India')}
+shipSel.forEach(s=>{s.value=SHIP;s.addEventListener('change',()=>setShip(s.value))});
 
 function routeHook(page,h){
  if(page==='product'){RV=[h,...RV.filter(i=>i!==h)].slice(0,10);store.set('vp-recent',RV)}else{setStk(false);if(stkIO){stkIO.disconnect();stkIO=null}}
