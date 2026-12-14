@@ -202,6 +202,7 @@ body:not([data-pg])>.ft{display:none}
 .ft h2{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.55;margin:0 0 22px}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:16px;font-size:15px}
 .ft a{text-decoration:none}.ft a:hover{text-decoration:underline}
+.ft .samp{margin:12px 0 0;color:inherit;opacity:.85}
 .ft .bot{margin-top:40px;padding-top:20px;border-top:1px solid rgba(42,29,20,.2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
 @media(max-width:600px){.ft{padding-bottom:88px}.ft .fg{grid-template-columns:1fr 1fr;gap:30px 16px}.ft .fg>div:last-child{grid-column:1/-1}.ft h2{margin-bottom:16px}.ft ul{gap:12px}}
 .news{display:flex;gap:8px;margin-top:4px}
@@ -719,7 +720,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <!-- COLLECTION -->
 <main class="pg" id="pg-collection">
   <div class="wrap">
-    <div class="ch"><h1 id="cTitle"></h1><p class="lede" id="cDesc"></p><p class="cset" id="cSet">For two or more people? <a href="#matching-sets">Build a matching set</a> and save 10% or more.</p></div>
+    <div class="ch"><h1 id="cTitle"></h1><p class="lede" id="cDesc"></p><p class="cset" id="cSet">For two or more people? <a href="#matching-sets">Build a matching set</a> and save 10%, or 15% for three or more.</p></div>
     <div class="tb">
       <div class="l">
         <select id="fType" aria-label="Type"><option value="">All types</option><option value="hoodie">Hoodies</option><option value="sweat">Sweatshirts</option><option value="tee">Tees</option><option value="shirt">Shirts</option><option value="kurti">Kurtis</option></select>
@@ -746,14 +747,13 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
       <p>At VARJO_PRIVÉ, every piece is made for a person and a moment.</p>
       <p>Whether it is for yourself, a bridal party, a family gathering, a birthday, a trip with friends, a matching couple set or a gift, we embroider by hand to make something that is only yours.</p>
       <p>From names filled with tiny roses, French-knot tulips and handwritten quotes to custom colours and coordinated group orders, our studio would love to bring your idea to life.</p>
-      <p><b>Customisation charges depend on the design, the stitch and the amount of handwork. We share the final price once your design is discussed and finalised.</b></p>
       <p>Share your idea below and we will get in touch about your design, availability, timelines and pricing. Want to see it first? Build it yourself in our <a href="#design">design studio</a> and send it to us.</p>
       <h2>How it works</h2>
       <p>Once we receive your request, a designer studies your idea and draws a design around it.</p>
       <p>You receive a digital proof showing the exact words, size, placement and colours. Changes are free until you approve.</p>
-      <p>Because each piece is stitched by hand after approval, please allow 7 to 10 days for dispatch from the date you confirm your design.</p>
+      <p>Because each piece is stitched by hand after approval, we dispatch 7 to 10 days after you approve your free digital proof.</p>
       <h2>Please note</h2>
-      <p>Customised orders are made especially for you, so they cannot be returned, exchanged or cancelled once the design is confirmed.</p>
+      <p>Personalised pieces are made for you, so we can't take them back unless they arrive faulty or differ from your approved proof.</p>
       <h2>Prefer to reach out directly?</h2>
       <p>Message us through the <a href="#contact">studio chat</a>, or book a short video call there.</p>
     </div>
@@ -761,7 +761,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
       <h2 id="stH" style="font-size:30px">Choose your stitch</h2>
       <p>Every technique is done by hand. Prices are added to the garment, and the hours are for a five-letter name across the chest.</p>
       <div class="tiers" id="tiers2"></div>
-      <p class="small">Sample prices and hours.</p>
+      
     </section>
     <form class="form" id="coForm" novalidate>
       <h2>Place your custom order</h2>
@@ -777,10 +777,6 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
       <button class="btn solid" style="min-height:54px;font-size:17px">Submit order request</button>
       <div class="sent" id="coSent"></div>
     </form>
-    <h2 class="ttl" style="letter-spacing:0;margin-top:80px;font-size:clamp(28px,3vw,34px)">Our Custom Orders</h2>
-    <p class="sub">See what we have stitched for our customers</p>
-    <div class="car" id="ocT" style="margin-top:28px"></div>
-    <div class="cdots" id="ocD"></div>
     <div class="cta-band"><div><h3>Rather design it yourself?</h3><p>Pick a garment, type your words, choose a stitch and see it on screen.</p></div><a class="btn" href="#design">Open the design studio</a></div>
   </div>
 </main>
@@ -830,7 +826,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
           <label class="chk"><input type="checkbox" id="agree"> I have checked the spelling, placement, size and thread colours on this proof. I understand personalised pieces are made for me.</label>
           <div class="acts"><button class="btn solid" id="addBag" disabled>Add to bag</button><button class="btn" id="toStudio">Send to studio</button></div>
           <div class="share"><button class="lnk" id="shareD">Copy a link to this design</button><input type="text" id="shareOut" readonly hidden aria-label="Link to this design"></div>
-          <p class="small" style="margin-top:10px">Sample prices and timings. We confirm sizes and stitch limits with you before stitching.</p>
+          <p class="small" style="margin-top:10px">We confirm sizes and stitch limits with you before stitching.</p>
         </div>
       </div>
     </div>
@@ -919,7 +915,6 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
   <div class="ms" id="msRows"></div>
   <p style="margin-top:12px"><button class="btn" id="msAdd">Add another person</button></p>
   <div class="mst"><div><span class="small" id="msNote"></span><div><b class="price" id="msTot"></b><s id="msWas"></s></div></div><button class="btn solid" id="msBag">Add the set to bag</button></div>
-  <p class="small" style="margin-top:10px">Sample set offer.</p>
 </div></main>
 
 <!-- SIMPLE POLICY PAGES -->
@@ -933,6 +928,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     <div><h2>Letters from the studio</h2><p style="font-size:15px;margin-bottom:12px">New pieces and limited drops, rarely.</p><form class="news" id="news"><input type="text" id="newsIn" placeholder="Email address" aria-label="Email address"><button>Join</button></form></div>
   </div>
   <div class="bot"><span>© VARJO_PRIVÉ</span><button class="lnk" id="moodBtn" aria-expanded="false" aria-controls="moods" style="color:inherit">Backdrop colour</button><span>Wear what matters.</span></div>
+  <p class="small samp">Prices, timings and offers shown are samples.</p>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -993,7 +989,7 @@ const inr=n=>fmtM(cv(n));
 const pm=n=>`<span data-p="${n}">${inr(n)}</span>`;/* a price inside HTML that updates when the shopper switches country */
 const FREE={in:4999,ae:250};/* free shipping from this amount, in each currency */
 const freeM=()=>FREE[SHIP];
-const freeTx=()=>SHIP==='ae'?`Free shipping to the UAE on orders over ${fmtM(FREE.ae)}. Delivering across India and the UAE.`:`Free shipping in India on orders over ${fmtM(FREE.in)}. Delivering across India and the UAE.`;
+const freeTx=()=>SHIP==='ae'?`Free shipping to the UAE on orders over ${fmtM(FREE.ae)}.`:`Free shipping in India on orders over ${fmtM(FREE.in)}.`;
 const AED_NOTE='Sample AED prices. We confirm the final amount before you pay.';
 /* budget edges in each currency; a piece falls in a bucket by the price the shopper sees */
 const BUD={in:[3000,4000],ae:[135,180]};
@@ -1675,8 +1671,6 @@ carousel('#bestT','#bestD');
 const LOVED=[['dhaliwal','Dhaliwal in burgundy French knots, pink roses and tiny pearls.','rosebud-surname-hoodie'],['dhillon','Dhillon in rose-filled letters, with a signature stitched on the cuff.','floral-surname-hoodie'],['tulip-chest','A tulip pair in raised French knots on white fleece.','tulip-pair-hoodie'],['quote','“Heimkehr ist immer erlaubt”, with a tiny pink heart.','coming-home-hoodie'],['garland-tee','A rose garland that follows the neckline.','rose-garland-tee'],['daisy-shirt','Daisies in every colour, down to the cuffs.','daisy-scatter-shirt'],['toor','Toor in autumn florals on sand.','wildflower-name-hoodie']];
 $('#lovedT').innerHTML=LOVED.map(([im,c,id])=>{const x=PBY[id];return `<div class="lc"><div class="im"><img ${pic(im,'(max-width:600px) 90vw, 420px')} alt="" loading="lazy"></div><p>${esc(c)}</p><a class="pr" href="#${id}"><span class="th"><img ${pic(x.img[0])} alt="" loading="lazy"></span><span><span>${esc(x.n)}</span></span></a></div>`}).join('');
 carousel('#lovedT','#lovedD',1);
-$('#ocT').innerHTML=[['dhaliwal','A family surname in rosebud knots'],['dhillon','Floral surname with a cuff signature'],['quote','A line from home, handwritten'],['daisy-shirt','A summer shirt full of daisies'],['garland-tee','A rose garland tee for a birthday'],['tulip-quote','Tulips on the sleeve'],['toor','A short name in autumn florals'],['tulip-chest','Tulips on white fleece']].map(([im,c])=>`<div class="oc"><div class="im"><img ${pic(im)} alt="${esc(c)}" loading="lazy"></div><p>${esc(c)}</p></div>`).join('');
-carousel('#ocT','#ocD',1);
 
 /* collection page */
 let curColl='all',dense=false;
@@ -1721,7 +1715,7 @@ function renderProduct(x){
  <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b> <span class="small">Add a note or wrap it.</span></span></label>
   <div class="gift" id="pdGiftB"><label class="fld">Gift note<textarea id="pdGN" maxlength="150" placeholder="Happy birthday, Maa. Love, Rohan"></textarea></label><span class="small" id="pdGC">150 characters left</span>
   <label class="chk"><input type="checkbox" id="pdHide" checked><span>Leave the price off the packing slip</span></label>
-  <label class="chk"><input type="checkbox" id="pdBox"><span>Wrap it in our matte black box with a ribbon, +${pm(199)}</span></label></div></div>
+  <label class="chk"><input type="checkbox" id="pdBox"><span>Add a ribbon and a handwritten tag, +${pm(199)}</span></label></div></div>
  <button class="btn solid" id="pdAdd" style="min-height:52px">Add to bag</button>
  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><button class="btn" id="pdEdit">${x.brand?'Add embroidery in the design studio':'Change every detail in the design studio'}</button><button class="btn wh" data-wish="${x.id}" aria-pressed="${isW(x.id)}" aria-label="Save to wishlist" style="padding:0 14px">${HEART}</button></div>
  <div class="box"><h2>Delivery date and payment</h2>
@@ -1730,9 +1724,9 @@ function renderProduct(x){
  <p>${esc(x.d)}</p>
  <div class="acc"><details open><summary>Hand embroidery</summary><p>${x.brand?'Embroidery is optional and added by hand in our studio after you approve a proof.':'Stitched by hand in our studio. Every piece varies slightly from the photo; that is part of its charm.'}</p></details>
  <details><summary>Fabric and care</summary><p>${GAR[x.ty].d}. Turn inside out, wash cold and gently, dry flat. Iron on the reverse, never on the stitches.</p></details>
- <details><summary>Making and delivery</summary>${per?'<div class="steps" style="margin-top:12px"><div><b>Order</b>Today</div><div><b>Proof</b>On WhatsApp within 24 hours</div><div><b>Stitching</b>7 working days by hand</div><div><b>Dispatch</b>Tracked to your door</div></div>':''}<p class="freeTx">${freeTx()}</p></details>
+ <details><summary>Making and delivery</summary>${per?'<div class="steps" style="margin-top:12px"><div><b>Order</b>Today</div><div><b>Proof</b>Digital, within 24 hours</div><div><b>Stitching</b>By hand, dispatch in 7 to 10 days</div><div><b>Dispatch</b>Tracked to your door</div></div>':''}<p class="freeTx">${freeTx()}</p></details>
  <details><summary>Returns</summary><p>Personalised pieces are made for you and cannot be returned or exchanged once your design is confirmed, unless they arrive faulty or differ from your approved proof.</p></details></div>
- <p class="small">Sample prices, timings and delivery estimates.</p></div></div>
+</div></div>
  ${rel.length?`<h2 class="left" style="font-size:28px;margin:70px 0 22px">You may also like</h2><div class="car">${rel.map(card).join('')}</div>`:''}
  ${rec.length?`<h2 class="left" style="font-size:28px;margin:60px 0 22px">Recently viewed</h2><div class="car">${rec.map(card).join('')}</div>`:''}`;
  const show=i=>{const m=media[i];$('#gMain').innerHTML=m.sv?`<div class="sv">${svgOf(x)}</div>`:`<img ${pic(m.im,'(max-width:860px) 100vw, 620px')} alt="${esc(x.n)}">`;document.querySelectorAll('#gThumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
@@ -1759,7 +1753,7 @@ function renderProduct(x){
  $('#pdAdd').onclick=()=>{if($('#pdName')&&!nm()){toast('Add the name or words to embroider');$('#pdName').focus();return}
   if($('#pdName')&&nameIssue(nm())){live();$('#pdName').focus();toast('Check the name before adding');return}
   const note=$('#pdNote')?$('#pdNote').value.trim():'',g=$('#pdGift').checked,gn=$('#pdGN').value.trim();
-  addBag({id:x.id,t:bagT(x),d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note&&'Note: '+note,g&&('Gift'+($('#pdBox').checked?', wrapped':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:parts().reduce((a,n)=>a+n,0),pp:parts(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
+  addBag({id:x.id,t:bagT(x),d:[nm()&&'Embroider: '+nm(),line()&&'Plus: '+line(),'Size '+pdSize,note&&'Note: '+note,g&&('Gift'+($('#pdBox').checked?', ribbon and tag':'')+($('#pdHide').checked?', no price on slip':'')+(gn?': “'+gn+'”':''))].filter(Boolean).join(' · '),p:parts().reduce((a,n)=>a+n,0),pp:parts(),img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
  $('#pdEdit').onclick=()=>{
   if(x.brand){commit(()=>{S.g='hoodie';S.color=x.st.color;S.brand=x.brand;S.base=x.p;S.view='f';S.size=pdSize;S.layers=[];S.sel=0;fixPlaces()});go('design');toast(x.brand+' hoodie loaded. Add your text or a motif.');return}
   commit(()=>{const T=TPL[x.t];S.g=T.g;S.color=T.c;S.brand='';S.base=0;S.layers=T.L.map(mk);S.sel=0;S.size=pdSize;S.view=pview(T.g,S.layers[0]);
@@ -1816,13 +1810,13 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);if(!document.querySelector('dialog[open]'))openBag(false);openM(false)}});
 
 /* policy pages */
-const POL={shipping:['Shipping info',()=>'Ready pieces ship within 2 to 3 working days. Personalised pieces dispatch 7 to 10 days after you approve your design proof. '+(SHIP==='ae'?`Shipping to the UAE is free on orders over ${fmtM(FREE.ae)}. `:`Shipping is free on orders over ${fmtM(FREE.in)} in India, and over AED ${FREE.ae} to the UAE. `)+'We deliver across India and the UAE; delivery times and charges are shown at checkout. '+(SHIP==='ae'?AED_NOTE:'UAE shoppers see sample AED prices, and we confirm the final amount before they pay.')],
+const POL={shipping:['Shipping info',()=>'Ready pieces ship within 2 to 3 working days. Free digital proof within 24 hours. Once you approve it, we stitch by hand and dispatch in 7 to 10 days. '+(SHIP==='ae'?`Shipping to the UAE is free on orders over ${fmtM(FREE.ae)}. `:`Shipping is free on orders over ${fmtM(FREE.in)} in India, and over AED ${FREE.ae} to the UAE. `)+'We deliver across India and the UAE; delivery times and charges are shown at checkout. '+(SHIP==='ae'?AED_NOTE:'')],
  returns:['Returns','Ready pieces can be exchanged within 7 days of delivery if unworn, with tags. Personalised pieces are made for you and cannot be returned, exchanged or cancelled once the design is confirmed, unless they arrive faulty or differ from your approved proof.'],
  care:['Caring for embroidery','Turn the garment inside out and wash cold on a gentle cycle, or by hand. Do not bleach or tumble dry. Dry flat in the shade. Iron on the reverse, never directly on French knots or beads.'],
  privacy:['Privacy','Names, photos and stories you share for custom work are used only to make your piece, and are never shared or used in marketing without your permission.']};
 
 /* router */
-const polShow=h=>{const t=POL[h][1];$('#polBody').innerHTML=`<h1 tabindex="-1" id="h-policy">${POL[h][0]}</h1><p>${typeof t==='function'?t():t}</p><p class="small">Sample policy text.</p>`};
+const polShow=h=>{const t=POL[h][1];$('#polBody').innerHTML=`<h1 tabindex="-1" id="h-policy">${POL[h][0]}</h1><p>${typeof t==='function'?t():t}</p>`};
 function go(h){if(location.hash.slice(1)===h)route(true);else location.hash=h}
 /* the page's main heading: focus lands here after a route change, and it names the tab */
 const pageH=page=>{const pg=$('#pg-'+page);if(!pg)return null;const h=page==='home'?$('#hero h1'):pg.querySelector('h1');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');if(!h.id)h.id='h-'+page;$('#skipA').href='#'+h.id}return h};
@@ -1891,11 +1885,11 @@ function openQV(id){const x=PBY[id];if(!x)return;let sz=pdSize;
  const ft=x.t!=null?TPL[x.t].L.find(l=>!l.type||l.type==='text'):null;
  $('#qvB').innerHTML=`<div class="qvg"><div class="im">${x.img?`<img ${pic(x.img[0],'(max-width:680px) 92vw, 460px')} alt="${esc(x.n)}">`:`<div class="sv">${svgOf(x)}</div>`}</div><div class="tx"><h2>${esc(x.n)}</h2><div style="font-weight:700;font-size:19px">${priceHTML(x)}</div><p class="small">${esc(x.d)}</p>
  <div><div class="small" style="margin-bottom:8px;color:var(--ink);font-weight:700">Size</div><div class="sz" id="qvSz">${SIZES.map(s=>`<button aria-pressed="${s===sz}" data-sz="${s}">${s}</button>`).join('')}</div></div>
- ${x.per&&ft?`<label class="fld">Name or words to embroider<input type="text" id="qvName" maxlength="30" value="${esc(ft.text)}"></label>`:''}
- <button class="btn solid" id="qvAdd">Add to bag</button><a class="lnk" href="#${x.id}" data-close>See full details, delivery dates and gift options</a></div></div>`;
+ ${x.per?`<a class="btn solid" href="#${x.id}" data-close>Add your name on the full page</a>`:`<button class="btn solid" id="qvAdd">Add to bag</button><a class="lnk" href="#${x.id}" data-close>See full details, delivery dates and gift options</a>`}</div></div>`;
  $('#qvSz').onclick=e=>{const b=e.target.closest('[data-sz]');if(!b)return;sz=b.dataset.sz;document.querySelectorAll('#qvSz button').forEach(c=>c.setAttribute('aria-pressed',c===b))};
- $('#qvAdd').onclick=()=>{const i=$('#qvName'),n=i?i.value.trim():'';if(i&&!n){toast('Add the name or words to embroider');i.focus();return}
-  $('#qv').close();addBag({id:x.id,t:x.n,d:[n&&'Embroider: '+n,'Size '+sz].filter(Boolean).join(' · '),p:x.p,img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
+ const ql=$('#qvB a.btn');if(ql)ql.addEventListener('click',()=>{pdSize=sz});
+ const qa=$('#qvAdd');if(qa)qa.onclick=()=>{
+  $('#qv').close();addBag({id:x.id,t:bagT(x),d:'Size '+sz,p:x.p,img:x.img?x.img[0]:null,st:x.img?null:pst(x)})};
  $('#qv').showModal()}
 document.querySelectorAll('dialog.dl').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 document.addEventListener('click',e=>{const w=e.target.closest('[data-wish]');if(w){e.preventDefault();toggleWish(w.dataset.wish);return}
@@ -1922,7 +1916,7 @@ function runDL(x){const c=$('#dlC').value,pin=$('#dlPin').value.trim(),em=$('#dl
  store.set('vp-pin',{c,pin,em});
  const per=!!x.per,make=per?8:2,need=make+transit,arr=addWork(new Date(),need),occ=nextOcc(new Date(),need);
  out.innerHTML=`<span class="ok2">Arrives by ${fmtD(arr)}</span>
- <span>${per?'Your proof comes within 24 hours. If you approve it that day, we stitch for 7 working days, then it takes':'Ships in 2 working days, then takes'} about ${transit} days to reach ${esc(zone)}.</span>
+ <span>${per?'Your free digital proof comes within 24 hours. If you approve it that day, we stitch by hand and dispatch within 7 working days, then it takes':'Ships in 2 working days, then takes'} about ${transit} days to reach ${esc(zone)}.</span>
  <span>${c==='in'?(per?`Personalised pieces are paid online, with ${inr(PAYSAVE)} off.`:`Cash on delivery available, or pay online and save ${inr(PAYSAVE)}.`):'Pay by card. Cash on delivery on ready pieces.'}</span>
  ${occ?`<span>Order by <b>${fmtD(occ[1])}</b> to have it for ${occ[0]}.</span>`:''}`}
 
@@ -1958,7 +1952,7 @@ function renderGF(){
   if(gf.occ==='fest')s+=(x.ty==='kurti'?3:0)+(/rose|floral|garland|bloom/.test(x.id)?1:0);
   if(gf.occ==='bday')s+=(x.per?2:0);if(gf.occ==='any')s+=(x.per?0:2);if(gf.who==='two')s+=(x.per?2:0);if(gf.who==='me')s+=(x.best?1:0);return s};
  L=L.map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(a=>a[1]);
- $('#gfRes').innerHTML=`<p class="why">${gf.who==='two'?'Two names, one set. Matching sets save 10%. ':''}${WHY[gf.occ]}</p>`+(L.length?`<div class="cg">${L.map(card).join('')}</div>`:'<p class="empty" style="padding:30px 0">Nothing in this budget yet. Try another budget, or <a href="#custom-order">ask for a custom piece</a>.</p>')+(gf.who==='two'?'<p style="margin-top:18px"><a class="btn solid" href="#matching-sets">Build a matching set</a></p>':'')}
+ $('#gfRes').innerHTML=`<p class="why">${gf.who==='two'?'Two names, one set. Matching sets save 10%, or 15% for three or more. ':''}${WHY[gf.occ]}</p>`+(L.length?`<div class="cg">${L.map(card).join('')}</div>`:'<p class="empty" style="padding:30px 0">Nothing in this budget yet. Try another budget, or <a href="#custom-order">ask for a custom piece</a>.</p>')+(gf.who==='two'?'<p style="margin-top:18px"><a class="btn solid" href="#matching-sets">Build a matching set</a></p>':'')}
 $('#gfWho').parentNode.parentNode.addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(!b)return;gf[b.dataset.gf]=b.dataset.v;renderGF()});
 renderGF();
 
