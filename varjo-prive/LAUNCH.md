@@ -7,14 +7,18 @@ Every setting below is near the top of the `<script>` in `index.html`. Search fo
 ## 1. Your contact details (`SHOP`)
 
 ```js
-const SHOP={whatsapp:'',email:'',instagram:'',city:''};
+const SHOP={whatsapp:'',email:'',instagram:'',city:'',
+ legalName:'',address:'',gstin:'',grievance:''};
 ```
 
 Fill in what you have, for example `whatsapp:'+91 98xxx xxxxx'`. Anything left empty stays hidden.
 
 Once a value is filled in:
 - the contact page and the footer show the WhatsApp link (`wa.me`), the email link, the Instagram link and the studio city;
-- nothing else needs changing.
+- the Terms page shows `legalName`, `address` and `gstin`;
+- the Privacy page shows `grievance` (your grievance officer's name and email). Indian e-commerce rules expect one.
+
+Nothing else needs changing.
 
 ## 2. Your prices
 
@@ -25,6 +29,7 @@ Once a value is filled in:
 | `cost()` | Fixed piece prices | Handwriting photo 900, back placement ×1.4, motifs 300–1300 |
 | `FREE` | Free-shipping threshold | ₹4,999 in India / AED 250 in the UAE |
 | `AED_RATE` | Rupees per dirham for UAE prices | 22.6 |
+| `SHIPFEE` | Flat delivery fee below the free-shipping amount | ₹99 / AED 35 |
 | `PAYSAVE` | Pay-online saving shown in India | ₹50 |
 | `BR` | Brand-store hoodies (brand, name, price, colour) | Sample listings |
 
@@ -59,6 +64,8 @@ To receive them for real, connect the forms to an email or WhatsApp service: For
 2. Point your domain at it.
 3. Open a few pages on your own domain and check that shared design links ("Copy a link to this design") open correctly.
 
+Link previews on WhatsApp and Instagram use the `og:` tags at the top of `index.html`. Once you have a domain, change `og:image` to the full address, for example `https://yourdomain.com/img/dhillon-600.jpg`.
+
 Pages use `#` addresses (for example `yourdomain.com/#hoodies`). Search engines see the home page well but individual products less well. If search traffic for each product matters, a store platform such as Shopify gives each product its own page.
 
 ## 6. Before you go live
@@ -66,7 +73,9 @@ Pages use `#` addresses (for example `yourdomain.com/#hoodies`). Search engines 
 - [ ] `SHOP` details filled in, and the contact page shows them
 - [ ] Real prices in `GAR`, `STITCH`, `BR`, `FREE`, `AED_RATE`
 - [ ] Sample footer line removed
-- [ ] Policy text (`POL`) replaced with your own
+- [ ] Policy text (`POL`: shipping, returns, care, privacy, terms, cancellation) read and adjusted to your own terms
+- [ ] Brand store: selling Nike, Adidas and other branded hoodies needs proof you bought them from an authorised source. Payment gateways may ask for it. Without it, hide the Brand store (remove `brand-store` from the menu and the footer) for launch.
+- [ ] Dirham prices checked with your courier. The UAE copy says the dirham price is what the customer pays, so allow for duties and taxes.
 - [ ] Payment gateway connected and tested with a ₹1 order
 - [ ] Forms and studio chat delivering to you
 - [ ] Your real product photos in `img/` (an 1100px original plus a 600px `-600.jpg` copy of each)
