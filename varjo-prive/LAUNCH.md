@@ -78,5 +78,5 @@ Pages use `#` addresses (for example `yourdomain.com/#hoodies`). Search engines 
 - [ ] Dirham prices checked with your courier. The UAE copy says the dirham price is what the customer pays, so allow for duties and taxes.
 - [ ] Payment gateway connected and tested with a ₹1 order
 - [ ] Forms and studio chat delivering to you
-- [ ] Your real product photos in `img/` (an 1100px original plus a 600px `-600.jpg` copy of each)
+- [ ] Your real product photos in `img/`: the original plus a 600px-wide `-600.jpg` copy of each. Photos used in the home slideshow and banner (`tulip-chest`, `garland-tee`, `dhaliwal`) should be at least 2000px wide. Today's are 787 to 1050px, so they look soft on large screens.
 - [ ] Opened on your own phone over mobile data
