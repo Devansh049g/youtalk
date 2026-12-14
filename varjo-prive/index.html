@@ -1319,31 +1319,79 @@ $('#editBody').addEventListener('click',e=>{const l=lay(),t=e.target.closest('bu
  if(t.dataset.pal)commit(()=>{l.pal=+t.dataset.pal});
  if(t.dataset.redraw){drawTo=l;$('#drawIn').click()}});
 /* your own handwriting or drawing: read here in the browser, never uploaded. Lines are found against the paper (even under uneven light),
-   cropped close and kept as a small black-on-white image, about 400px, so it fits in saved designs and the bag */
+   with ruling, margins, the table and hard shadows left out, cropped close and kept as a small black-on-white image, about 400px, so it fits in saved designs and the bag */
 let drawTo=null;
 $('#addDraw').onclick=()=>{drawTo=null;$('#drawIn').click()};
-function inkImage(im){const s=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(1,Math.round(im.naturalWidth*s)),H=Math.max(1,Math.round(im.naturalHeight*s));
+function inkImage(im){const s=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(1,Math.round(im.naturalWidth*s)),H=Math.max(1,Math.round(im.naturalHeight*s)),N=W*H;
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
- const d=x.getImageData(0,0,W,H).data,g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
- /* paper brightness around each spot: the brightest pixel in nearby blocks */
- const B=Math.max(8,Math.round(Math.max(W,H)/40)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),bm=new Float32Array(bw*bh);
- for(let y=0;y<H;y++)for(let i=0;i<W;i++){const k=(y/B|0)*bw+(i/B|0);if(g[y*W+i]>bm[k])bm[k]=g[y*W+i]}
- const bg=new Float32Array(bw*bh);for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=by+dy,xx=bx+dx;if(yy>=0&&yy<bh&&xx>=0&&xx<bw&&bm[yy*bw+xx]>m)m=bm[yy*bw+xx]}bg[by*bw+bx]=m}
- const ink=new Uint8Array(W*H);let x0=W,y0=H,x1=-1,y1=-1;
- for(let y=0;y<H;y++)for(let i=0;i<W;i++){const b=bg[(y/B|0)*bw+(i/B|0)];if(b>60&&g[y*W+i]<b*.7){ink[y*W+i]=1;if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ const d=x.getImageData(0,0,W,H).data,g=new Float32Array(N);for(let i=0;i<N;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
+ /* paper brightness around each spot: the brightest pixel in nearby blocks, and the paper colour there */
+ const B=Math.max(8,Math.round(Math.max(W,H)/40)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),NB=bw*bh,bm=new Float32Array(NB),blk=new Int32Array(N);
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const k=(y/B|0)*bw+(i/B|0),p=y*W+i;blk[p]=k;if(g[p]>bm[k])bm[k]=g[p]}
+ const pc=new Float32Array(NB*4);for(let p=0;p<N;p++){const k=blk[p];if(g[p]>=bm[k]-10){pc[k*4]+=d[p*4];pc[k*4+1]+=d[p*4+1];pc[k*4+2]+=d[p*4+2];pc[k*4+3]++}}
+ const bg=new Float32Array(NB),bc=new Int32Array(NB);for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=-1,mk=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=by+dy,xx=bx+dx;if(yy>=0&&yy<bh&&xx>=0&&xx<bw&&bm[yy*bw+xx]>m){m=bm[yy*bw+xx];mk=yy*bw+xx}}bg[by*bw+bx]=m;bc[by*bw+bx]=mk}
+ const raw=new Uint8Array(N);let x0=W,y0=H,x1=-1,y1=-1;
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const p=y*W+i,b=bg[blk[p]];if(b>60&&g[p]<b*.7){raw[p]=1;if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
  if(x1<0)return null;
- /* quality checks: a photo of a scene leaves ink everywhere, in colour, or as many tiny specks; a small source looks rough; a weak line is easily lost */
- let sat=0,cr=0,cr2=0,cb=0,cb2=0,ir=0,ni=0;const st=Math.max(1,Math.round(Math.sqrt(W*H/40000)));let ns=0;
- for(let y=0;y<H;y+=st)for(let i=0;i<W;i+=st){const o=(y*W+i)*4,r=d[o],gg=d[o+1],b=d[o+2],a=r-gg,c=gg-b;ns++;if(Math.max(r,gg,b)-Math.min(r,gg,b)>60)sat++;cr+=a;cr2+=a*a;cb+=c;cb2+=c*c}
+ /* quality checks: a photo of a scene leaves ink everywhere, in colour, or as many tiny specks */
+ let sat=0,cr=0,cr2=0,cb=0,cb2=0,ir=0,ni=0;const st=Math.max(1,Math.round(Math.sqrt(N/40000)));let ns=0;
+ for(let y=0;y<H;y+=st)for(let i=0;i<W;i+=st){const o=(y*W+i)*4,r=d[o],gg=d[o+1],b=d[o+2],a=r-gg,cc=gg-b;ns++;if(Math.max(r,gg,b)-Math.min(r,gg,b)>60)sat++;cr+=a;cr2+=a*a;cb+=cc;cb2+=cc*cc}
  sat/=ns;const spread=Math.sqrt(Math.max(0,cr2/ns-(cr/ns)**2)+Math.max(0,cb2/ns-(cb/ns)**2));
- for(let y=y0;y<=y1;y++)for(let i=x0;i<=x1;i++){const k=y*W+i;if(ink[k]){ni++;ir+=g[k]/bg[(y/B|0)*bw+(i/B|0)]}}
+ for(let y=y0;y<=y1;y++)for(let i=x0;i<=x1;i++){const k=y*W+i;if(raw[k]){ni++;ir+=g[k]/bg[blk[k]]}}
  const cov=ni/((x1-x0+1)*(y1-y0+1));ir/=ni;
- let comps=0,tiny=0;{const seen=new Uint8Array(W*H),stk=[];for(let y=y0;y<=y1;y++)for(let i=x0;i<=x1;i++){const k0=y*W+i;if(!ink[k0]||seen[k0])continue;comps++;let n=0;seen[k0]=1;stk.push(k0);
-  while(stk.length){const k=stk.pop(),ky=k/W|0,kx=k-ky*W;n++;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=ky+dy,xx=kx+dx;if(yy<0||yy>=H||xx<0||xx>=W)continue;const kk=yy*W+xx;if(ink[kk]&&!seen[kk]){seen[kk]=1;stk.push(kk)}}}
-  if(n<=6)tiny++}}
+ const lab=new Int32Array(N),stk=new Int32Array(N);
+ const comps=(m,fn)=>{lab.fill(0);let id=0;for(let k0=0;k0<N;k0++){if(!m[k0]||lab[k0])continue;id++;let sp=0,n=0,t=0,md=0;lab[k0]=id;stk[sp++]=k0;
+  while(sp){const k=stk[--sp],ky=k/W|0,kx=k-ky*W;n++;const e=Math.min(kx,ky,W-1-kx,H-1-ky);if(e===0)t=1;if(e>md)md=e;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=ky+dy,xx=kx+dx;if(yy<0||yy>=H||xx<0||xx>=W)continue;const kk=yy*W+xx;if(m[kk]&&!lab[kk]){lab[kk]=id;stk[sp++]=kk}}}
+  fn(id,n,t,md)}return id};
+ let tiny=0;const nc=comps(raw,(id,n)=>{if(n<=6)tiny++});
+ if(tiny>=40&&tiny>nc*.5||sat>.3&&spread>50||cov>.35&&ir>.35)return {photo:1};
+ /* big dark areas that reach the edge of the photo (the table, a phone's shadow) are not paper: measure lines there against their own
+    brightness. A closing (brightest in a window, then darkest) keeps big areas and drops pen lines; areas well below the paper nearby are flood-filled from the edge */
+ const R=Math.max(4,Math.round(Math.max(W,H)/40)),L=Math.max(W,H)+2*R+2,la=new Float32Array(L),lf=new Float32Array(L),lb=new Float32Array(L),w=2*R+1;
+ const pass=(src,dst,hz,mx)=>{const n=hz?W:H,m=hz?H:W,pad=mx?-1:1e9;
+  for(let j=0;j<m;j++){for(let q=0;q<n+2*R;q++){const t=q-R;la[q]=t<0||t>=n?pad:src[hz?j*W+t:t*W+j]}const M=n+2*R;
+   for(let q=0;q<M;q++)lf[q]=q%w===0?la[q]:mx?Math.max(lf[q-1],la[q]):Math.min(lf[q-1],la[q]);
+   for(let q=M-1;q>=0;q--)lb[q]=q===M-1||(q+1)%w===0?la[q]:mx?Math.max(lb[q+1],la[q]):Math.min(lb[q+1],la[q]);
+   for(let t=0;t<n;t++){const v=mx?Math.max(lb[t],lf[t+2*R]):Math.min(lb[t],lf[t+2*R]);dst[hz?j*W+t:t*W+j]=v}}};
+ const t1=new Float32Array(N),cl=new Float32Array(N);pass(g,t1,1,1);pass(t1,cl,0,1);pass(cl,t1,1,0);pass(t1,cl,0,0);
+ const K=4,cm=new Float32Array(NB),pm=new Float32Array(NB);for(let p=0;p<N;p++)if(cl[p]>cm[blk[p]])cm[blk[p]]=cl[p];
+ for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=0;for(let yy=Math.max(0,by-K);yy<=Math.min(bh-1,by+K);yy++)for(let xx=Math.max(0,bx-K);xx<=Math.min(bw-1,bx+K);xx++)if(cm[yy*bw+xx]>m)m=cm[yy*bw+xx];pm[by*bw+bx]=m}
+ const out=new Uint8Array(N);let sp=0;for(let p=0;p<N;p++){const y=p/W|0,i=p-y*W;if((i===0||y===0||i===W-1||y===H-1)&&cl[p]<pm[blk[p]]*.8){out[p]=1;stk[sp++]=p}}
+ while(sp){const k=stk[--sp],ky=k/W|0,kx=k-ky*W;for(let q=0;q<4;q++){const yy=ky+(q===0?-1:q===1?1:0),xx=kx+(q===2?-1:q===3?1:0);if(yy<0||yy>=H||xx<0||xx>=W)continue;const kk=yy*W+xx;if(!out[kk]&&cl[kk]<pm[blk[kk]]*.8){out[kk]=1;stk[sp++]=kk}}}
+ const ink=new Uint8Array(N),rt=new Float32Array(N);
+ const lax=new Uint8Array(N);for(let p=0;p<N;p++){const b=out[p]?cl[p]:bg[blk[p]];if(b>60&&g[p]<b*.85){lax[p]=1;if(g[p]<b*.7){ink[p]=1;rt[p]=g[p]/b}}}
+ /* long thin straight lines across most of the page (ruling, a margin, graph lines) are paper too: short strokes stay */
+ const T=Math.max(3,Math.round(Math.max(W,H)/250)),run=new Uint8Array(N);
+ const runs=(mk,hz)=>{run.fill(0);const n=hz?W:H,m=hz?H:W;for(let j=0;j<m;j++){let a=-1;for(let t=0;t<=n;t++){const p=t<n?(hz?j*W+t:t*W+j):-1;if(t<n&&mk[p]){if(a<0)a=t}else if(a>=0){const l=Math.min(255,t-a);for(let u=a;u<t;u++)run[hz?j*W+u:u*W+j]=l;a=-1}}}};
+ const A=[-.035,-.026,-.017,-.009,0,.009,.017,.026,.035],NA=A.length;
+ const strip=hz=>{/* hz: horizontal lines, found among pixels that are thin up and down; a line must run nearly edge to edge; it is found among lighter pixels too, so a line that breaks up still counts */const n=hz?W:H,m=hz?H:W,P=Math.ceil(n*.04)+1,M=m+2*P,acc=new Float32Array(NA*M),ai=new Float32Array(NA*M),lo=new Float32Array(NA*M).fill(n),hi=new Float32Array(NA*M).fill(-1);
+  const each=(mk,fn)=>{runs(mk,!hz);for(let p=0;p<N;p++){if(!mk[p]||run[p]>T)continue;const y=p/W|0,i=p-y*W,u=hz?i:y,v=hz?y:i;for(let a=0;a<NA;a++){const o=Math.round(v-u*A[a])+P;if(o>=0&&o<M&&fn(p,u,a*M+o))break}}};
+  each(lax,(p,u,k)=>{acc[k]++;if(u<lo[k])lo[k]=u;if(u>hi[k])hi[k]=u});
+  each(ink,(p,u,k)=>{ai[k]++});
+  const hit=new Uint8Array(NA*M);let any=0;for(let k=1;k<NA*M-1;k++){if(k%M===0||k%M===M-1)continue;if(acc[k-1]+acc[k]+acc[k+1]>=n*.6&&ai[k-1]+ai[k]+ai[k+1]>=n*.15&&Math.min(lo[k-1],lo[k],lo[k+1])<n*.12&&Math.max(hi[k-1],hi[k],hi[k+1])>n*.88){hit[k-1]=hit[k]=hit[k+1]=1;any=1}}
+  if(!any)return;each(ink,(p,u,k)=>{if(hit[k]){ink[p]=2;return 1}});
+  /* where a pen stroke crosses the line, keep the crossing */
+  const D=hz?W:1,lim=T+2;for(let p=0;p<N;p++){if(ink[p]!==2)continue;let up=0,dn=0;const y=p/W|0,i=p-y*W,v=hz?y:i,vm=hz?H:W;
+   for(let t=1;t<=lim&&v-t>=0;t++)if(ink[p-t*D]===1){up=1;break}for(let t=1;t<=lim&&v+t<vm;t++)if(ink[p+t*D]===1){dn=1;break}ink[p]=up&&dn?3:0}
+  for(let p=0;p<N;p++)if(ink[p]===3)ink[p]=1};
+ if(Math.max(W,H)>=150){strip(1);strip(0)}
+ /* lines on the paper: clearly coloured lines that are only mid-dark (blue or red ruling) are paper, unless they touch a dark stroke;
+    real coloured ink (blue ballpoint, red pen) is darker than that */
+ let strong=0;
+ for(let p=0;p<N;p++){if(!ink[p])continue;const r=rt[p];const q=bc[blk[p]]*4,n=pc[q+3]||1,pr=pc[q]/n,pg=pc[q+1]/n,pb=pc[q+2]/n,pl=.3*pr+.59*pg+.11*pb||1,f=g[p]/pl;
+  const e=Math.max(Math.abs(d[p*4]-pr*f),Math.abs(d[p*4+1]-pg*f),Math.abs(d[p*4+2]-pb*f));if(e>24&&r>.5)ink[p]=2;else{ink[p]=1;strong++}}
+ if(strong<20)for(let p=0;p<N;p++){if(ink[p]===2)ink[p]=1}
+ else for(let p=0;p<N;p++)if(ink[p]===2){const y=p/W|0,i=p-y*W;let k=0;for(let dy=-1;dy<=1&&!k;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=i+dx;if(yy>=0&&yy<H&&xx>=0&&xx<W&&ink[yy*W+xx]===1){k=1;break}}ink[p]=k?3:0}
+ for(let p=0;p<N;p++)if(ink[p])ink[p]=1;
+ /* crop to what is left, leaving out stray specks and dark strips that hug the edge of the photo (a thin band of table) */
+ const sz=new Int32Array(N+1),sp0=N>40000?3:0;comps(ink,(id,n,t,md)=>{sz[id]=t&&md<=2*R&&n>4*R?0:n});const hs=new Uint32Array(64);let nk=0;
+ x0=W;y0=H;x1=-1;y1=-1;
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const p=y*W+i;if(!ink[p])continue;if(sz[lab[p]]<=sp0||!sz[lab[p]]){ink[p]=0;continue}nk++;hs[Math.min(63,rt[p]*64|0)]++;if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return null;
+ /* faint only when the darker part of the strokes is still light */
+ let acc=0,p30=1;for(let b=0;b<64;b++){acc+=hs[b];if(acc>=nk*.3){p30=(b+.5)/64;break}}
  const srcMax=Math.max(x1-x0+1,y1-y0+1)/s;
- if(tiny>=40&&tiny>comps*.5||sat>.3&&spread>50||cov>.35&&ir>.35)return {photo:1};
- const q=srcMax<120?'small':ir>.45?'faint':'';
+ const q=srcMax<120?'small':p30>.5?'faint':'';
  const pad=Math.round(Math.max(x1-x0,y1-y0)*.04)+2;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(W-1,x1+pad);y1=Math.min(H-1,y1+pad);
  const cw=x1-x0+1,ch=y1-y0+1,m=document.createElement('canvas');m.width=cw;m.height=ch;const mx=m.getContext('2d'),md=mx.createImageData(cw,ch);
  for(let y=0;y<ch;y++)for(let i=0;i<cw;i++){const v=ink[(y+y0)*W+i+x0]?0:255,o=(y*cw+i)*4;md.data[o]=md.data[o+1]=md.data[o+2]=v;md.data[o+3]=255}mx.putImageData(md,0,0);
