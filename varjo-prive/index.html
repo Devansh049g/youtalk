@@ -216,6 +216,7 @@ body:not([data-pg])>.ft{display:none}
 .ft h2{font-family:var(--serif);font-weight:700;font-size:1.1875rem;line-height:1.55;margin:0 0 22px}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:16px;font-size:.9375rem}
 .ft a{text-decoration:none}.ft a:hover{text-decoration:underline}
+.direct a{font-weight:700}.direct{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}.ft .direct{justify-content:flex-start;margin:8px 0 0}.direct[hidden]{display:none}
 .ft .samp{margin:12px 0 0;color:inherit;opacity:.85}
 .ft .bot{margin-top:40px;padding-top:20px;border-top:1px solid rgba(42,29,20,.2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8125rem}
 @media(max-width:600px){.ft{padding-bottom:88px}.ft .fg{grid-template-columns:1fr 1fr;gap:30px 16px}.ft .fg>div:last-child{grid-column:1/-1}.ft h2{margin-bottom:16px}.ft ul{gap:12px}}
@@ -863,7 +864,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 <!-- CONTACT -->
 <main class="pg" id="pg-contact">
   <div class="wrap">
-    <div class="tp" style="max-width:760px;text-align:center"><h1>Contact us</h1><p>Questions about a design, a size or an order? Message a designer below, send a reference photo, or book a short video call.</p></div>
+    <div class="tp" style="max-width:760px;text-align:center"><h1>Contact us</h1><p>Questions about a design, a size or an order? Message a designer below, send a reference photo, or book a short video call.</p><p class="direct" id="shopDirect" hidden></p></div>
     <div class="talkwrap">
     <div class="tk">
       <div class="chat">
@@ -948,6 +949,7 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
     <div><h2>Letters from the studio</h2><p style="font-size:.9375rem;margin-bottom:12px">New pieces and limited drops, rarely.</p><form class="news" id="news"><input type="text" id="newsIn" placeholder="Email address" aria-label="Email address"><button>Join</button></form></div>
   </div>
   <div class="bot"><span>© VARJO_PRIVÉ</span><button class="lnk" id="moodBtn" aria-expanded="false" aria-controls="moods" style="color:inherit">Backdrop colour</button><span>Wear what matters.</span></div>
+  <p class="small direct" id="ftDirect" hidden></p>
   <p class="small samp">Prices, timings and offers shown are samples.</p>
 </footer>
 
@@ -997,6 +999,12 @@ dialog.dl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border
 
 <script>
 {
+/* ===== SHOP DETAILS: fill these in before launch. Empty values stay hidden everywhere. =====
+   whatsapp:  full number with country code, e.g. '+91 98xxx xxxxx'
+   email:     studio email
+   instagram: handle without @
+   city:      studio city, shown in the footer */
+const SHOP={whatsapp:'',email:'',instagram:'',city:''};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1526,6 +1534,10 @@ $('#mineX').onclick=()=>{store.set('vp-mine',null);showMine();$('#canvas').focus
 /* keep tabs in step: the last design saved anywhere is the one every tab shows */
 addEventListener('storage',e=>{if(e.key==='vp-design2'&&e.newValue){try{const d=JSON.parse(e.newValue);if(d&&d.layers){S=d;render()}}catch(x){}}if(e.key==='vp-mine')showMine()});
 showMine();
+/* direct contact links, shown only once SHOP is filled in */
+{const wa=SHOP.whatsapp.replace(/\D/g,''),L=[wa&&`<a href="https://wa.me/${wa}" rel="noopener">WhatsApp ${esc(SHOP.whatsapp)}</a>`,SHOP.email&&`<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`,SHOP.instagram&&`<a href="https://instagram.com/${esc(SHOP.instagram)}" rel="noopener">Instagram @${esc(SHOP.instagram)}</a>`,SHOP.city&&`<span>Studio in ${esc(SHOP.city)}</span>`].filter(Boolean).join('');
+ ['#shopDirect','#ftDirect'].forEach(id=>{const e=$(id);if(e&&L){e.innerHTML=L;e.hidden=false}})}
+
 $('#shareD').onclick=async()=>{const u=location.href.split('#')[0]+'#design='+packD(),hw=S.layers.some(l=>l.type==='draw')?' Handwriting pieces are not included in links.':'',o=$('#shareOut');
  try{await navigator.clipboard.writeText(u);o.hidden=true;toast('Link copied.'+hw)}
  catch(e){o.value=u;o.hidden=false;o.focus();o.select();toast('Copy the link below.'+hw)}};
@@ -1788,7 +1800,7 @@ function renderProduct(x){
  ${T?'<div class="meta" id="pdMeta"></div>':''}
  ${per?'':'<p class="small">Ready to ship in 2 to 3 working days.</p>'}
  <div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><span class="small" style="color:var(--ink);font-weight:700">Size</span><button class="lnk" id="pdSG">Size guide and fit finder</button></div><div class="sz" id="pdSz">${SIZES.map(s=>`<button aria-pressed="${s===pdSize}" data-sz="${s}">${s}</button>`).join('')}</div></div>
- ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="" placeholder="For example, ${esc(firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-8px">We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.</p>
+ ${per?`<label class="fld">${firstText.style==='mono'?'Three initials, middle one is your surname':'Name or words to embroider'}<input type="text" id="pdName" maxlength="${firstText.style==='mono'?3:30}" value="" placeholder="e.g. ${esc(firstText.text.length>16?firstText.text.slice(0,15)+'…':firstText.text)}"${firstText.style==='mono'?' autocapitalize="characters"':''} aria-describedby="pdNameH"></label><p class="small" id="pdNameH" style="margin-top:-8px">We send a digital proof of your exact spelling first, and dispatch 7 to 10 days after you approve it.</p>
  <details class="addl"><summary>Add a date or a second line, +${pm(350)}</summary><label class="fld" style="margin-top:10px"><span class="sr">Date or second line</span><input type="text" id="pdLine" maxlength="24" placeholder="Est. 2019 or 14.02.2025"></label></details>`:''}
  ${x.brand||per?'':'<label class="fld">Notes for the studio (optional)<input type="text" id="pdNote" placeholder="Thread colour, placement"></label>'}
  <div class="box"><label class="chk"><input type="checkbox" id="pdGift"><span><b>This is a gift</b> <span class="small">Add a note or wrap it.</span></span></label>
@@ -2071,7 +2083,7 @@ const msOff=()=>MSR.length>=3?.15:.10;
 function msTot(){const sum=MSR.reduce((a,r)=>a+cv((PBY[r.id]||MSP[0]).p),0);$('#msTot').textContent=fmtM(MSR.reduce((a,r)=>a+cv(Math.round((PBY[r.id]||MSP[0]).p*(1-msOff())/10)*10),0));$('#msWas').textContent=fmtM(sum);
  $('#msNote').textContent=`${MSR.length} pieces · ${Math.round(msOff()*100)}% set saving`;$('#msAdd').disabled=MSR.length>=4;if(MSR.length>=4)$('#msNote').textContent+='. For more than 4 people, message us in the studio chat.';store.set('vp-set',MSR)}
 function renderMS(){$('#msRows').innerHTML=MSR.map((r,i)=>{const x=PBY[r.id]||MSP[0];return `<div class="msr"><div class="th">${thumb(x)}</div>
- <label class="fld">Piece ${i+1}<select data-i="${i}" data-k="id">${MSP.map(y=>`<option value="${y.id}"${y.id===x.id?' selected':''}>${esc(y.n)} · ${inr(y.p)}</option>`).join('')}</select></label>
+ <label class="fld">Piece ${i+1}<select data-i="${i}" data-k="id">${MSP.map(y=>`<option value="${y.id}"${y.id===x.id?' selected':''}>${esc(bagT(y))} · ${inr(y.p)}</option>`).join('')}</select></label>
  <label class="fld">${x.per?'Name to stitch':'Note (optional)'}<input type="text" maxlength="30" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="${x.per?'Name or initials':'Thread colour, placement'}"></label>
  <label class="fld">Size<select data-i="${i}" data-k="size">${SIZES.map(s=>`<option${s===r.size?' selected':''}>${s}</option>`).join('')}</select></label>
  <button class="x" data-rmr="${i}" aria-label="Remove piece ${i+1}"${MSR.length<=2?' disabled':''}>×</button></div>`}).join('');msTot()}
