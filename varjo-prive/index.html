@@ -332,8 +332,8 @@ body:has(.mnav.on){overflow:hidden}
 .seg button{border:0;background:none;min-height:38px;padding:0 16px;border-radius:999px;font-size:.875rem;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--solid);color:var(--onsolid)}
 .canvas{position:relative;margin-top:10px;background:radial-gradient(circle at 50% 38%,light-dark(#fffaf3,#55402f),light-dark(#eadccb,#3a2a20) 70%);border-radius:6px;overflow:hidden}
-.canvas svg{width:100%;height:auto;transition:transform .45s}
-.canvas.zoom svg{transform:scale(var(--zm,2))}
+.canvas svg{width:100%;height:auto;transition:transform .45s;transform-origin:0 0}
+.canvas.zoom svg{transform:translate(var(--zx,0%),var(--zy,0%)) scale(var(--zm,2))}
 /* fine detail only in the close-up, where it can be seen: the fabric's knit and the beads of motif outlines */
 .knit{display:none}.canvas.zoom .knit{display:inline}:not(.zoom)>svg .se{stroke-dasharray:none}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -349,6 +349,7 @@ body:has(.mnav.on){overflow:hidden}
 .lbl{font-size:.8125rem;color:var(--mute);margin-bottom:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opt{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:.875rem;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.opts.arcs{gap:6px}.arcs .opt{padding:0 9px;gap:5px}
 .opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
 .opt small{font-size:.6875rem;color:var(--peachd);font-weight:700;font-family:var(--sans)}
 .sw{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);padding:0}
@@ -1100,32 +1101,33 @@ const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
 /* satin: six round strands of floss, 5.4 across and 24 long, with a few soft, staggered splits */
 const SATT=(()=>{const r=rnd(7);let x=0,s='',sp='',hl='';[.88,.94,.86,.92,.9,.9].forEach((w,i)=>{const X=x.toFixed(2);s+=`<rect x="${X}" width="${w}" height="24" fill="url(#sv)"/>`+(i%3===1?`<rect x="${X}" width="${w}" height="24" fill="#fff" fill-opacity=".06"/>`:i%3===2?`<rect x="${X}" width="${w}" height="24" fill="#000" fill-opacity=".05"/>`:'');
  const y=(i*9.7+r()*4)%24;if(i%3!==1){sp+=`M${X},${y.toFixed(2)}h${w}`;hl+=`M${X},${(y+.28).toFixed(2)}h${w}`}x+=w});
- return s+`<path d="${sp}" stroke="#000" stroke-opacity=".22" stroke-width=".2"/><path d="${hl}" stroke="#fff" stroke-opacity=".16" stroke-width=".16"/>`})();
-/* french knots: domed knots on a shadowed bed, packed a little unevenly; knots that cross the tile edge repeat on the far side */
-const KNT=(()=>{const r=rnd(11),W=6,H=6.93;let o=`<rect width="${W}" height="${H}" fill="currentColor"/><rect width="${W}" height="${H}" fill="#000" fill-opacity=".32"/>`;
+ return s+`<path d="${sp}" stroke="#000" stroke-opacity=".14" stroke-width=".2"/><path d="${hl}" stroke="#fff" stroke-opacity=".08" stroke-width=".16"/>`})();
+/* french knots: domed knots on a shadowed bed, packed a little unevenly; knots that cross the tile edge repeat on the far side.
+   The bed and shadows darken a swatch, most visibly on pale threads, so the knot colour is lifted a touch to keep the overall colour true */
+const KNT=(()=>{const r=rnd(11),W=6,H=6.93;let o=`<rect width="${W}" height="${H}" fill="currentColor"/><rect width="${W}" height="${H}" fill="#000" fill-opacity=".18"/>`;
  for(let row=0;row<4;row++)for(let col=0;col<3;col++){const x=col*2+(row%2)+.5+(r()-.5)*.5,y=row*1.732+.87+(r()-.5)*.4,k=.95+r()*.2;
   for(const dx of [-W,0,W])for(const dy of [-H,0,H]){const X=x+dx,Y=y+dy;if(X+k+.3<0||X-k>W||Y+k+.3<0||Y-k>H)continue;const f=n=>n.toFixed(2);
-   o+=`<circle cx="${f(X+.25)}" cy="${f(Y+.32)}" r="${f(k)}" fill="#000" fill-opacity=".3"/><circle cx="${f(X)}" cy="${f(Y)}" r="${f(k)}" fill="currentColor"/><circle cx="${f(X)}" cy="${f(Y)}" r="${f(k)}" fill="url(#dome)"/><path d="M${f(X-k*.55)},${f(Y+k*.05)}q${f(k*.55)},${f(k*.6)} ${f(k*1.1)},0" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".16"/>`}}
+   o+=`<circle cx="${f(X+.25)}" cy="${f(Y+.32)}" r="${f(k)}" fill="#000" fill-opacity=".2"/><circle cx="${f(X)}" cy="${f(Y)}" r="${f(k)}" fill="currentColor"/><circle cx="${f(X)}" cy="${f(Y)}" r="${f(k)}" fill="url(#dome)"/><path d="M${f(X-k*.55)},${f(Y+k*.05)}q${f(k*.55)},${f(k*.6)} ${f(k*1.1)},0" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".16"/>`}}
  return o})();
 /* scale step for pieces drawn smaller or larger than garment units (motifs): q half-octaves */
 const qOf=k=>Math.round(2*Math.log2(1/Math.max(k,.15)));
 const tf=(a,q)=>`${a?`rotate(${a})`:''}${q?` scale(${(2**(q/2)).toFixed(3)})`:''}`;
-/* satin strands at angle a: the angle catches the light, so each angle is a touch lighter or darker, same hue */
+/* satin strands at angle a: the angle catches the light, so each angle is a hair lighter or darker around the true thread colour */
 const ANG=35;
-const sat=(c,q=0,a=ANG)=>def(`s${c.slice(1)}${q||a!==ANG?`_${q}_${a}`:''}`,()=>`<pattern id="s${c.slice(1)}${q||a!==ANG?`_${q}_${a}`:''}" width="5.4" height="24" patternUnits="userSpaceOnUse" patternTransform="${tf(a,q)}" color="${shade(c,.09*Math.cos((a-40)*Math.PI/90))}"><rect width="5.4" height="24" fill="currentColor"/>${SATT}</pattern>`);
-const knot=(c,q=0)=>def(`k${c.slice(1)}${q?'_'+q:''}`,()=>`<pattern id="k${c.slice(1)}${q?'_'+q:''}" width="6" height="6.93" patternUnits="userSpaceOnUse"${q?` patternTransform="${tf(0,q)}"`:''} color="${shade(c,.08)}">${KNT}</pattern>`);
+const sat=(c,q=0,a=ANG)=>def(`s${c.slice(1)}${q||a!==ANG?`_${q}_${a}`:''}`,()=>`<pattern id="s${c.slice(1)}${q||a!==ANG?`_${q}_${a}`:''}" width="5.4" height="24" patternUnits="userSpaceOnUse" patternTransform="${tf(a,q)}" color="${shade(c,.04*Math.sin((a-40)*Math.PI/90))}"><rect width="5.4" height="24" fill="currentColor"/><use href="#ST"/></pattern>`);
+const knot=(c,q=0)=>def(`k${c.slice(1)}${q?'_'+q:''}`,()=>`<pattern id="k${c.slice(1)}${q?'_'+q:''}" width="6" height="6.93" patternUnits="userSpaceOnUse"${q?` patternTransform="${tf(0,q)}"`:''} color="${shade(c,.16*lum(c))}"><use href="#KT"/></pattern>`);
 /* floral letters: a satin ground worked with woven roses, lazy-daisy leaves and knots */
 const flo=([n,[base,rose,leaf,dot]],i)=>{const D=(cx,cy,r,c)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#dome)"/>`,
  L=(cx,cy,rx,ry,a)=>`<g transform="rotate(${a} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${leaf}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#dome)"/><path d="M${cx-rx*.8},${cy}h${rx*1.6}" stroke="${shade(leaf,.3)}" stroke-width=".22"/></g>`,
  R=(cx,cy,r)=>D(cx,cy,r,rose)+`<path d="M${cx+r*.12},${cy}A${r*.18},${r*.18} 0 0,0 ${cx-r*.24},${cy}A${r*.38},${r*.38} 0 0,0 ${cx+r*.52},${cy}A${r*.6},${r*.6} 0 0,0 ${cx-r*.68},${cy}" fill="none" stroke="${shade(rose,-.4)}" stroke-width=".3" stroke-linecap="round"/>`;
  let g='';for(let k=0;k<14;k++)g+=`<rect x="${(k*13/14).toFixed(2)}" width="${(13/14).toFixed(2)}" height="13" fill="url(#sv)" opacity=".6"/>`;
  return `<pattern id="fl${i}" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="13" height="13" fill="${base}"/>${g}${D(3,3,1.2,shade(base,.3))}${D(9,1.6,1,dot)}${L(9.4,6,2.6,1.2,-35)}${R(4.2,8.8,2.7)}${D(11,11,1.1,dot)}${D(1.2,12.2,.8,dot)}${L(7.6,11.6,1.7,.8,30)}</pattern>`};
-$('#gdefs').innerHTML=PALS.map(flo).join('')+
+$('#gdefs').innerHTML=`<g id="ST">${SATT}</g><g id="KT">${KNT}</g>`+PALS.map(flo).join('')+
 `<filter id="raise" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".45" dy=".75" stdDeviation=".5" flood-color="#000" flood-opacity=".5"/></filter>
-<linearGradient id="sv"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".3"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
-<radialGradient id="dome" fx=".36" fy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<linearGradient id="sv"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".14"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+<radialGradient id="dome" fx=".36" fy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient>
 <pattern id="knit" width="1.6" height="1.4" patternUnits="userSpaceOnUse"><path d="M.1,0 L.8,1.3 L1.5,0" fill="none" stroke="#000" stroke-opacity=".035" stroke-width=".3"/><path d="M.3,0 L.8,.9 L1.3,0" fill="none" stroke="#fff" stroke-opacity=".03" stroke-width=".2"/></pattern>
-<linearGradient id="gloss" x2="1" y2=".35"><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset=".92" stop-color="#000" stop-opacity=".12"/></linearGradient>
+<linearGradient id="gloss" x2="1" y2=".35"><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset=".92" stop-color="#000" stop-opacity=".12"/></linearGradient>
 <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
 <radialGradient id="cast"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
 /* a customer's drawing as thread: dark strokes become the thread colour, the paper turns clear,
@@ -1219,7 +1221,7 @@ function piece(L,g){
   /* edges: a dark groove where the thread goes into the fabric, then (satin and floral) a split-stitch outline and a soft sheen on top */
   const ec=S[4]==='flo'?PALS[L.pal||0][1][0]:col,ew=Math.min(.6,fs*.04),n2=v=>v.toFixed(2),
    edge=S[4]==='solid'?'':`stroke="${shade(ec,-.5)}" stroke-opacity="${S[4]==='knot'?.55:.8}" stroke-width="${n2(ew*1.1)}" stroke-linejoin="round"`,
-   top=S[4]==='sat'||S[4]==='flo'?`fill="url(#gloss)" stroke="${shade(ec,-.12)}" stroke-width="${n2(ew*.75)}" stroke-dasharray="${n2(ew*1.25)} ${n2(ew*.95)}" stroke-linecap="round" stroke-linejoin="round"`:'';
+   top=S[4]==='sat'||S[4]==='flo'?`class="se" fill="url(#gloss)" stroke="${shade(ec,-.12)}" stroke-width="${n2(ew*.75)}" stroke-dasharray="${n2(ew*1.25)} ${n2(ew*.95)}" stroke-linecap="round" stroke-linejoin="round"`:'';
   const rot=r?` transform="rotate(${r} ${x} ${y})"`:'';
   const heart=L.heart?`<tspan fill="#d6336c" stroke="none" font-family="Georgia,serif" font-size="${(fs*.38).toFixed(1)}" dx="${(fs*.12).toFixed(1)}">♥</tspan>`:'';
   const open=L.quote?`<tspan fill="#d6336c" stroke="none">“</tspan>`:'';
@@ -1261,8 +1263,8 @@ const plOf=l=>PL[S.g].find(p=>p[0]===l.place)||PL[S.g][0];
 const plName=p=>p[1]+(p[2]==='b'&&!/back/i.test(p[1])?' (back)':'');
 const shown=l=>{let t=(l.text||'').trim();if(STY[l.style][3])t=t.toUpperCase();if(l.style==='mono')t=t.replace(/[^A-Za-z]/g,'').slice(0,3);return t};
 /* words on a gentle arch (curve 1 up, -1 down) along a circle a little narrower than the spot, so a name that fills the spot bends by about a seventh of its width.
-   Only on wide, level spots: never monograms, small or turned spots, or the garland, row and scatter spots */
-const canArch=(l,p)=>l.type==='text'&&l.style!=='mono'&&!p[8]&&!p[6]&&(p[7]||0)>=80;
+   Only on wide, level spots: never monograms or script styles, small or turned spots, or the garland, row and scatter spots */
+const canArch=(l,p)=>l.type==='text'&&!['mono','sig','hand'].includes(l.style)&&!p[8]&&!p[6]&&(p[7]||0)>=80;
 function arcGeo(l,p){const c=l.curve===1||l.curve===-1?l.curve:0;if(!c||!canArch(l,p))return null;
  const St=STY[l.style]||STY.serif,n=Math.max(shown(l).length,1),fs=Math.min(p[5],p[7]/(St[5]*n))*l.scale,R=p[7]*.85,a=Math.min(St[5]*n*fs/(2*R),Math.PI/2);
  return {c,R,sag:R*(1-Math.cos(a)),span:(2*R+fs*.7)*Math.sin(a)}}
@@ -1383,8 +1385,8 @@ function renderEdit(){
  :l.type==='draw'?`<div><div class="lbl">Your handwriting · ${inr(cost(l))}</div><div class="opts"><button class="opt" data-redraw="1">Choose another photo</button><button class="opt" data-rot="1" aria-label="Rotate a quarter turn"><span aria-hidden="true">↻</span> Rotate</button></div></div>`
  :`<div><div class="lbl">Motif · ${MOT[l.motif][0]} · ${inr(cost(l))}</div><div class="opts">${Object.entries(MOT).map(([k,m])=>`<button class="opt mot" aria-pressed="${k===l.motif}" data-mo="${k}" aria-label="${m[0]}" title="${m[0]}"><svg viewBox="-55 -55 110 110">${motif(k,l.thread==='mix'?MIX[0]:l.thread,1)}</svg></button>`).join('')}</div></div>`)+
  `<div><div class="lbl">Placement</div><div class="opts">${places}</div></div>`+
- (l.type!=='text'?'':canArch(l,plOf(l))?`<div><div class="lbl" id="arcL">Shape</div><div class="opts" role="group" aria-labelledby="arcL">${[[0,'Straight','M2,7 H24'],[1,'Arch up','M2,11 Q13,-1 24,11'],[-1,'Arch down','M2,3 Q13,15 24,3']].map(([v,n,d])=>`<button class="opt" aria-pressed="${(l.curve||0)===v}" data-arc="${v}"><svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${n}</button>`).join('')}</div></div>`
-  :l.curve?`<p class="hint">${l.style==='mono'?'Monograms always sit straight.':'This spot is too small for an arch, so your words sit straight here. Try the '+PL[S.g].filter(p=>canArch(l,p)).map(p=>plName(p).toLowerCase()).join(', ').replace(/, ([^,]*)$/,' or $1')+'.'}</p>`:'')+
+ (l.type!=='text'?'':canArch(l,plOf(l))?`<div><div class="lbl" id="arcL">Shape</div><div class="opts arcs" role="group" aria-labelledby="arcL">${[[0,'Straight','M2,7 H24'],[1,'Arch up','M2,11 Q13,-1 24,11'],[-1,'Arch down','M2,3 Q13,15 24,3']].map(([v,n,d])=>`<button class="opt" aria-pressed="${(l.curve||0)===v}" data-arc="${v}"><svg width="18" height="10" viewBox="0 0 26 14" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${n}</button>`).join('')}</div></div>`
+  :l.curve?`<p class="hint">${l.style==='mono'?'Monograms always sit straight.':l.style==='sig'||l.style==='hand'?'Script styles always sit straight.':'This spot is too small for an arch, so your words sit straight here. Try the '+PL[S.g].filter(p=>canArch(l,p)).map(p=>plName(p).toLowerCase()).join(', ').replace(/, ([^,]*)$/,' or $1')+'.'}</p>`:'')+
  (floral?`<div><div class="lbl">Flower palette · ${PALS[l.pal][0]}</div><div class="opts">${PALS.map(([n,c],i)=>`<button class="sw pal" aria-pressed="${i===l.pal}" data-pal="${i}"><i style="background:radial-gradient(circle at 35% 40%,${c[1]} 0 22%,transparent 23%),radial-gradient(circle at 68% 62%,${c[2]} 0 16%,transparent 17%),${c[0]}"></i>${n}</button>`).join('')}</div></div>`
  :`<div><div class="lbl">Thread · ${tfull(l.thread)}</div><div class="swrow">${threads}</div>${tone?'<p class="hint">Close to the fabric colour, so it will read as quiet tone on tone. Pick a lighter or darker thread to make it stand out.</p>':''}</div>`)+
  `<div><label class="f">Size<input type="range" id="sc" min="0.5" max="1.6" step="0.05" value="${l.scale}" aria-describedby="fitNote"></label><p class="hint" id="fitNote" aria-live="polite"></p></div>`;
@@ -1574,8 +1576,11 @@ const keepOn=(a,b)=>{if(a.disabled&&!b.disabled)b.focus({preventScroll:true})};
 $('#undo').onclick=()=>{if(!hist.length)return;fut.push(snap());restore(hist.pop());keepOn($('#undo'),$('#redo'))};
 $('#redo').onclick=()=>{if(!fut.length)return;hist.push(snap());restore(fut.pop());keepOn($('#redo'),$('#undo'))};
 /* zoom centres on the selected piece (small spots get a closer look) and stays there as the design changes */
-function zoomTo(){const c=$('#canvas'),sv=c.querySelector('svg');if(!sv||!c.classList.contains('zoom'))return;const l=lay(),p=l&&pview(S.g,l)===S.view&&plOf(l);
- sv.style.transformOrigin=p?`${p[3]/4}% ${p[4]/(S.g==='kurti'?4.7:4.5)}%`:'50% 40%';c.style.setProperty('--zm',p&&!p[8]&&p[7]<=90?3:2)}
+/* the piece is moved towards the middle of the view, but never so far that the view runs past the garment's picture */
+function zoomTo(){const c=$('#canvas'),on=c.classList.contains('zoom');if(!on){['--zm','--zx','--zy'].forEach(k=>c.style.removeProperty(k));return}
+ const l=lay(),p=l&&pview(S.g,l)===S.view&&plOf(l),z=p&&!p[8]&&p[7]<=90?3:2,px=p?p[3]/400:.5,py=p?p[4]/(S.g==='kurti'?470:450):.4,
+  t=v=>Math.min(0,Math.max(1-z,.5-v*z))*100+'%';
+ c.style.setProperty('--zm',z);c.style.setProperty('--zx',t(px));c.style.setProperty('--zy',t(py))}
 $('#zoom').onclick=e=>{const on=$('#canvas').classList.toggle('zoom');e.currentTarget.setAttribute('aria-pressed',on);zoomTo()};
 $('#reset').onclick=()=>commit(()=>{S=DEF()});
 $('#agree').addEventListener('change',()=>{$('#addBag').disabled=!$('#agree').checked});
